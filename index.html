@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luyện nói cấp tốc 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thầy cô kiên nhẫn, rõ ràng, khích lệ người mới bắt đầu
+   IDEA: vở luyện chữ ô 田字格 và dấu son đỏ chấm bài
+   PICTURE: chữ Hán lớn trong ô 田 trên trang chủ; ô luyện viết là chính bài học
+   COLOUR and TYPE: trắng giấy, mực đen, son đỏ; Noto Serif SC cho chữ Hán, Be Vietnam Pro cho tiếng Việt
+   LAYOUT: một cột trên điện thoại, thanh tab cuộn ngang, nút lớn 44px */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14110f);--ink:light-dark(#1b1714,#f1ece6);--mut:light-dark(#6b625b,#a89f97);--card:light-dark(#fff,#1f1a17);--line:light-dark(#e6e0d9,#352e29);--red:light-dark(#c8371e,#ff7556);--redbg:light-dark(#fbe9e4,#3a1d16);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e4f4ea,#163325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Serif SC","Songti SC",serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 64px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.ic{width:40px;height:40px;min-height:40px;padding:0;display:inline-grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:var(--card);flex:none}
+.ic svg{width:18px;height:18px;fill:var(--red)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:26px 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;margin:8px 0 22px}
+.tzg{position:relative;aspect-ratio:1;max-width:280px;width:100%;justify-self:center;border:2.5px solid var(--red);background:var(--card)}
+.tzg svg.grid{position:absolute;inset:0;width:100%;height:100%}
+.tzg .big{position:absolute;inset:0;display:grid;place-items:center;font-size:min(46vw,190px);line-height:1}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+.card.go{display:block;width:100%}
+.card.go:not(:disabled):hover{border-color:var(--red)}
+.card .n{font-size:13px;color:var(--mut)}
+.card .t{font-size:24px;font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.exam{border-color:var(--red);background:var(--redbg)}
+.top .btn{flex:none;white-space:nowrap}.top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-bottom:6px;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid transparent;background:none;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--redbg);color:var(--red);border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.v{display:flex;gap:12px;align-items:flex-start}
+.v .h{font-size:30px;line-height:1.1}
+.py{color:var(--red);font-size:15px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mut)}
+.hide .vi{filter:blur(6px);cursor:pointer}
+.scene{margin:18px 0 4px;font-weight:700;color:var(--mut);font-size:14px}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:start}
+.line.now{background:var(--redbg);border-radius:8px}
+.sp{font-weight:700;color:var(--red);white-space:nowrap;font-size:16px;padding-top:4px}
+.line .zh{font-size:22px;line-height:1.6}
+.nopy .py,.novi .vi{display:none}
+.gp{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:18px 0}
+.gp .pt{font-size:20px;font-weight:700}
+.ex{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ex .zh{font-size:19px}
+.drill{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:8px 0 4px}
+.drill button{min-height:60px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:6px}
+.drill .py{display:block;font-size:17px;font-weight:600}
+.drill .zh{font-size:18px}
+.pad{position:relative;width:min(100%,340px);aspect-ratio:1;border:2.5px solid var(--red);background:var(--card);color:var(--red);touch-action:none}
+.pad .guide{position:absolute;inset:0;display:grid;place-items:center;font-size:min(70vw,260px);line-height:1;color:var(--line);pointer-events:none}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{width:56px;height:56px;font-size:28px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.chips button.on{border-color:var(--red);background:var(--redbg)}
+.wgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}dt{color:var(--mut);font-size:14px}dd{margin:0}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.qh{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.qt{font-size:19px;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--redbg)}
+.zone{min-height:56px;border:1.5px dashed var(--mut);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tok{min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:19px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--redbg)}
+.score{font-size:clamp(48px,12vw,88px);font-weight:700;color:var(--red);line-height:1}
+.rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+details summary{cursor:pointer;min-height:32px}
+input[type=range]{accent-color:var(--red);width:140px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.tzg{max-width:200px}.wgrid{grid-template-columns:1fr}}
+.warn{background:var(--redbg);border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.warn .btn{margin-top:8px;display:block}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+dl.help{grid-template-columns:1fr;gap:2px}dl.help dt{font-weight:700;color:var(--red);margin-top:10px;font-size:15px}
+.mwt{width:100%;border-collapse:collapse;margin:10px 0}.mwt th,.mwt td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.mwt td:first-child{white-space:nowrap}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) auto}.sp{grid-column:1/-1;padding:0}}
+.pyin{width:100%;min-height:52px;font-size:20px;font-family:inherit;line-height:1.3;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.pyin:focus{outline:3px solid var(--red);outline-offset:1px}
+.card.go:disabled{opacity:.7}
+.ic.mic.on{background:var(--red);border-color:var(--red)}.ic.mic.on svg{fill:#fff}
+.drow{margin-bottom:10px;padding:12px 14px}.dres:not(:empty){margin-top:8px}
+:root{--blue:light-dark(#1f5fa8,#7db4f0);--bluebg:light-dark(#eaf2fb,#16222f);--amber:light-dark(#9a5b00,#f0b45a);--amberbg:light-dark(#fdf3e2,#2a2114)}
+.hero2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:4px 0 10px}
+.hero2 h1{font-size:clamp(22px,5.4vw,32px);margin:0;line-height:1.15}
+.hero2 p{margin:2px 0 0;font-size:14px}
+.hero2 .rate{grid-column:1/-1;font-size:14px}
+.tzs{position:relative;width:64px;height:64px;border:2px solid var(--red);background:var(--card);display:grid;place-items:center}
+.tzs svg{position:absolute;inset:0;width:100%;height:100%}.tzs .zh{position:relative;font-size:46px;line-height:1}
+.qnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 4px;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.qnav button{flex:none;min-height:36px;padding:4px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.sec{border-radius:18px;padding:12px 12px 14px;margin:14px 0;border:1.5px solid var(--line);scroll-margin-top:60px;background:var(--card)}
+.sec .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.sec h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.sec h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--acc)}
+.sec .sh span{font-size:13px;color:var(--mut)}
+.s-day{--acc:var(--amber);--accbg:var(--amberbg);background:var(--amberbg);border-color:transparent}
+.s-les{--acc:var(--red);--accbg:var(--redbg)}
+.s-top{--acc:var(--blue);--accbg:var(--bluebg);background:var(--bluebg);border-color:transparent}
+.s-exam{--acc:var(--red);--accbg:var(--redbg);background:var(--redbg);border-color:transparent}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.tile b{font-size:26px;color:var(--acc);line-height:1}.tile span{font-size:14px;font-weight:600}
+.tile:disabled b{color:var(--mut)}
+.hint{font-size:13px;margin:8px 2px 0}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+.li{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left;width:100%}
+.li:not(:disabled):hover{border-color:var(--acc)}
+.li .no{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:17px;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}
+.li .lt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.li .lt .zh{font-size:19px}.li .lt b{font-size:16px}
+.li .sub{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .sc{flex:none;font-weight:700;color:var(--acc);font-size:15px}.li .sc small{font-weight:400;color:var(--mut)}
+.li .pb{position:absolute;left:0;bottom:0;height:3px;background:var(--acc)}
+.li.off{background:transparent;border-style:dashed;min-height:44px}.li.off .no{background:none;color:var(--mut)}.li.off .zh{font-size:16px;color:var(--mut)}
+.s-exam .li .no{background:var(--red);color:#fff;font-size:12px}
+.foot{font-size:13px;margin-top:18px}
+.btn.home{display:inline-flex;align-items:center;gap:6px;background:var(--red);border-color:var(--red);color:#fff;min-height:40px;padding:6px 14px;border-radius:20px;box-shadow:0 2px 8px rgb(200 55 30/.3)}
+.btn.home svg{width:18px;height:18px;fill:currentColor}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0;margin-top:-8px}
+#totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:24px;border:none;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgb(0 0 0/.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+#totop.on{opacity:.92;transform:none;pointer-events:auto}#totop svg{width:24px;height:24px;fill:currentColor}
+@media(max-width:600px){.lgrid{grid-template-columns:1fr}}
+.soon{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--mut)}
+.soon>span:first-child{width:100%;font-weight:600}
+.soon .ch{border:1.5px dashed var(--line);border-radius:14px;padding:2px 10px}.soon .ch b{color:var(--mut)}.soon .ch .zh{font-size:14px}
+.warn1{display:flex;align-items:center;gap:6px;font-size:13px;padding:5px 6px 5px 12px;margin-bottom:8px;border-radius:18px;background:var(--redbg);color:var(--ink)}
+.warn1 span{flex:1}.warn1 button{border:none;background:none;font:inherit;font-weight:700;color:var(--red);min-height:30px;padding:0 8px}
+:root{--purple:light-dark(#6b3fa0,#c3a2f0);--purplebg:light-dark(#f2ecfa,#231b2e);--green:light-dark(#2f7a3a,#7fd08a);--greenbg:light-dark(#e8f4ea,#16241a);--teal:light-dark(#0d6e6a,#5fd0c8);--tealbg:light-dark(#e2f3f2,#132624);--orange:light-dark(#b3510a,#ffa060);--orangebg:light-dark(#fdeee2,#2b1d12)}
+.c-phon{--acc:var(--purple);--accbg:var(--purplebg)}.c-vocab{--acc:var(--amber);--accbg:var(--amberbg)}.c-text{--acc:var(--red);--accbg:var(--redbg)}.c-gram{--acc:var(--blue);--accbg:var(--bluebg)}.c-write{--acc:var(--green);--accbg:var(--greenbg)}.c-speak{--acc:var(--teal);--accbg:var(--tealbg)}.c-quiz{--acc:var(--orange);--accbg:var(--orangebg)}
+.tabs button[class*="c-"]{display:inline-flex;align-items:center;gap:6px}
+.tabs button[class*="c-"]::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--acc)}
+.tabs button.on[class*="c-"]{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.tabs{border-bottom:none;margin-bottom:0}
+.tabc{border-top:4px solid var(--acc);border-radius:4px 4px 0 0;padding-top:6px}
+.tabc h2{color:var(--acc)}
+.tabc .gp{border-left-color:var(--acc)}
+.tabc .btn.pri{background:var(--acc);border-color:var(--acc)}
+.tabc .ic svg{fill:var(--acc)}
+.tabc .drill button{border-color:var(--accbg);background:var(--accbg)}.tabc .drill .py{color:var(--acc)}
+.tabc .pad{border-color:var(--acc);color:var(--acc)}
+.tabc .chips button.on{border-color:var(--acc);background:var(--accbg)}
+.tabc .line.now{background:var(--accbg)}
+.tabc .card.v{border-left:4px solid var(--accbg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const BOOK={k:'3',title:'Luyện nói tiếng Trung cấp tốc · Tập 2',book:'汉语口语速成·入门篇（下）',ch:'说',say:'你好！我们开始学习吧。',er:[[16,20],[21,25],[26,30],[16,30]]};
+const MWNUM=['一','两','三','这','那'];
+/* Mục lục giáo trình 汉语口语速成·入门篇（下） */
+const TOC=[[16,'他正在等他爱人呢','Anh ấy đang đợi vợ'],[17,'刚才你去哪儿了','Lúc nãy bạn đi đâu'],[18,'秋天了','Thu rồi'],[19,'你游泳游得怎么样','Bạn bơi thế nào'],[20,'明天我就要回国了','Mai tôi về nước rồi'],[21,'你去过香山吗','Bạn đã đến Hương Sơn chưa'],[22,'门开着','Cửa đang mở'],[23,'你打错了','Bạn gọi nhầm rồi'],[24,'她出去了','Cô ấy ra ngoài rồi'],[25,'他恐怕去不了','E là anh ấy không đi được'],[26,'西安比北京还热','Tây An còn nóng hơn Bắc Kinh'],[27,'你把自行车放在哪儿了','Bạn để xe đạp ở đâu'],[28,'快把空调关上','Mau tắt điều hòa đi'],[29,'钱包被小偷偷走了','Ví bị kẻ trộm lấy mất'],[30,'祝你一路平安','Chúc bạn thượng lộ bình an']];
+
+/* vocab: [chữ, pinyin, từ loại, nghĩa, ví dụ] */
+const L=[
+{no:16,zh:'他正在等他爱人呢',vi:'Anh ấy đang đợi vợ',
+vocab:[['家','jiā','lượng','(lượng từ cho cửa hàng, công ty…)','这家商店很大。'],['正在','zhèngzài','phó','đang','他正在打电话呢。'],['减价','jiǎn jià','','giảm giá','这家商店正在减价。'],['顾客','gùkè','danh','khách hàng','商店里顾客很多。'],['少','shǎo','tính','ít','今天顾客不少。'],['有的','yǒude','đại','có (người, cái)…','有的人在挑东西，有的人在排队。'],['挑','tiāo','động','chọn, lựa','她正在挑衣服。'],['排队','pái duì','','xếp hàng','大家都在排队。'],['交','jiāo','động','giao, trao, nộp','请在这儿交钱。'],['咦','yí','thán','ơ, ủa (ngạc nhiên)','咦，你怎么在这儿？'],['先生','xiānsheng','danh','ông, ngài','这位先生在等人。'],['找','zhǎo','động','tìm, kiếm','你找谁？'],['刚才','gāngcái','danh','vừa rồi, lúc nãy','刚才我在打电话。'],['打(电话)','dǎ (diànhuà)','động','gọi (điện thoại)','他正在给朋友打电话。'],['招聘','zhāopìn','động','tuyển dụng','这家公司正在招聘。'],['打算','dǎsuan','động, danh','định, dự định','你打算去哪儿？'],['应聘','yìngpìn','động','dự tuyển','他打算去应聘。'],['外边','wàibian','danh','bên ngoài','外边很冷。'],['下(雨)','xià (yǔ)','động','(mưa) rơi','外边正在下雨。'],['雨','yǔ','danh','mưa','雨很大。'],['一边……一边……','yìbiān… yìbiān…','','vừa… vừa…','她一边喝咖啡一边聊天儿。'],['聊天儿','liáo tiānr','','tán gẫu, trò chuyện','我们在聊天儿呢。'],['大家','dàjiā','đại','mọi người','大家好！'],['明年','míngnián','danh','sang năm, năm sau','明年我想去中国。'],['可能','kěnéng','trợ động','có thể, có lẽ','他可能在睡觉。'],['旅行','lǚxíng','động','du lịch','明年我打算去旅行。'],['回答','huídá','động','trả lời','请回答我的问题。'],['猜','cāi','động','đoán','你猜猜他是谁。'],['擦','cā','động','lau, chùi','她正在擦黑板。'],['黑板','hēibǎn','danh','bảng đen','请擦黑板。'],['音乐','yīnyuè','danh','âm nhạc','他正在听音乐。'],['歌','gē','danh','bài hát','她正在唱歌。'],['信','xìn','danh','thư','我在给妈妈写信。'],['邮票','yóupiào','danh','tem thư','寄信要买邮票。'],['寄','jì','động','gửi','我去寄信。']],
+names:[['安娜','Ānnà','Anna']],
+lines:[['小王','玛丽，你正在做什么呢？','Mǎlì, nǐ zhèngzài zuò shénme ne?','Mary, bạn đang làm gì thế?'],
+['玛丽','我在商店里挑衣服呢。这家商店正在减价。','Wǒ zài shāngdiàn li tiāo yīfu ne. Zhè jiā shāngdiàn zhèngzài jiǎn jià.','Mình đang chọn quần áo trong cửa hàng. Cửa hàng này đang giảm giá.'],
+['小王','顾客多吗？','Gùkè duō ma?','Khách có đông không?'],
+['玛丽','顾客真不少，有的在挑东西，有的在排队交钱。','Gùkè zhēn bù shǎo, yǒude zài tiāo dōngxi, yǒude zài pái duì jiāo qián.','Khách đông lắm, người thì đang chọn đồ, người thì đang xếp hàng trả tiền.'],
+['小王','咦，大卫呢？他也在商店吗？','Yí, Dàwèi ne? Tā yě zài shāngdiàn ma?','Ơ, David đâu? Cậu ấy cũng ở cửa hàng à?'],
+['玛丽','不在。他正在给一家公司打电话。那家公司在招聘，他打算去应聘。','Bú zài. Tā zhèngzài gěi yì jiā gōngsī dǎ diànhuà. Nà jiā gōngsī zài zhāopìn, tā dǎsuan qù yìngpìn.','Không. Cậu ấy đang gọi điện cho một công ty. Công ty đó đang tuyển người, cậu ấy định đi dự tuyển.'],
+['小王','外边正在下雨呢，你早点儿回来吧。','Wàibian zhèngzài xià yǔ ne, nǐ zǎo diǎnr huílai ba.','Bên ngoài đang mưa đấy, bạn về sớm một chút nhé.'],
+['玛丽','好。你呢？你在做什么呢？','Hǎo. Nǐ ne? Nǐ zài zuò shénme ne?','Ừ. Còn bạn? Bạn đang làm gì thế?'],
+['小王','我一边听音乐，一边写信。','Wǒ yìbiān tīng yīnyuè, yìbiān xiě xìn.','Mình vừa nghe nhạc vừa viết thư.'],
+['玛丽','给谁写信？','Gěi shéi xiě xìn?','Viết thư cho ai thế?'],
+['小王','你猜猜。','Nǐ cāicai.','Bạn đoán xem.'],
+['玛丽','可能是给你妈妈写信吧？','Kěnéng shì gěi nǐ māma xiě xìn ba?','Chắc là viết cho mẹ bạn phải không?'],
+['小王','你猜对了！','Nǐ cāi duì le!','Bạn đoán đúng rồi!']],
+gram:[{pt:'正在 / 正 / 在 …… 呢',vi:'Diễn tả hành động đang diễn ra: thêm 正在, 正 hoặc 在 trước động từ, hoặc 呢 cuối câu; có thể dùng cả hai. Phủ định: 没(在) + động từ. Hành động đang diễn ra có thể ở hiện tại, quá khứ hoặc tương lai.',ex:[['他正在打电话呢。','Tā zhèngzài dǎ diànhuà ne.','Anh ấy đang gọi điện.'],['她没看电视，她在写信呢。','Tā méi kàn diànshì, tā zài xiě xìn ne.','Cô ấy không xem tivi, cô ấy đang viết thư.'],['昨天我去他家的时候，他正在听音乐。','Zuótiān wǒ qù tā jiā de shíhou, tā zhèngzài tīng yīnyuè.','Hôm qua lúc tôi đến nhà anh ấy, anh ấy đang nghe nhạc.']]},
+{pt:'有的……有的……',vi:'“Có người (cái)… có người (cái)…”: chia một tập hợp thành các phần làm việc khác nhau.',ex:[['同学们有的在唱歌，有的在聊天儿。','Tóngxuémen yǒude zài chàng gē, yǒude zài liáo tiānr.','Các bạn người thì hát, người thì trò chuyện.']]},
+{pt:'一边……一边……',vi:'“Vừa… vừa…”: hai hành động diễn ra cùng lúc, cùng một chủ ngữ. Sau 一边 là động từ.',ex:[['我们一边喝咖啡，一边聊天儿。','Wǒmen yìbiān hē kāfēi, yìbiān liáo tiānr.','Chúng tôi vừa uống cà phê vừa trò chuyện.']]},
+{pt:'Người + 这儿 / 那儿',vi:'Muốn chỉ nơi chốn của một người, thêm 这儿 (gần) hoặc 那儿 (xa) sau danh từ/đại từ chỉ người. Không nói “去他”, phải nói “去他那儿”.',ex:[['刚才我去老师那儿了。','Gāngcái wǒ qù lǎoshī nàr le.','Lúc nãy tôi đến chỗ thầy.'],['你来我这儿吧。','Nǐ lái wǒ zhèr ba.','Bạn đến chỗ tôi đi.']]}],
+chars:[{c:'正',p:'zhèng',n:5,r:'止 (chỉ)',s:'Chữ độc thể',t:'Ngang trên viết trước, nét ngang dưới cùng dài nhất viết sau cùng.',w:'正在、真正'},{c:'边',p:'biān',n:5,r:'辶 (sước – đi)',s:'Nửa bao dưới – trái: 力 + 辶',t:'Viết 力 trước, 辶 sau cùng; nét mác của 辶 đỡ cả chữ.',w:'外边、一边'},{c:'排',p:'pái',n:11,r:'扌 (thủ – tay)',s:'Trái – phải: 扌 + 非',t:'非 viết hai nét sổ giữa trước, các nét ngang hai bên sau.',w:'排队'},{c:'雨',p:'yǔ',n:8,r:'雨 (vũ – mưa)',s:'Chữ độc thể',t:'Ngang trên, sổ, ngang gập móc, rồi sổ giữa; 4 nét chấm viết sau cùng.',w:'下雨'}],
+talk:[['Bạn gọi điện cho bạn thân. Hỏi bạn ấy đang làm gì và trả lời.','你正在做什么呢？——我正在看书呢。'],['Tả cảnh trong siêu thị đang giảm giá: người thì chọn đồ, người thì xếp hàng.','商店正在减价，顾客很多，有的在挑东西，有的在排队交钱。'],['Kể một việc bạn thường làm cùng lúc với việc khác.','我常常一边听音乐一边写作业。'],['Đoán xem năm sau vào giờ này bạn đang làm gì.','明年的这个时候，我可能正在中国旅行。']],
+qs:[{t:'mc',q:'Chọn câu đúng ngữ pháp:',o:['他正在打电话呢。','他正在打电话了。','他打电话正在呢。','他在正打电话呢。'],k:0,e:'正在 + động từ + (呢). Không dùng 了 với hành động đang diễn ra.'},
+{t:'mc',q:'Phủ định của 他正在看电视呢 là:',o:['他没看电视。','他不正在看电视。','他正在不看电视。','他看电视没呢。'],k:0,e:'Phủ định hành động tiếp diễn: 没(在) + động từ.'},
+{t:'mc',q:'顾客很多，___在挑东西，___在排队。',o:['有的……有的……','一边……一边……','虽然……但是……','因为……所以……'],k:0,e:'Chia nhóm người làm việc khác nhau → 有的……有的……'},
+{t:'mc',q:'她___喝咖啡___聊天儿。',o:['一边……一边……','有的……有的……','正在……呢……','虽然……但是……'],k:0,e:'Một người làm hai việc cùng lúc → 一边……一边……'},
+{t:'mc',q:'Câu nào đúng?',o:['刚才我去老师那儿了。','刚才我去老师了。','刚才我去那儿老师了。','刚才我老师那儿去了了。'],k:0,e:'Đi đến chỗ một người: 去 + người + 那儿.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['外边','正在','下','雨','呢'],e:'外边正在下雨呢。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['我一边写信一边听音乐'],w:['我','一边','听音乐','一边','写信'],e:'我一边听音乐一边写信。'},
+{t:'mc',a:'这家商店正在减价，顾客真不少。',q:'Nghe rồi chọn ý đúng.',o:['Cửa hàng đang giảm giá, khách đông','Cửa hàng đang tuyển người','Cửa hàng ít khách','Cửa hàng đóng cửa'],k:0,e:'减价: giảm giá; 顾客真不少: khách đông.'},
+{t:'mc',a:'他正在给一家公司打电话。',q:'Nghe rồi trả lời: 他在做什么？',o:['给公司打电话','在公司工作','排队交钱','给妈妈写信'],k:0,e:'给一家公司打电话: gọi điện cho một công ty.'},
+{t:'mc',q:'“应聘” có nghĩa là:',o:['dự tuyển','tuyển dụng','giảm giá','xếp hàng'],k:0,e:'应聘: dự tuyển (người đi xin việc); 招聘: tuyển dụng (công ty).'},
+{t:'tf',q:'“正在……呢” chỉ dùng cho hành động ở hiện tại.',k:false,e:'Sai: có thể ở quá khứ (昨天我去的时候他正在…) hoặc tương lai.'},
+{t:'mc',q:'Phiên âm đúng của 旅行 là:',o:['lǚxíng','lǔxíng','lǚxìng','lǜxíng'],k:0,e:'旅 lǚ (có ü), 行 xíng.'}]},
+
+{no:17,zh:'刚才你去哪儿了',vi:'Lúc nãy bạn đi đâu',
+vocab:[['逛','guàng','động','đi dạo','我们去逛商店吧。'],['裙子','qúnzi','danh','cái váy','这条裙子很漂亮。'],['顶','dǐng','lượng','(lượng từ cho mũ, nón) cái, chiếc','我买了一顶帽子。'],['帽子','màozi','danh','mũ, nón','这顶帽子多少钱？'],['嗬','hē','thán','chà (ngạc nhiên)','嗬，这么多！'],['这么','zhème','đại','như thế, thế này','你买了这么多！'],['陪','péi','động','đi cùng','我陪你去吧。'],['风景','fēngjǐng','danh','phong cảnh','这儿的风景很美。'],['特别','tèbié','phó','đặc biệt','颐和园特别美。'],['美','měi','tính','đẹp','风景真美。'],['烤鸭','kǎoyā','danh','vịt quay','我们去吃烤鸭吧。'],['只','zhī','lượng','(lượng từ cho động vật) con','我们吃了一只烤鸭。'],['病','bìng','động, danh','ốm, bệnh; bệnh tật','听说他病了。'],['抽(时间)','chōu (shíjiān)','động','dành (thời gian)','咱们抽时间去看看他。'],['时间','shíjiān','danh','thời gian','你有时间吗？'],['看','kàn','động','thăm, nhìn, xem, khám','我去医院看朋友。'],['已经','yǐjing','phó','đã','我已经告诉他了。'],['以前','yǐqián','danh','trước đây, trước kia','以前我不会说汉语。'],['上','shàng','danh','trước (上星期)','上星期我去上海了。'],['洗','xǐ','động','rửa, giặt, gội','我在洗衣服。'],['衣服','yīfu','danh','quần áo','她买了两件衣服。'],['枝','zhī','lượng','(lượng từ cho cành hoa) cành, nhánh','我买了几枝花。'],['洗澡','xǐ zǎo','','tắm','我洗了澡就睡觉。'],['玩儿','wánr','động','chơi','周末你去哪儿玩儿了？']],
+names:[['全聚德','Quánjùdé','Toàn Tụ Đức (nhà hàng vịt quay nổi tiếng)'],['上海','Shànghǎi','Thượng Hải']],
+lines:[['小王','玛丽，刚才你去哪儿了？','Mǎlì, gāngcái nǐ qù nǎr le?','Mary, lúc nãy bạn đi đâu thế?'],
+['玛丽','我陪安娜去逛商店了。','Wǒ péi Ānnà qù guàng shāngdiàn le.','Mình đi dạo cửa hàng cùng Anna.'],
+['小王','你买什么了？','Nǐ mǎi shénme le?','Bạn mua gì thế?'],
+['玛丽','我买了一条裙子、两件衣服，还买了一顶帽子。','Wǒ mǎile yì tiáo qúnzi, liǎng jiàn yīfu, hái mǎile yì dǐng màozi.','Mình mua một cái váy, hai bộ quần áo, còn mua thêm một cái mũ.'],
+['小王','嗬，买了这么多！安娜呢？','Hē, mǎile zhème duō! Ānnà ne?','Chà, mua nhiều thế! Còn Anna?'],
+['玛丽','她没买衣服，她买了几枝花。','Tā méi mǎi yīfu, tā mǎile jǐ zhī huā.','Cô ấy không mua quần áo, cô ấy mua mấy cành hoa.'],
+['小王','你们吃烤鸭了吗？','Nǐmen chī kǎoyā le ma?','Các bạn đã ăn vịt quay chưa?'],
+['玛丽','还没吃呢。我们打算明天去吃。','Hái méi chī ne. Wǒmen dǎsuan míngtiān qù chī.','Chưa ăn. Bọn mình định mai đi ăn.'],
+['小王','听说大卫病了，咱们抽时间去看看他吧。','Tīngshuō Dàwèi bìng le, zánmen chōu shíjiān qù kànkan tā ba.','Nghe nói David bị ốm, mình dành thời gian đi thăm cậu ấy nhé.'],
+['玛丽','好啊，我下了课就去。','Hǎo a, wǒ xiàle kè jiù qù.','Được, tan học là mình đi.'],
+['小王','你已经告诉安娜了吗？','Nǐ yǐjing gàosu Ānnà le ma?','Bạn đã nói với Anna chưa?'],
+['玛丽','还没有呢。我吃了饭就给她打电话。','Hái méiyǒu ne. Wǒ chīle fàn jiù gěi tā dǎ diànhuà.','Chưa. Ăn cơm xong mình gọi điện cho cô ấy ngay.']],
+gram:[{pt:'Trợ từ động thái 了',vi:'Đặt sau động từ, cho biết hành động đã hoàn thành. Tân ngữ sau 了 thường có số lượng hoặc định ngữ. Phủ định: 没(有) + động từ, bỏ 了.',ex:[['我买了一顶帽子。','Wǒ mǎile yì dǐng màozi.','Tôi đã mua một cái mũ.'],['我没买帽子。','Wǒ méi mǎi màozi.','Tôi không mua mũ.']]},
+{pt:'还没(有)……呢',vi:'Việc chắc chắn sẽ xảy ra nhưng hiện chưa xảy ra: “vẫn chưa…”.',ex:[['——你吃饭了吗？——还没吃呢。','Nǐ chī fàn le ma? — Hái méi chī ne.','Bạn ăn cơm chưa? — Vẫn chưa ăn.']]},
+{pt:'……了……就……',vi:'Xong việc thứ nhất thì làm ngay việc thứ hai.',ex:[['我下了课就去。','Wǒ xiàle kè jiù qù.','Tan học là tôi đi ngay.'],['他洗了澡就睡觉。','Tā xǐle zǎo jiù shuì jiào.','Tắm xong anh ấy đi ngủ ngay.']]},
+{pt:'了 cuối câu chỉ sự thay đổi',vi:'了 cuối câu có thể báo một tình hình mới, sự thay đổi.',ex:[['听说小王病了。','Tīngshuō Xiǎo Wáng bìng le.','Nghe nói Tiểu Vương bị ốm rồi.']]},
+{pt:'那还用说',vi:'Câu khẩu ngữ khẳng định, nghĩa như 当然了 “dĩ nhiên rồi”.',ex:[['——你去吗？——那还用说！','Nǐ qù ma? — Nà hái yòng shuō!','Bạn có đi không? — Còn phải nói!']]}],
+chars:[{c:'刚',p:'gāng',n:6,r:'刂 (đao đứng)',s:'Trái – phải: 冈 + 刂',t:'冈 viết khung trước, phần trong sau; 刂 nét sổ móc dài.',w:'刚才'},{c:'帽',p:'mào',n:12,r:'巾 (cân – khăn)',s:'Trái – phải: 巾 + 冒',t:'巾 bên trái viết hẹp; 冒 trên là 曰, dưới là 目.',w:'帽子'},{c:'已',p:'yǐ',n:3,r:'己 (kỷ)',s:'Chữ độc thể',t:'Phân biệt 已 (yǐ, nét gập lên nửa chừng), 己 (jǐ, không chạm) và 巳 (sì, khép kín).',w:'已经'},{c:'洗',p:'xǐ',n:9,r:'氵 (thủy – nước)',s:'Trái – phải: 氵 + 先',t:'氵: chấm, chấm, hất. Chữ có 氵 thường liên quan đến nước.',w:'洗澡、洗衣服'}],
+talk:[['Bạn của bạn hỏi lúc nãy bạn đi đâu. Trả lời và kể đã mua gì (dùng lượng từ).','刚才我去逛商店了，我买了一条裙子和一顶帽子。'],['Bạn chưa ăn cơm. Bạn trả lời câu hỏi “你吃饭了吗？”.','还没吃呢。'],['Hẹn bạn cùng đi thăm người bạn bị ốm sau giờ học.','听说他病了，我们下了课就去看他吧。'],['Kể cuối tuần trước bạn đã làm gì.','上周末我陪朋友去玩儿了，我们还吃了烤鸭。']],
+qs:[{t:'mc',q:'Chọn câu đúng:',o:['我买了一顶帽子。','我买一顶了帽子。','我了买一顶帽子。','我买帽子一顶了。'],k:0,e:'了 động thái đặt ngay sau động từ: 买了 + số lượng + danh từ.'},
+{t:'mc',q:'Phủ định của 我买了裙子 là:',o:['我没买裙子。','我没买了裙子。','我不买了裙子。','我买没裙子。'],k:0,e:'Phủ định: 没 + động từ, bỏ 了.'},
+{t:'mc',q:'A：你们去颐和园了没有？　B：______',o:['还没去呢。','还不去了。','没去了呢。','还去没呢。'],k:0,e:'Việc sẽ làm nhưng chưa làm: 还没(有)……呢.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','下了课','就','去','看他'],e:'我下了课就去看他。'},
+{t:'mc',q:'我买了两___裙子，一___帽子。',o:['条、顶','件、只','顶、条','只、枝'],k:0,e:'裙子 dùng 条; 帽子 dùng 顶.'},
+{t:'mc',q:'我们吃了一___烤鸭。',o:['只','枝','顶','家'],k:0,e:'Động vật (kể cả vịt quay) dùng 只.'},
+{t:'mc',q:'她买了几___花。',o:['枝','只','条','顶'],k:0,e:'Cành hoa dùng 枝.'},
+{t:'mc',a:'听说大卫病了，咱们抽时间去看看他吧。',q:'Nghe rồi chọn ý đúng.',o:['David ốm, rủ nhau đi thăm','David bận, không có thời gian','David đi xem phim','David mời đi ăn vịt quay'],k:0,e:'病了: bị ốm; 抽时间去看看他: dành thời gian đi thăm.'},
+{t:'mc',q:'“那还用说！” có nghĩa là:',o:['Dĩ nhiên rồi!','Đừng nói nữa!','Nói lại lần nữa đi!','Không cần nói!'],k:0,e:'那还用说 = 当然了: khẳng định chắc chắn.'},
+{t:'mc',q:'“抽时间” trong câu “咱们抽时间去看看他” có nghĩa là:',o:['dành thời gian','hút thuốc','hết thời gian','lãng phí thời gian'],k:0,e:'抽(时间): dành ra (thời gian).'},
+{t:'tf',q:'Trong câu “听说小雨病了”, 了 chỉ sự thay đổi, tình hình mới.',k:true,e:'Đúng: 了 cuối câu biểu thị sự thay đổi.'},
+{t:'mc',q:'Phiên âm đúng của 已经 là:',o:['yǐjing','yìjīng','yíjīng','yǐjìng'],k:0,e:'已经 yǐjing (âm sau đọc nhẹ).'}]},
+
+{no:18,zh:'秋天了',vi:'Thu rồi',
+vocab:[['秋天','qiūtiān','danh','mùa thu','秋天了。'],['天气','tiānqì','danh','thời tiết','今天天气很好。'],['山','shān','danh','núi','我们去爬山吧。'],['树叶','shùyè','danh','lá cây','香山的树叶红了。'],['巧','qiǎo','tính','vừa hay, khéo, đúng lúc','真不巧，他不在。'],['阴','yīn','tính','râm mát, âm u','天阴了。'],['能','néng','trợ động','có thể','明天你能来吗？'],['睡觉','shuì jiào','','ngủ','我要睡觉了。'],['懒','lǎn','tính','lười','他很懒。'],['睡懒觉','shuì lǎnjiào','','ngủ nướng','周末我想睡懒觉。'],['瘦','shòu','tính','gầy, ốm','他最近瘦了。'],['看上去','kàn shangqu','','trông có vẻ','他看上去很累。'],['更','gèng','phó','càng, càng thêm','秋天的香山更美。'],['下','xià','danh','sau (下星期)','下星期我回国。'],['回','huí','động','về, trở về, trả lời','他要回国了。'],['亲戚','qīnqi','danh','họ hàng, thân thích','我去看亲戚。'],['冬天','dōngtiān','danh','mùa đông','冬天了，天气冷了。'],['冷','lěng','tính','lạnh','今天很冷。'],['春天','chūntiān','danh','mùa xuân','春天了。'],['暖和','nuǎnhuo','tính','ấm áp','天气暖和了。'],['夏天','xiàtiān','danh','mùa hè','夏天很热。'],['晴','qíng','tính','quang, hửng (trời)','天晴了。'],['刮','guā','động','(gió) thổi','刮风了。'],['风','fēng','danh','gió','外边风很大。'],['导游','dǎoyóu','danh','hướng dẫn viên du lịch','他现在是导游了。'],['胖','pàng','tính','béo, mập','她胖了。'],['饱','bǎo','tính','no','我吃饱了。'],['开','kāi','động','(hoa) nở','花开了。'],['考试','kǎoshì','động, danh','thi; kỳ thi','明天要考试了。'],['结婚','jié hūn','','kết hôn','他们要结婚了。'],['关','guān','động','đóng','请关门。'],['门','mén','danh','cửa','商店要关门了。'],['分钟','fēnzhōng','danh','phút','还有五分钟。'],['开','kāi','động','(tàu, xe) khởi hành','火车要开了。'],['幼儿园','yòu’éryuán','danh','vườn trẻ, nhà trẻ','她在幼儿园工作。'],['小学','xiǎoxué','danh','trường tiểu học','弟弟上小学了。']],
+names:[['香山','Xiāngshān','Hương Sơn (núi ở Bắc Kinh)']],
+lines:[['玛丽','秋天了，天气不热了。','Qiūtiān le, tiānqì bú rè le.','Thu rồi, trời hết nóng rồi.'],
+['小王','是啊，香山的树叶红了，我们去看看吧。','Shì a, Xiāngshān de shùyè hóng le, wǒmen qù kànkan ba.','Ừ, lá cây ở Hương Sơn đỏ rồi, mình đi xem đi.'],
+['玛丽','真不巧，天阴了，可能要下雨了。','Zhēn bù qiǎo, tiān yīn le, kěnéng yào xià yǔ le.','Thật không may, trời âm u rồi, có lẽ sắp mưa.'],
+['小王','那明天能去吗？','Nà míngtiān néng qù ma?','Vậy mai đi được không?'],
+['玛丽','明天是星期六，我想睡懒觉。','Míngtiān shì xīngqīliù, wǒ xiǎng shuì lǎnjiào.','Mai là thứ bảy, mình muốn ngủ nướng.'],
+['小王','你真懒！听说大卫要回国了。','Nǐ zhēn lǎn! Tīngshuō Dàwèi yào huí guó le.','Bạn lười thật! Nghe nói David sắp về nước.'],
+['玛丽','是吗？他什么时候走？','Shì ma? Tā shénme shíhou zǒu?','Thế à? Khi nào cậu ấy đi?'],
+['小王','下星期就要走了。他最近瘦了，看上去很累。','Xià xīngqī jiù yào zǒu le. Tā zuìjìn shòu le, kàn shangqu hěn lèi.','Tuần sau là đi rồi. Dạo này cậu ấy gầy đi, trông rất mệt.'],
+['玛丽','十二点了，该吃饭了。我们请他吃饭吧。','Shí’èr diǎn le, gāi chī fàn le. Wǒmen qǐng tā chī fàn ba.','Mười hai giờ rồi, đến giờ ăn cơm rồi. Mình mời cậu ấy ăn cơm nhé.'],
+['小王','好，我可以给他打电话。','Hǎo, wǒ kěyǐ gěi tā dǎ diànhuà.','Được, mình có thể gọi điện cho cậu ấy.']],
+gram:[{pt:'Trợ từ ngữ khí 了',vi:'了 cuối câu cho biết tình huống đã thay đổi hoặc có tình huống mới: mùa, thời tiết, tuổi, thời gian, nghề nghiệp, trạng thái…',ex:[['秋天了，天气凉了。','Qiūtiān le, tiānqì liáng le.','Thu rồi, trời mát rồi.'],['今年我二十一岁了。','Jīnnián wǒ èrshíyī suì le.','Năm nay tôi 21 tuổi rồi.'],['小雨现在是导游了。','Xiǎoyǔ xiànzài shì dǎoyóu le.','Tiểu Vũ giờ làm hướng dẫn viên rồi.']]},
+{pt:'要……了 / 快要……了 / 就要……了',vi:'“Sắp… rồi”. Trước 就要……了 có thể có trạng ngữ thời gian; với 快要……了 thì không.',ex:[['要下雨了。','Yào xià yǔ le.','Sắp mưa rồi.'],['下星期他就要回国了。','Xià xīngqī tā jiù yào huí guó le.','Tuần sau anh ấy về nước rồi.'],['火车快要开了。','Huǒchē kuài yào kāi le.','Tàu sắp chạy rồi.']]},
+{pt:'能 và 可以',vi:'能: có khả năng, điều kiện cho phép. 可以: được phép. Câu hỏi xin phép “可以…吗？”; trả lời phủ định thường dùng 不能 hoặc 不可以.',ex:[['明天你能来吗？','Míngtiān nǐ néng lái ma?','Mai bạn đến được không?'],['——这儿可以吸烟吗？——不可以。','Zhèr kěyǐ xī yān ma? — Bù kěyǐ.','Ở đây được hút thuốc không? — Không được.']]},
+{pt:'该……了',vi:'“Đến lúc phải… rồi”.',ex:[['七点了，该起床了。','Qī diǎn le, gāi qǐ chuáng le.','Bảy giờ rồi, phải dậy thôi.']]}],
+chars:[{c:'秋',p:'qiū',n:9,r:'禾 (hòa – lúa)',s:'Trái – phải: 禾 + 火',t:'禾 bên trái nét mác cuối thành nét chấm.',w:'秋天'},{c:'冬',p:'dōng',n:5,r:'夂 (truy)',s:'Trên – dưới: 夂 + ⺀',t:'Hai nét chấm dưới cùng viết nhỏ, lệch về bên trái.',w:'冬天'},{c:'冷',p:'lěng',n:7,r:'冫 (băng – nước đá)',s:'Trái – phải: 冫 + 令',t:'冫 chỉ có 2 nét (chấm, hất); khác 氵 có 3 nét. Chữ có 冫 thường liên quan đến lạnh.',w:'冷、寒冷'},{c:'胖',p:'pàng',n:9,r:'月 (nhục – thịt)',s:'Trái – phải: 月 + 半',t:'月 bên trái viết hẹp, nét phẩy đầu thành nét sổ.',w:'胖了'}],
+talk:[['Nói về thời tiết hôm nay và sự thay đổi so với tuần trước.','冬天了，天气冷了，今天还刮风了。'],['Bạn đang ăn thì bạn rủ ăn tiếp. Từ chối vì đã no.','谢谢，我吃饱了。'],['Thông báo một việc sắp xảy ra: tàu sắp chạy, sắp thi.','火车快要开了。下星期就要考试了。'],['Hỏi xin phép mở cửa sổ và trả lời.','我可以开门吗？——可以。']],
+qs:[{t:'mc',q:'Trong câu “秋天了，天气不热了”, 了 biểu thị:',o:['sự thay đổi, tình huống mới','hành động đã hoàn thành','hành động đang diễn ra','câu hỏi'],k:0,e:'了 ngữ khí cuối câu: tình huống đã thay đổi.'},
+{t:'mc',q:'Câu nào SAI?',o:['下星期他快要回国了。','下星期他就要回国了。','他快要回国了。','他要回国了。'],k:0,e:'Có trạng ngữ thời gian (下星期) thì dùng 就要……了, không dùng 快要……了.'},
+{t:'mc',q:'七点了，___起床了。',o:['该','能','会','得'],k:0,e:'该……了: đến lúc phải… rồi.'},
+{t:'mc',q:'A：这儿可以吸烟吗？　B：______',o:['不可以。','不会。','没可以。','不该了。'],k:0,e:'Trả lời câu xin phép: 可以 / 不可以 (hoặc 不能).'},
+{t:'mc',q:'他最近瘦了，看上去___帅了。',o:['更','很更','最','也更很'],k:0,e:'更: càng, càng thêm (so sánh với trước).'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['火车','快要','开','了'],e:'火车快要开了。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['香山的','树叶','红','了'],e:'香山的树叶红了。'},
+{t:'mc',a:'真不巧，天阴了，可能要下雨了。',q:'Nghe rồi chọn ý đúng.',o:['Trời âm u, có lẽ sắp mưa','Trời nắng, không mưa','Đang mưa to','Trời hửng rồi'],k:0,e:'天阴了: trời âm u; 可能要下雨了: có lẽ sắp mưa.'},
+{t:'mc',q:'Mùa nào ấm áp? Chọn câu đúng:',o:['春天了，天气暖和了。','冬天了，天气暖和了。','夏天了，天气冷了。','秋天了，天气热了。'],k:0,e:'春天 – 暖和; 夏天 – 热; 秋天 – 凉; 冬天 – 冷.'},
+{t:'mc',q:'“睡懒觉” có nghĩa là:',o:['ngủ nướng','đi ngủ sớm','mất ngủ','ngủ trưa'],k:0,e:'懒: lười; 睡懒觉: ngủ dậy muộn, ngủ nướng.'},
+{t:'mc',q:'Phiên âm đúng của 暖和 là:',o:['nuǎnhuo','nuǎnhé','luǎnhuo','nuànhuo'],k:0,e:'暖和 nuǎnhuo: 和 ở đây đọc nhẹ huo.'},
+{t:'tf',q:'“他现在是导游了” cho biết trước đây anh ấy không làm hướng dẫn viên.',k:true,e:'Đúng: 了 báo tình huống mới.'}]},
+
+{no:19,zh:'你游泳游得怎么样',vi:'Bạn bơi thế nào',
+vocab:[['会','huì','trợ động','biết; sẽ (khả năng)','我会游泳。'],['游泳','yóuyǒng','động','bơi, bơi lội','你会游泳吗？'],['得','de','trợ','(nối động từ với bổ ngữ trình độ)','他游得很好。'],['能','néng','trợ động','có thể','他能游八百米。'],['羡慕','xiànmù','động','hâm mộ','我真羡慕你。'],['旱鸭子','hànyāzi','danh','người không biết bơi','我是旱鸭子。'],['运动','yùndòng','danh','thể thao','你爱什么运动？'],['爱','ài','động','yêu, thích','我爱踢足球。'],['踢','tī','động','đá','他踢得很棒。'],['足球','zúqiú','danh','bóng đá','我们去踢足球吧。'],['球星','qiúxīng','danh','ngôi sao bóng đá, bóng rổ…','他是有名的球星。'],['棒','bàng','tính','tài, giỏi, cừ','你说得真棒！'],['队','duì','danh','đội','你喜欢哪个队？'],['比赛','bǐsài','danh','trận đấu, cuộc thi đấu','今天晚上有足球比赛。'],['女','nǚ','tính','nữ','她是女老师。'],['女朋友','nǚpéngyou','danh','bạn gái','他有女朋友了。'],['音乐会','yīnyuèhuì','danh','buổi hòa nhạc','我们去听音乐会吧。'],['得','děi','trợ động','phải, cần phải','我得走了。'],['赢','yíng','động','thắng','哪个队赢了？'],['估计','gūjì','động','đoán, ước đoán','我估计他不来了。'],['一定','yídìng','phó','nhất định, chắc chắn','你一定会赢。'],['输','shū','động','thua','我们队输了。'],['早','zǎo','tính','sớm','他每天起得很早。'],['晚','wǎn','tính','trễ, muộn','她睡得很晚。'],['打(球)','dǎ (qiú)','động','đánh, chơi (bóng)','我们去打球吧。'],['网球','wǎngqiú','danh','quần vợt, tennis','她网球打得很好。'],['篮球','lánqiú','danh','bóng rổ','他爱打篮球。'],['做','zuò','động','làm, thực hiện','她菜做得很好。'],['打字','dǎ zì','','đánh máy','他打字打得很快。'],['场','chǎng','lượng','(lượng từ cho trận đấu) trận','今天有一场比赛。'],['吸烟(抽烟)','xī yān (chōu yān)','','hút thuốc','这儿不能吸烟。']],
+names:[['罗纳尔多','Luónà’ěrduō','Ronaldo (cầu thủ người Brazil)'],['巴西','Bāxī','Brazil']],
+lines:[['小王','玛丽，你会游泳吗？','Mǎlì, nǐ huì yóuyǒng ma?','Mary, bạn biết bơi không?'],
+['玛丽','会，我游得不错。你呢？','Huì, wǒ yóu de búcuò. Nǐ ne?','Biết, mình bơi khá. Còn bạn?'],
+['小王','我是旱鸭子，一点儿也不会。真羡慕你！','Wǒ shì hànyāzi, yìdiǎnr yě bú huì. Zhēn xiànmù nǐ!','Mình là “vịt cạn”, chẳng biết bơi tí nào. Ngưỡng mộ bạn thật!'],
+['玛丽','那你爱什么运动？','Nà nǐ ài shénme yùndòng?','Vậy bạn thích môn thể thao nào?'],
+['小王','我爱踢足球，可是踢得不太好。','Wǒ ài tī zúqiú, kěshì tī de bú tài hǎo.','Mình thích đá bóng, nhưng đá không giỏi lắm.'],
+['玛丽','今天晚上有一场足球比赛，你看不看？','Jīntiān wǎnshang yǒu yì chǎng zúqiú bǐsài, nǐ kàn bu kàn?','Tối nay có một trận bóng đá, bạn có xem không?'],
+['小王','我得陪女朋友去听音乐会。哪两个队比赛？','Wǒ děi péi nǚpéngyou qù tīng yīnyuèhuì. Nǎ liǎng ge duì bǐsài?','Mình phải đi nghe hòa nhạc với bạn gái. Đội nào đấu với đội nào?'],
+['玛丽','巴西队和中国队。你猜哪个队会赢？','Bāxī duì hé Zhōngguó duì. Nǐ cāi nǎge duì huì yíng?','Đội Brazil và đội Trung Quốc. Bạn đoán đội nào sẽ thắng?'],
+['小王','我估计巴西队会赢，巴西的球星踢得特别棒。','Wǒ gūjì Bāxī duì huì yíng, Bāxī de qiúxīng tī de tèbié bàng.','Mình đoán đội Brazil sẽ thắng, các ngôi sao Brazil đá cực hay.'],
+['玛丽','我想中国队一定不会输。','Wǒ xiǎng Zhōngguó duì yídìng bú huì shū.','Mình nghĩ đội Trung Quốc chắc chắn sẽ không thua.']],
+gram:[{pt:'Bổ ngữ trình độ: V/A + 得 + bổ ngữ',vi:'Nói rõ mức độ, trạng thái của hành động. Phủ định: 不 đặt trước bổ ngữ. Câu hỏi: dạng khẳng định – phủ định của bổ ngữ hoặc 怎么样.',ex:[['——你游泳游得怎么样？——我游得不错。','Nǐ yóuyǒng yóu de zěnmeyàng? — Wǒ yóu de búcuò.','Bạn bơi thế nào? — Tôi bơi khá.'],['我足球踢得不太好。','Wǒ zúqiú tī de bú tài hǎo.','Tôi đá bóng không giỏi lắm.'],['她唱得好不好？','Tā chàng de hǎo bu hǎo?','Cô ấy hát có hay không?']]},
+{pt:'Có tân ngữ: lặp lại động từ',vi:'Khi động từ có cả tân ngữ và bổ ngữ trình độ, phải lặp lại động từ: V + O + V + 得 + bổ ngữ. Cũng có thể đưa tân ngữ lên trước động từ hoặc trước chủ ngữ.',ex:[['我唱歌唱得不错。','Wǒ chàng gē chàng de búcuò.','Tôi hát khá hay.'],['他汉语说得很流利。','Tā Hànyǔ shuō de hěn liúlì.','Anh ấy nói tiếng Trung rất lưu loát.']]},
+{pt:'会 (trợ động từ)',vi:'(1) Biết làm một kỹ năng nhờ học tập: 会游泳, 会说汉语. (2) Khả năng sẽ xảy ra: 会下雨吗？',ex:[['他会说一点儿汉语。','Tā huì shuō yìdiǎnr Hànyǔ.','Anh ấy biết nói một chút tiếng Trung.'],['今天不会下雨吧？','Jīntiān bú huì xià yǔ ba?','Hôm nay chắc không mưa đâu nhỉ?']]},
+{pt:'得 děi',vi:'“Phải, cần phải” (khẩu ngữ). Phủ định không dùng 不得 mà dùng 不用.',ex:[['我得陪女朋友去听音乐会。','Wǒ děi péi nǚpéngyou qù tīng yīnyuèhuì.','Tôi phải đi nghe hòa nhạc cùng bạn gái.']]},
+{pt:'不怎么样',vi:'Lời đánh giá, nghĩa tương đương 不好 “chẳng ra sao”.',ex:[['他踢得不怎么样。','Tā tī de bù zěnmeyàng.','Anh ấy đá chẳng ra sao.']]}],
+chars:[{c:'游',p:'yóu',n:12,r:'氵 (thủy – nước)',s:'Trái – giữa – phải: 氵 + 方 + 𠂉子',t:'Ba phần chia đều; 方 ở giữa viết hẹp.',w:'游泳'},{c:'泳',p:'yǒng',n:8,r:'氵 (thủy – nước)',s:'Trái – phải: 氵 + 永',t:'永 bắt đầu bằng nét chấm trên đầu, rồi ngang gập móc.',w:'游泳'},{c:'球',p:'qiú',n:11,r:'王 (ngọc)',s:'Trái – phải: 王 + 求',t:'王 bên trái nét ngang cuối thành nét hất; 求 có nét chấm phía trên bên phải.',w:'足球、篮球、网球'},{c:'赢',p:'yíng',n:17,r:'亡 / 贝',s:'Trên – dưới: 亡 + 口 + 月 贝 凡',t:'Chữ nhiều nét: viết phần trên 亡口 trước, phần dưới chia ba: 月, 贝, 凡.',w:'赢、输赢'}],
+talk:[['Hỏi bạn có biết bơi không, bơi thế nào, và trả lời về bản thân.','你会游泳吗？——会，我游得不太好。'],['Khen một người bạn nói tiếng Trung giỏi và đáp lời khen.','你汉语说得真棒！——哪里哪里。'],['Dự đoán đội nào sẽ thắng trận tối nay.','我估计巴西队会赢。'],['Từ chối lời rủ đi xem bóng vì phải làm việc khác.','对不起，我得陪妈妈去商店。']],
+qs:[{t:'mc',q:'Chọn câu đúng:',o:['他游泳游得很好。','他游泳得很好。','他游得泳很好。','他很好游泳得。'],k:0,e:'Có tân ngữ thì lặp động từ: 游泳 + 游得很好.'},
+{t:'mc',q:'Phủ định của 他踢得很好 là:',o:['他踢得不好。','他不踢得好。','他没踢得好。','他踢不得好。'],k:0,e:'Phủ định đặt 不 trước bổ ngữ: 踢得不好.'},
+{t:'mc',q:'Câu hỏi đúng là:',o:['她唱得好不好？','她唱不唱得好？','她唱得好吗不？','她不唱得好吗？'],k:0,e:'Dạng khẳng định – phủ định của bổ ngữ: 唱得好不好.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['汉语他说得很流利'],w:['他','汉语','说得','很','流利'],e:'他汉语说得很流利。Tân ngữ có thể đưa lên trước động từ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','唱歌','唱得','不错'],e:'我唱歌唱得不错。'},
+{t:'mc',q:'我___陪女朋友去听音乐会，不能看比赛了。',o:['得 (děi)','会','可以','得 (de)'],k:0,e:'得 děi: phải.'},
+{t:'mc',q:'Phủ định của 我得去 (děi) là:',o:['我不用去。','我不得去。','我没得去。','我得不去。'],k:0,e:'Phủ định của 得 děi là 不用.'},
+{t:'mc',q:'我估计明天___下雨。',o:['会','得','该','可以'],k:0,e:'会 biểu thị khả năng sẽ xảy ra.'},
+{t:'mc',q:'今天晚上有一___足球比赛。',o:['场','家','只','顶'],k:0,e:'Trận đấu dùng lượng từ 场 chǎng.'},
+{t:'mc',a:'我爱踢足球，可是踢得不太好。',q:'Nghe rồi chọn ý đúng.',o:['Thích đá bóng nhưng đá không giỏi lắm','Không thích bóng đá','Đá bóng rất giỏi','Thích xem bóng đá trên tivi'],k:0,e:'踢得不太好: đá không giỏi lắm.'},
+{t:'mc',q:'“旱鸭子” dùng để chỉ:',o:['người không biết bơi','người bơi giỏi','con vịt quay','người lười'],k:0,e:'旱鸭子: “vịt cạn”, người không biết bơi.'},
+{t:'tf',q:'“他踢得不怎么样” nghĩa là anh ấy đá rất giỏi.',k:false,e:'Sai: 不怎么样 = 不好, chẳng ra sao.'}]},
+
+{no:20,zh:'明天我就要回国了',vi:'Mai tôi về nước rồi',
+vocab:[['过','guò','động','trải qua, (thời gian) trôi qua','时间过得真快。'],['虽然','suīrán','liên','mặc dù, tuy rằng','虽然很累，但是很愉快。'],['紧张','jǐnzhāng','tính','hồi hộp, căng thẳng','学习很紧张。'],['但是','dànshì','liên','nhưng, nhưng mà','汉语很难，但是很有意思。'],['愉快','yúkuài','tính','vui vẻ, vui sướng','我过得很愉快。'],['小时','xiǎoshí','danh','giờ, tiếng đồng hồ','我睡了八个小时。'],['送','sòng','động','tiễn đưa','我去机场送你。'],['才','cái','phó','mới (muộn hơn bình thường)','他十点才来。'],['半天','bàntiān','danh','nửa ngày, cả buổi, hồi lâu','我等了你半天。'],['因为','yīnwèi','liên','vì, bởi vì','因为堵车，所以我来晚了。'],['堵车','dǔ chē','','kẹt xe, tắc đường','早上常常堵车。'],['所以','suǒyǐ','liên','nên, cho nên','我病了，所以没去上课。'],['好','hǎo','phó','rất (好长时间)','我等了好长时间。'],['一会儿','yíhuìr','danh','một lát, một lúc','请等一会儿。'],['准备','zhǔnbèi','động, danh','chuẩn bị; sự chuẩn bị','你准备好了吗？'],['报纸','bàozhǐ','danh','báo','他在看报纸。'],['话','huà','danh','lời, chuyện','他的话我听懂了。'],['流利','liúlì','tính','lưu loát, trôi chảy','你汉语说得很流利。'],['安静','ānjìng','tính','yên tĩnh, yên ổn','图书馆很安静。'],['邻居','línjū','danh','hàng xóm, láng giềng','他是我的邻居。']],
+names:[['巴黎','Bālí','Paris'],['河内','Hénèi','Hà Nội']],
+lines:[['小王','玛丽，时间过得真快，你来北京已经一年了。','Mǎlì, shíjiān guò de zhēn kuài, nǐ lái Běijīng yǐjing yì nián le.','Mary, thời gian trôi nhanh thật, bạn đến Bắc Kinh đã một năm rồi.'],
+['玛丽','是啊，下星期我就要回国了。','Shì a, xià xīngqī wǒ jiù yào huí guó le.','Ừ, tuần sau mình về nước rồi.'],
+['小王','这一年你过得愉快吗？','Zhè yì nián nǐ guò de yúkuài ma?','Năm qua bạn sống có vui không?'],
+['玛丽','虽然学习很紧张，但是我过得很愉快。','Suīrán xuéxí hěn jǐnzhāng, dànshì wǒ guò de hěn yúkuài.','Tuy học hành căng thẳng nhưng mình sống rất vui.'],
+['小王','你的汉语说得很流利了。','Nǐ de Hànyǔ shuō de hěn liúlì le.','Bạn nói tiếng Trung lưu loát rồi đấy.'],
+['玛丽','哪里哪里，还差得远呢。','Nǎlǐ nǎlǐ, hái chà de yuǎn ne.','Đâu có, còn kém xa lắm.'],
+['小王','从北京到河内坐飞机要多长时间？','Cóng Běijīng dào Hénèi zuò fēijī yào duō cháng shíjiān?','Từ Bắc Kinh đến Hà Nội đi máy bay mất bao lâu?'],
+['玛丽','不太长，三个多小时就到了。','Bú tài cháng, sān ge duō xiǎoshí jiù dào le.','Không lâu lắm, hơn ba tiếng là đến.'],
+['小王','那天我去机场送你。','Nà tiān wǒ qù jīchǎng sòng nǐ.','Hôm đó mình ra sân bay tiễn bạn.'],
+['玛丽','谢谢！那天早上可能堵车，你得早点儿出来。','Xièxie! Nà tiān zǎoshang kěnéng dǔ chē, nǐ děi zǎo diǎnr chūlai.','Cảm ơn! Sáng hôm đó có thể tắc đường, bạn phải ra sớm một chút.'],
+['小王','没问题。上次因为堵车，所以我一个半小时才到机场。','Méi wèntí. Shàng cì yīnwèi dǔ chē, suǒyǐ wǒ yí ge bàn xiǎoshí cái dào jīchǎng.','Không vấn đề gì. Lần trước vì tắc đường nên mình mất một tiếng rưỡi mới đến sân bay.']],
+gram:[{pt:'Bổ ngữ thời lượng',vi:'Cho biết hành động hoặc trạng thái kéo dài bao lâu: V + (了) + thời lượng. Hỏi: 多长时间？',ex:[['他睡了八个小时。','Tā shuìle bā ge xiǎoshí.','Anh ấy ngủ tám tiếng.'],['——你学了多长时间汉语？——学了一年。','Nǐ xuéle duō cháng shíjiān Hànyǔ? — Xuéle yì nián.','Bạn học tiếng Trung bao lâu rồi? — Một năm.']]},
+{pt:'Bổ ngữ thời lượng + tân ngữ',vi:'Có tân ngữ: lặp động từ (V + O + V + 了 + thời lượng), hoặc đặt thời lượng giữa động từ và tân ngữ: V + 了 + thời lượng + (的) + O. Nếu tân ngữ là đại từ nhân xưng: V + O + thời lượng.',ex:[['我等车等了好长时间。','Wǒ děng chē děngle hǎo cháng shíjiān.','Tôi đợi xe rất lâu.'],['他坐了三个小时(的)飞机。','Tā zuòle sān ge xiǎoshí (de) fēijī.','Anh ấy ngồi máy bay ba tiếng.'],['我等了他半天。','Wǒ děngle tā bàntiān.','Tôi đợi anh ấy cả buổi.']]},
+{pt:'Động từ không kéo dài + thời lượng',vi:'Với động từ không kéo dài được (来, 到, 下课, 结婚…), thời lượng chỉ khoảng thời gian tính từ lúc hành động xảy ra đến nay. Có 了 cả sau động từ và cuối câu: hành động vẫn đang tiếp tục.',ex:[['我来北京一个多月了。','Wǒ lái Běijīng yí ge duō yuè le.','Tôi đến Bắc Kinh được hơn một tháng rồi.'],['我们学了两个月了。','Wǒmen xuéle liǎng ge yuè le.','Chúng tôi đã học được hai tháng (và vẫn đang học).']]},
+{pt:'才 và 就',vi:'就: sớm, nhanh, dễ hơn dự kiến. 才: muộn, chậm, khó hơn dự kiến. Câu có 才 không dùng 了 cuối câu.',ex:[['他七点就来了。','Tā qī diǎn jiù lái le.','Anh ấy bảy giờ đã đến rồi (sớm).'],['他十点才来。','Tā shí diǎn cái lái.','Anh ấy mười giờ mới đến (muộn).']]},
+{pt:'虽然……但是…… / 因为……所以……',vi:'虽然……但是……: “tuy… nhưng…” (quan hệ nhượng bộ). 因为……所以……: “vì… nên…” (nguyên nhân – kết quả).',ex:[['虽然学习很紧张，但是我过得很愉快。','Suīrán xuéxí hěn jǐnzhāng, dànshì wǒ guò de hěn yúkuài.','Tuy học căng thẳng nhưng tôi sống rất vui.'],['因为堵车，所以我来晚了。','Yīnwèi dǔ chē, suǒyǐ wǒ lái wǎn le.','Vì tắc đường nên tôi đến muộn.']]},
+{pt:'哪里哪里 / 还差得远呢',vi:'Lời đáp khiêm tốn khi được khen.',ex:[['——你汉语说得真好！——哪里哪里，还差得远呢。','Nǐ Hànyǔ shuō de zhēn hǎo! — Nǎlǐ nǎlǐ, hái chà de yuǎn ne.','Bạn nói tiếng Trung giỏi thật! — Đâu có, còn kém xa.']]}],
+chars:[{c:'虽',p:'suī',n:9,r:'虫 (trùng)',s:'Trên – dưới: 口 + 虫',t:'口 ở trên viết nhỏ; nét chấm cuối của 虫 viết sau cùng.',w:'虽然'},{c:'紧',p:'jǐn',n:10,r:'糸 (mịch – sợi)',s:'Trên – dưới: 〢又 + 糸',t:'Phần trên hai nét sổ ngắn rồi 又; phần dưới 糸 viết gọn, cân giữa.',w:'紧张'},{c:'因',p:'yīn',n:6,r:'囗 (vi – vây quanh)',s:'Bao quanh: 囗 + 大',t:'Viết khung trái, trên – phải trước; 大 bên trong; nét ngang đáy đóng khung sau cùng.',w:'因为'},{c:'所',p:'suǒ',n:8,r:'斤 (cân)',s:'Trái – phải: 户 (biến thể) + 斤',t:'Hai nửa cao bằng nhau; nét sổ của 斤 dài hơn.',w:'所以'}],
+talk:[['Bạn học tiếng Trung bao lâu rồi? Mỗi ngày học mấy tiếng?','我学了一年汉语了，每天学两个小时。'],['Kể lần bạn đi muộn và lý do (dùng 因为……所以……, 才).','因为堵车，所以我九点才到学校。'],['Bạn được khen nói tiếng Trung giỏi. Đáp lại khiêm tốn.','哪里哪里，还差得远呢。'],['Nói cảm nghĩ về thời gian học: vất vả nhưng vui.','虽然学习很紧张，但是我过得很愉快。']],
+qs:[{t:'mc',q:'Chọn câu đúng:',o:['他睡了八个小时。','他八个小时睡了。','他睡八个小时了了。','他了睡八个小时。'],k:0,e:'V + 了 + thời lượng.'},
+{t:'mc',q:'Chọn câu đúng:',o:['我等了他半天。','我等了半天他。','我半天等了他。','我等他了半天。'],k:0,e:'Tân ngữ là đại từ nhân xưng: V + O + thời lượng.'},
+{t:'mc',q:'Câu nào đúng?',o:['他坐了三个小时的飞机。','他坐飞机了三个小时。','他三个小时坐了飞机。','他坐了飞机三个小时的。'],k:0,e:'V + 了 + thời lượng + (的) + tân ngữ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','来','北京','一个多月','了'],e:'我来北京一个多月了。'},
+{t:'mc',q:'Lớp học bắt đầu lúc 8 giờ. 他七点半___来了。',o:['就','才','也','都'],k:0,e:'Đến sớm hơn dự kiến → 就……了.'},
+{t:'mc',q:'Lớp học bắt đầu lúc 8 giờ. 他九点___来。',o:['才','就','也','了'],k:0,e:'Đến muộn → 才, không có 了 cuối câu.'},
+{t:'mc',q:'___学习很紧张，___我过得很愉快。',o:['虽然……但是……','因为……所以……','一边……一边……','有的……有的……'],k:0,e:'Quan hệ nhượng bộ: tuy… nhưng…'},
+{t:'mc',q:'___堵车，___我来晚了。',o:['因为……所以……','虽然……但是……','一边……一边……','……了……就……'],k:0,e:'Nguyên nhân – kết quả: vì… nên…'},
+{t:'mc',a:'从北京到河内坐飞机要三个多小时。',q:'Nghe rồi trả lời: 坐飞机要多长时间？',o:['Hơn ba tiếng','Ba tiếng rưỡi đúng','Mười mấy tiếng','Hơn một tiếng'],k:0,e:'三个多小时: hơn ba tiếng.'},
+{t:'mc',q:'Ai đó khen “你汉语说得真流利！”. Đáp lại thế nào cho khiêm tốn?',o:['哪里哪里，还差得远呢。','是啊，我说得很好。','不客气。','没关系。'],k:0,e:'Lời đáp khiêm tốn: 哪里哪里 / 还差得远呢.'},
+{t:'mc',q:'Hỏi thời lượng dùng:',o:['多长时间？','几点？','什么时候？','怎么样？'],k:0,e:'多长时间: bao lâu. 几点/什么时候 hỏi thời điểm.'},
+{t:'tf',q:'Câu “我们学了两个月了” cho biết việc học vẫn đang tiếp tục.',k:true,e:'Đúng: 了 sau động từ và 了 cuối câu → hành động vẫn tiếp diễn.'}]}
+];
+
+/* Ôn tập theo chủ đề */
+const MW=['家','顶','只','枝','场','件','条','位','本','张','杯','瓶','双','辆','个'];
+const MWN=[['商店','家',['家','个'],'cửa hàng'],['公司','家',['家','个'],'công ty'],['帽子','顶',['顶','个'],'mũ'],['烤鸭','只',['只'],'vịt quay'],['花','枝',['枝'],'cành hoa'],['足球比赛','场',['场'],'trận bóng đá'],['衬衣','件',['件'],'áo sơ mi'],['衣服','件',['件'],'quần áo'],['裙子','条',['条'],'váy'],['裤子','条',['条'],'quần'],['先生','位',['位','个'],'ông, ngài'],['老师','位',['位','个'],'thầy cô'],['书','本',['本'],'sách'],['邮票','张',['张'],'tem'],['照片','张',['张'],'ảnh'],['咖啡','杯',['杯','瓶'],'cà phê'],['水','瓶',['瓶','杯'],'nước'],['鞋','双',['双','只'],'giày'],['自行车','辆',['辆'],'xe đạp'],['狗','只',['只','条'],'chó'],['人','个',['个','位'],'người']];
+const MWINFO=[['个','gè','phổ biến nhất: người, vật không có lượng từ riêng'],['家','jiā','cửa hàng, công ty, nhà hàng'],['位','wèi','người (kính trọng): 一位先生'],['本','běn','sách, vở'],['张','zhāng','vật phẳng: giấy, tem, ảnh, vé, bàn'],['件','jiàn','áo, quần áo, sự việc'],['条','tiáo','vật dài: váy, quần, đường, cá'],['顶','dǐng','mũ, nón'],['只','zhī','động vật; một chiếc (trong đôi)'],['双','shuāng','đôi: giày, đũa'],['枝','zhī','cành hoa, cây bút'],['杯','bēi','cốc, chén: cà phê, trà'],['瓶','píng','chai, lọ: nước, bia'],['辆','liàng','xe: xe đạp, ô tô'],['场','chǎng','trận đấu, buổi biểu diễn, cơn mưa']];
+
+const TOPICS=[
+{id:'mw',t:'Lượng từ',d:'Số từ + lượng từ + danh từ: 一顶帽子、两条裙子.',rule:'Tiếng Trung giữa số từ (hoặc 这/那) và danh từ phải có lượng từ. 两 dùng trước lượng từ (两条), không nói 二条. Mỗi danh từ đi với lượng từ cố định, nên học cả cụm.',gen:'mw',qs:[
+{t:'mc',q:'Câu nào đúng?',o:['我买了两条裙子。','我买了二条裙子。','我买了两裙子。','我买了两个条裙子。'],k:0,e:'Trước lượng từ dùng 两, và không bỏ lượng từ.'},
+{t:'mc',q:'这___先生在等他爱人。',o:['位','只','张','条'],k:0,e:'Người (kính trọng) dùng 位.'},
+{t:'mc',q:'Chọn cụm SAI:',o:['一张书','一本书','一张邮票','一件衬衣'],k:0,e:'Sách dùng 本, không dùng 张.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['她','买了','三件','衬衣'],e:'她买了三件衬衣。'}]},
+{id:'le',t:'Trợ từ 了',d:'了 động thái (hoàn thành) và 了 ngữ khí (thay đổi) – bài 17, 18.',rule:'了 sau động từ: hành động đã hoàn thành (买了一顶帽子). 了 cuối câu: tình huống thay đổi (秋天了). Phủ định: 没 + động từ, bỏ 了. Chưa làm nhưng sẽ làm: 还没……呢. Sắp xảy ra: (就/快)要……了.',qs:[
+{t:'mc',q:'Trong “我吃了一只烤鸭”, 了 là:',o:['了 động thái: đã hoàn thành','了 ngữ khí: thay đổi','了 chỉ sắp xảy ra','không cần thiết'],k:0,e:'了 ngay sau động từ 吃 → hoàn thành.'},
+{t:'mc',q:'Trong “天晴了”, 了 là:',o:['了 ngữ khí: tình huống thay đổi','了 động thái: hoàn thành','了 chỉ tiếp diễn','了 chỉ câu hỏi'],k:0,e:'Trời đã chuyển sang quang → thay đổi.'},
+{t:'mc',q:'Phủ định của 他来了 là:',o:['他没来。','他不来了。','他没来了。','他来没了。'],k:0,e:'Phủ định việc đã xảy ra: 没 + V, bỏ 了.'},
+{t:'mc',q:'A：你吃饭了吗？（chưa ăn nhưng sắp ăn）　B：______',o:['还没吃呢。','不吃了。','没吃了。','吃没呢。'],k:0,e:'还没……呢.'},
+{t:'mc',q:'Câu nào SAI?',o:['他明天快要回国了。','他明天就要回国了。','他快要回国了。','他要回国了。'],k:0,e:'Có thời gian cụ thể dùng 就要……了.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','吃了','饭','就','去'],e:'我吃了饭就去。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['我今年二十岁了'],w:['今年','我','二十岁','了'],e:'今年我二十岁了。'},
+{t:'mc',q:'他是老师。→ Bây giờ anh ấy đã làm hướng dẫn viên:',o:['他现在是导游了。','他现在了是导游。','他现在是了导游。','他了现在是导游。'],k:0,e:'了 cuối câu báo tình huống mới.'}]},
+{id:'prog',t:'Hành động tiếp diễn',d:'正在/正/在……呢, 一边……一边…… – bài 16.',rule:'正在, 正, 在 đặt trước động từ; 呢 cuối câu; có thể kết hợp. Phủ định: 没(在) + V. 一边A一边B: làm hai việc cùng lúc.',qs:[
+{t:'mc',q:'Câu nào đúng?',o:['外边正下雨呢。','外边下雨正呢。','外边正在下雨了。','外边正下呢雨。'],k:0,e:'正 + V + O + 呢.'},
+{t:'mc',q:'A：莉莉正在看电视吗？（không, đang gọi điện）　B：______',o:['没有，她在打电话呢。','不，她正在不看电视。','没有，她打电话了。','不是，她打电话正在。'],k:0,e:'Phủ định: 没有; hành động đang làm: 在……呢.'},
+{t:'mc',q:'Chọn câu đúng:',o:['我一边吃饭一边看电视。','我一边吃饭，看电视一边。','我吃饭一边一边看电视。','一边我吃饭一边他看电视。'],k:0,e:'Cùng một chủ ngữ: 一边 + V1, 一边 + V2.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:[],w:['昨天','我去的时候','他','正在','睡觉'],e:'昨天我去的时候，他正在睡觉。Tiếp diễn ở quá khứ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['她们一边聊天儿一边喝咖啡'],w:['她们','一边','喝咖啡','一边','聊天儿'],e:'她们一边喝咖啡一边聊天儿。'}]},
+{id:'comp',t:'Bổ ngữ trình độ & thời lượng',d:'V得 + bổ ngữ (bài 19); V + thời lượng (bài 20).',rule:'Trình độ: V + 得 + A; có tân ngữ thì lặp động từ: 说汉语说得很流利. Phủ định 不 trước bổ ngữ. Thời lượng: V + 了 + thời lượng; có tân ngữ: lặp động từ hoặc V + 了 + thời lượng + (的) + O; tân ngữ là đại từ: V + O + thời lượng.',qs:[
+{t:'mc',q:'Câu nào đúng?',o:['他打字打得很快。','他打字得很快。','他打得字很快。','他很快打字得。'],k:0,e:'Có tân ngữ: lặp động từ.'},
+{t:'mc',q:'Câu nào đúng?',o:['他打篮球打了两个小时。','他打篮球两个小时了打。','他两个小时打篮球了。','他打了篮球两个小时。'],k:0,e:'Lặp động từ: V + O + V + 了 + thời lượng.'},
+{t:'mc',q:'Chọn câu hỏi phù hợp cho câu trả lời “我睡了七个小时”.',o:['你睡了多长时间？','你几点睡觉？','你什么时候睡觉？','你睡得怎么样？'],k:0,e:'Hỏi thời lượng: 多长时间.'},
+{t:'mc',q:'Chọn câu hỏi phù hợp cho câu trả lời “我游得不太好”.',o:['你游泳游得怎么样？','你游了多长时间？','你什么时候游泳？','你会游泳吗？'],k:0,e:'Hỏi mức độ: V得怎么样.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['她','网球','打得','特别','棒'],e:'她网球打得特别棒。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我们','学了','两个月','了'],e:'我们学了两个月了。'}]},
+{id:'modal',t:'Động từ năng nguyện',d:'会、能、可以、得 (děi)、可能、该.',rule:'会: biết (kỹ năng học được); sẽ (khả năng). 能: có khả năng, điều kiện cho phép. 可以: được phép. 得 (děi): phải (phủ định 不用). 可能: có lẽ. 该……了: đến lúc phải.',qs:[
+{t:'mc',q:'我___游泳，可是今天感冒了，不___游。',o:['会……能','能……会','可以……会','得……能'],k:0,e:'会: biết bơi (kỹ năng); 能: điều kiện cho phép.'},
+{t:'mc',q:'这儿___吸烟吗？',o:['可以','会','得','该'],k:0,e:'Xin phép: 可以……吗？'},
+{t:'mc',q:'太晚了，我___走了。',o:['得 (děi)','会','可能','可以'],k:0,e:'得 děi: phải.'},
+{t:'mc',q:'他没来上课，___病了。',o:['可能','会','得','可以'],k:0,e:'可能: có lẽ (phỏng đoán).'},
+{t:'mc',q:'十二点了，___吃饭了。',o:['该','会','能','得'],k:0,e:'该……了: đến lúc phải.'},
+{t:'mc',q:'他会说一点儿汉语。Ở đây 会 nghĩa là:',o:['biết (do học)','sẽ','được phép','phải'],k:0,e:'会 + kỹ năng học được.'}]},
+{id:'conj',t:'Liên từ & cặp từ nối',d:'有的…有的, 一边…一边, 虽然…但是, 因为…所以, 才/就.',rule:'Ghép đúng cặp: 虽然……但是…… (tuy… nhưng…), 因为……所以…… (vì… nên…), 有的……有的…… (người thì… người thì…), 一边……一边…… (vừa… vừa…), ……了……就…… (xong… là…). 才: muộn/chậm; 就: sớm/nhanh.',qs:[
+{t:'mc',q:'___我很喜欢踢足球，___踢得不好。',o:['虽然……但是……','因为……所以……','一边……一边……','有的……有的……'],k:0,e:'Nhượng bộ: tuy… nhưng…'},
+{t:'mc',q:'___他病了，___今天没来上课。',o:['因为……所以……','虽然……但是……','有的……有的……','一边……一边……'],k:0,e:'Nguyên nhân – kết quả.'},
+{t:'mc',q:'同学们___在唱歌，___在跳舞。',o:['有的……有的……','因为……所以……','虽然……但是……','才……就……'],k:0,e:'Chia nhóm người làm việc khác nhau.'},
+{t:'mc',q:'飞机八点起飞，他六点___到了机场。',o:['就','才','也','还'],k:0,e:'Đến sớm → 就……了.'},
+{t:'mc',q:'我等了他一个小时，他___来。',o:['才','就','都','也'],k:0,e:'Đến muộn → 才.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['因为','堵车','所以','我','来晚了'],e:'因为堵车，所以我来晚了。'}]},
+{id:'season',t:'Thời tiết & bốn mùa',d:'Từ vựng bài 18 và cách nói sự thay đổi.',rule:'春天 – 暖和；夏天 – 热；秋天 – 凉；冬天 – 冷. Hiện tượng: 晴、阴、下雨、刮风. Nói sự thay đổi dùng 了: 天晴了、刮风了.',qs:[
+{t:'mc',q:'冬天了，天气___了。',o:['冷','热','暖和','胖'],k:0,e:'冬天 – 冷.'},
+{t:'mc',q:'Chọn cặp đúng:',o:['春天 – 暖和','夏天 – 冷','冬天 – 热','秋天 – 晴天'],k:0,e:'Mùa xuân ấm áp.'},
+{t:'mc',q:'“Trời nổi gió rồi” là:',o:['刮风了。','下风了。','开风了。','打风了。'],k:0,e:'Gió dùng động từ 刮.'},
+{t:'mc',q:'“Trời mưa rồi” là:',o:['下雨了。','刮雨了。','开雨了。','雨下了了。'],k:0,e:'Mưa dùng động từ 下.'},
+{t:'mc',a:'天晴了，我们去爬山吧。',q:'Nghe rồi chọn ý đúng.',o:['Trời quang rồi, rủ đi leo núi','Trời mưa, ở nhà','Trời âm u, có thể mưa','Trời lạnh, đi mua áo'],k:0,e:'天晴了: trời quang rồi.'}]}
+];
+
+L.push(
+{no:21,zh:'你去过香山吗',vi:'Bạn đã đến Hương Sơn chưa',
+vocab:[['过','guo','trợ','(chỉ hành động đã từng xảy ra) đã, từng, qua','我去过香山。'],['自己','zìjǐ','đại','tự, tự mình, bản thân','我自己去的。'],['行','xíng','tính','giỏi, cừ, tài, khá','你真行！'],['次','cì','lượng','lần (lượng từ động tác)','我去过两次。'],['第','dì','tiền tố','thứ (số thứ tự)','这是我第一次来中国。'],['除了……以外','chúle… yǐwài','','ngoài… ra','除了烤鸭以外，我还吃过很多小吃。'],['些','xiē','lượng','một số, một ít','我买了一些水果。'],['有名','yǒumíng','tính','nổi tiếng, có tiếng','全聚德很有名。'],['风味','fēngwèi','danh','phong vị, hương vị địa phương','这是北京风味的小吃。'],['小吃','xiǎochī','danh','món ăn vặt, món ăn bình dân','你吃过北京小吃吗？'],['差不多','chàbuduō','phó','gần như, xấp xỉ','我差不多都吃过。'],['真','zhēn','tính','thật, quả thật (là)','是真的吗？'],['盘','pán','lượng','(lượng từ cho băng cát-xét) băng, cuộn','我买了一盘磁带。'],['磁带','cídài','danh','băng cát-xét','这盘磁带很好听。'],['好听','hǎotīng','tính','nghe hay, êm tai','这首歌真好听。'],['可','kě','phó','thật là, rất là','这个歌可好听了。'],['遍','biàn','lượng','lần, lượt (từ đầu đến cuối)','请再说一遍。'],['简单','jiǎndān','tính','đơn giản; (phủ định) tầm thường','你真不简单！'],['从来','cónglái','phó','từ trước tới nay, xưa nay','我从来没去过上海。'],['英语','Yīngyǔ','danh','tiếng Anh','你学过英语吗？'],['假','jiǎ','tính','giả, dối trá','这是假的。'],['去年','qùnián','danh','năm ngoái, năm trước','我是去年来的。'],['毕业','bì yè','','tốt nghiệp','他去年毕业了。'],['出差','chū chāi','','đi công tác','爸爸去上海出差了。'],['封','fēng','lượng','(lượng từ cho thư từ) bức, phong, lá','我写了一封信。'],['乒乓球','pīngpāngqiú','danh','bóng bàn','我们打乒乓球吧。'],['排球','páiqiú','danh','bóng chuyền','她排球打得很好。']],
+names:[['田中','Tiánzhōng','Điền Trung (họ người Nhật, Tanaka)'],['大连','Dàlián','Đại Liên (thành phố ở Trung Quốc)'],['美国','Měiguó','nước Mỹ']],
+lines:[['小王','玛丽，你去过长城吗？','Mǎlì, nǐ qùguo Chángchéng ma?','Mary, bạn đã đi Vạn Lý Trường Thành chưa?'],
+['玛丽','去过。','Qùguo.','Đi rồi.'],
+['小王','你是什么时候去的？','Nǐ shì shénme shíhou qù de?','Bạn đi lúc nào?'],
+['玛丽','我是去年去的，跟美国朋友一起去的。','Wǒ shì qùnián qù de, gēn Měiguó péngyou yìqǐ qù de.','Mình đi năm ngoái, đi cùng bạn người Mỹ.'],
+['小王','你们是怎么去的？','Nǐmen shì zěnme qù de?','Các bạn đi bằng gì?'],
+['玛丽','我们是坐火车去的。','Wǒmen shì zuò huǒchē qù de.','Bọn mình đi tàu hỏa.'],
+['小王','你吃过北京的小吃没有？','Nǐ chīguo Běijīng de xiǎochī méiyǒu?','Bạn đã ăn món ăn vặt Bắc Kinh chưa?'],
+['玛丽','吃过好几次了。除了烤鸭以外，有名的风味小吃我差不多都吃过。','Chīguo hǎo jǐ cì le. Chúle kǎoyā yǐwài, yǒumíng de fēngwèi xiǎochī wǒ chàbuduō dōu chīguo.','Ăn mấy lần rồi. Ngoài vịt quay ra, các món đặc sản nổi tiếng mình gần như đều ăn cả rồi.'],
+['小王','真的吗？你可真行！你听过这盘磁带吗？里边的歌可好听了。','Zhēn de ma? Nǐ kě zhēn xíng! Nǐ tīngguo zhè pán cídài ma? Lǐbian de gē kě hǎotīng le.','Thật à? Bạn giỏi thật đấy! Bạn đã nghe cuộn băng này chưa? Các bài hát trong đó hay lắm.'],
+['玛丽','没听过。我从来没学过中文歌。','Méi tīngguo. Wǒ cónglái méi xuéguo Zhōngwén gē.','Chưa nghe. Mình chưa bao giờ học bài hát tiếng Trung.'],
+['小王','我听了好多遍了，差不多都会唱了。','Wǒ tīngle hǎo duō biàn le, chàbuduō dōu huì chàng le.','Mình nghe nhiều lượt rồi, gần như hát được hết rồi.'],
+['玛丽','你真不简单！我也想听一下儿。','Nǐ zhēn bù jiǎndān! Wǒ yě xiǎng tīng yíxiàr.','Bạn thật không tầm thường! Mình cũng muốn nghe thử.']],
+gram:[{pt:'Trợ từ động thái 过',vi:'Động từ + 过: một việc đã từng xảy ra trong quá khứ, nhấn mạnh trải nghiệm. Phủ định: 没(有) + V + 过 (giữ 过). Câu hỏi: ……过……没有？',ex:[['我去过香山。','Wǒ qùguo Xiāngshān.','Tôi đã từng đến Hương Sơn.'],['我从来没学过英语。','Wǒ cónglái méi xuéguo Yīngyǔ.','Tôi chưa bao giờ học tiếng Anh.'],['你吃过烤鸭没有？','Nǐ chīguo kǎoyā méiyǒu?','Bạn ăn vịt quay bao giờ chưa?']]},
+{pt:'是……的',vi:'Nhấn mạnh thời gian, địa điểm, cách thức… của một việc đã xảy ra. 是 đặt trước phần cần nhấn mạnh (có thể lược), 的 ở cuối câu. Tân ngữ là danh từ thì 的 có thể đứng trước tân ngữ. Phủ định: 不是……的.',ex:[['我是上个月去的。','Wǒ shì shàng ge yuè qù de.','Tôi đi vào tháng trước.'],['我不是坐车去的，是骑车去的。','Wǒ bú shì zuò chē qù de, shì qí chē qù de.','Tôi không đi xe buýt, tôi đạp xe đi.'],['我是在全聚德吃的烤鸭。','Wǒ shì zài Quánjùdé chī de kǎoyā.','Tôi ăn vịt quay ở Toàn Tụ Đức.']]},
+{pt:'Động lượng từ 次 / 遍 / 下儿',vi:'Đứng sau động từ để chỉ số lần. 次: số lần nói chung; 遍: một lượt trọn vẹn từ đầu đến cuối; 一下儿: làm thử, làm nhanh một chút. Tân ngữ là đại từ thì đặt trước động lượng từ.',ex:[['我去过两次上海。','Wǒ qùguo liǎng cì Shànghǎi.','Tôi đã đến Thượng Hải hai lần.'],['请再说一遍。','Qǐng zài shuō yí biàn.','Xin nói lại một lượt.'],['我找过他三次。','Wǒ zhǎoguo tā sān cì.','Tôi đã tìm anh ấy ba lần.']]},
+{pt:'除了……以外，还/都……',vi:'除了……以外，还/也……: ngoài… ra còn (bổ sung). 除了……以外，都……: ngoài… ra đều (loại trừ).',ex:[['除了烤鸭以外，我还吃过很多小吃。','Chúle kǎoyā yǐwài, wǒ hái chīguo hěn duō xiǎochī.','Ngoài vịt quay, tôi còn ăn nhiều món ăn vặt.'],['除了小王以外，我们都去过长城。','Chúle Xiǎo Wáng yǐwài, wǒmen dōu qùguo Chángchéng.','Trừ Tiểu Vương, chúng tôi đều đã đi Trường Thành.']]},
+{pt:'是吗？/ 真的吗？· 可……了 · 不简单',vi:'是吗？真的吗？: ngạc nhiên, chưa tin lắm. 可 + tính từ + 了: nhấn mạnh mức độ cao. 不简单: thật giỏi, không tầm thường.',ex:[['这首歌可好听了。','Zhè shǒu gē kě hǎotīng le.','Bài hát này hay lắm.']]}],
+chars:[{c:'过',p:'guò / guo',n:6,r:'辶 (sước – đi)',s:'Nửa bao dưới – trái: 寸 + 辶',t:'Viết 寸 trước, 辶 sau cùng.',w:'去过、过来'},{c:'次',p:'cì',n:6,r:'欠 (khiếm)',s:'Trái – phải: 冫 + 欠',t:'冫 bên trái chỉ 2 nét; 欠 nét mác cuối kéo dài.',w:'一次、第一次'},{c:'第',p:'dì',n:11,r:'⺮ (trúc – tre)',s:'Trên – dưới: ⺮ + 弔',t:'Bộ ⺮ ở trên viết dẹt; phần dưới có nét sổ ở giữa kéo thẳng xuống.',w:'第一、第二次'},{c:'简',p:'jiǎn',n:13,r:'⺮ (trúc – tre)',s:'Trên – dưới: ⺮ + 间',t:'间 viết 门 trước rồi 日 bên trong.',w:'简单'}],
+talk:[['Hỏi bạn đã từng đi Trường Thành/Hương Sơn chưa; hỏi đi khi nào, với ai, bằng gì.','你去过长城吗？——去过。——你是什么时候去的？——我是去年去的。'],['Kể một nơi bạn chưa bao giờ đến nhưng rất muốn đến.','我从来没去过上海，我很想去。'],['Kể số lần bạn đã làm một việc (dùng 次, 遍).','这本小说我看过两遍。'],['Bạn ngạc nhiên khi nghe bạn mình đã ăn hết các món nổi tiếng. Phản ứng thế nào?','真的吗？你可真行！']],
+qs:[{t:'mc',q:'Phủ định của 我去过香山 là:',o:['我没去过香山。','我不去过香山。','我没去香山过。','我去没过香山。'],k:0,e:'Phủ định của V + 过: 没 + V + 过 (giữ 过).'},
+{t:'mc',q:'Câu nào đúng?',o:['你吃过烤鸭没有？','你吃烤鸭过没有？','你过吃烤鸭没有？','你吃过没有烤鸭了？'],k:0,e:'Câu hỏi: V + 过 + O + 没有？'},
+{t:'mc',q:'A：你是怎么来的？　B：______',o:['我是骑车来的。','我骑车来了的。','我是骑车来。','我来是骑车的。'],k:0,e:'Hỏi cách thức bằng 是……的, trả lời cũng dùng 是……的.'},
+{t:'mc',q:'Câu nào nhấn mạnh THỜI GIAN của việc đã xảy ra?',o:['他是去年毕业的。','他去年毕业了。','他去年要毕业。','他去年毕业过。'],k:0,e:'是 + thời gian + V + 的.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','从来','没','学过','英语'],e:'我从来没学过英语。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','是','跟朋友','一起','去的'],e:'我是跟朋友一起去的。'},
+{t:'mc',q:'这本小说很有意思，我看了三___。（đọc trọn từ đầu đến cuối）',o:['遍','次','盘','封'],k:0,e:'遍: một lượt trọn vẹn.'},
+{t:'mc',q:'我找过他两次。Nếu đổi tân ngữ thành 上海 thì câu đúng là:',o:['我去过两次上海。','我去过上海两次了的。','我两次去过上海了过。','我去两次过上海。'],k:0,e:'Tân ngữ là danh từ chỉ nơi chốn: V + 过 + số lần + O (hoặc V + 过 + O + số lần).'},
+{t:'mc',q:'___烤鸭以外，有名的小吃我差不多都吃过。',o:['除了','因为','虽然','要是'],k:0,e:'除了……以外: ngoài… ra.'},
+{t:'mc',a:'我听了好多遍了，差不多都会唱了。',q:'Nghe rồi chọn ý đúng.',o:['Nghe nhiều lượt, gần như hát được hết','Chưa nghe bao giờ','Nghe một lần, không thích','Không biết hát'],k:0,e:'听了好多遍: nghe nhiều lượt; 差不多都会唱了: gần như hát được hết.'},
+{t:'mc',q:'“这个歌可好听了” có nghĩa là:',o:['Bài hát này hay lắm.','Bài hát này có thể hay.','Bài hát này hết hay rồi.','Bài hát này nghe được.'],k:0,e:'可……了: nhấn mạnh mức độ cao.'},
+{t:'mc',q:'Lượng từ cho 信 (thư) là:',o:['封','盘','遍','排'],k:0,e:'一封信: một bức thư.'}]},
+
+{no:22,zh:'门开着',vi:'Cửa đang mở',
+vocab:[['开','kāi','động','mở, bật','门开着。'],['着','zhe','trợ','(biểu thị trạng thái/hành động kéo dài)','电视开着。'],['书架','shūjià','danh','giá sách, kệ sách','书架上放着很多书。'],['放','fàng','động','đặt, để','书放在桌子上。'],['椅子','yǐzi','danh','ghế tựa','他在椅子上坐着。'],['躺','tǎng','động','nằm','他在床上躺着。'],['地','de','trợ','(đứng sau tính từ… tạo thành trạng ngữ trước động từ)','他认真地看书。'],['超级','chāojí','tính','siêu cấp, siêu hạng','这是一家超级市场。'],['市场','shìchǎng','danh','chợ, thị trường','我去市场买菜。'],['立','lì','động','đứng, dựng (đứng) lên','门口立着一个牌子。'],['排','pái','lượng','hàng, dãy','一排一排的货架。'],['货架','huòjià','danh','giá/kệ bày hàng','货架上摆着很多东西。'],['整齐','zhěngqí','tính','ngay ngắn, gọn gàng','东西摆得很整齐。'],['摆','bǎi','động','bày, đặt, sắp xếp','桌子上摆着花。'],['各','gè','đại','các, tất cả','这儿有各种水果。'],['挂','guà','động','treo, mắc','墙上挂着一张地图。'],['牌子','páizi','danh','bảng, biển','门口挂着一个牌子。'],['勿','wù','phó','(ngăn cấm) không được, đừng','请勿吸烟。'],['书房','shūfáng','danh','phòng đọc sách, phòng làm việc','爸爸在书房里看书。'],['报','bào','danh','báo','他坐着看报。'],['沙发','shāfā','danh','ghế xô-pha','请在沙发上坐。'],['客厅','kètīng','danh','phòng khách','客厅里很安静。'],['猫','māo','danh','con mèo','我家有一只小猫。'],['窗台','chuāngtái','danh','bệ cửa sổ','窗台上趴着一只猫。'],['趴','pā','động','nằm sấp, nằm rạp xuống','小猫趴着睡觉。'],['窗户','chuānghu','danh','cửa sổ','窗户开着。'],['站','zhàn','động','đứng','老师站着。'],['戴','dài','động','đội (mũ), đeo (kính, đồng hồ)','他戴着帽子。'],['穿','chuān','động','mặc','她穿着一条红裙子。'],['抱','bào','động','ôm','妈妈抱着孩子。'],['拿','ná','động','cầm, lấy, nắm','他手里拿着一本书。'],['背','bēi','động','đeo (trên lưng), cõng','她背着一个包。'],['墙','qiáng','danh','tường','墙上挂着照片。'],['地图','dìtú','danh','bản đồ','这是一张中国地图。'],['哭','kū','động','khóc','孩子在哭。'],['生气','shēngqì','động','tức giận','别生气了。'],['认真','rènzhēn','tính','nghiêm túc, cẩn thận, chăm chỉ','他学习很认真。']],
+names:[],
+lines:[['小王','玛丽，你家的门开着，我就进来了。','Mǎlì, nǐ jiā de mén kāizhe, wǒ jiù jìnlai le.','Mary, cửa nhà bạn đang mở nên mình vào luôn.'],
+['玛丽','请进，请在沙发上坐吧。','Qǐng jìn, qǐng zài shāfā shang zuò ba.','Mời vào, mời ngồi xuống xô-pha.'],
+['小王','你家的客厅真漂亮！墙上挂着一张地图。','Nǐ jiā de kètīng zhēn piàoliang! Qiáng shang guàzhe yì zhāng dìtú.','Phòng khách nhà bạn đẹp thật! Trên tường treo một tấm bản đồ.'],
+['玛丽','那是越南地图。','Nà shì Yuènán dìtú.','Đó là bản đồ Việt Nam.'],
+['小王','书架上放着很多书，摆得整整齐齐的。','Shūjià shang fàngzhe hěn duō shū, bǎi de zhěngzhěngqíqí de.','Trên giá sách để rất nhiều sách, xếp ngay ngắn gọn gàng.'],
+['玛丽','我妈妈喜欢整齐。你看，她正在书房里认真地看报呢。','Wǒ māma xǐhuan zhěngqí. Nǐ kàn, tā zhèngzài shūfáng li rènzhēn de kàn bào ne.','Mẹ mình thích gọn gàng. Bạn xem, mẹ đang chăm chú đọc báo trong phòng đọc kìa.'],
+['小王','窗台上趴着一只小猫，真可爱！','Chuāngtái shang pāzhe yì zhī xiǎo māo, zhēn kě’ài!','Trên bệ cửa sổ có một chú mèo con đang nằm, đáng yêu thật!'],
+['玛丽','它每天都趴在那儿睡觉。','Tā měi tiān dōu pā zài nàr shuì jiào.','Ngày nào nó cũng nằm ở đó ngủ.'],
+['小王','门口的牌子上写着什么？','Ménkǒu de páizi shang xiězhe shénme?','Trên tấm biển ở cửa viết gì thế?'],
+['玛丽','写着“请勿吸烟”。','Xiězhe “qǐng wù xī yān”.','Viết “Xin đừng hút thuốc”.'],
+['小王','好，我不抽烟。我们坐着聊天儿吧。','Hǎo, wǒ bù chōu yān. Wǒmen zuòzhe liáo tiānr ba.','Được, mình không hút. Bọn mình ngồi nói chuyện nhé.']],
+gram:[{pt:'Động từ + 着: trạng thái kéo dài',vi:'着 sau động từ cho biết hành động hoặc trạng thái đang kéo dài. Phủ định: 没(有)……着. Câu hỏi: ……着没有？',ex:[['门开着，电视也开着。','Mén kāizhe, diànshì yě kāizhe.','Cửa đang mở, tivi cũng đang bật.'],['门没开着。','Mén méi kāizhe.','Cửa không mở.'],['窗户开着没有？','Chuānghu kāizhe méiyǒu?','Cửa sổ có đang mở không?']]},
+{pt:'Nơi chốn + V着 + người/vật (câu tồn hiện)',vi:'Miêu tả ở đâu có cái gì trong trạng thái nào: nơi chốn + động từ + 着 + số lượng + danh từ.',ex:[['墙上挂着一张地图。','Qiáng shang guàzhe yì zhāng dìtú.','Trên tường treo một tấm bản đồ.'],['门口立着一个牌子。','Ménkǒu lìzhe yí ge páizi.','Ở cửa có dựng một tấm biển.']]},
+{pt:'V1着 + V2: cách thức',vi:'V1着 chỉ cách thức, tư thế khi làm V2.',ex:[['小猫趴着睡觉。','Xiǎo māo pāzhe shuì jiào.','Con mèo nằm sấp ngủ.'],['妈妈喝着咖啡聊天儿。','Māma hēzhe kāfēi liáo tiānr.','Mẹ vừa uống cà phê vừa trò chuyện.']]},
+{pt:'Tính từ lặp lại: 好好儿、整整齐齐',vi:'Tính từ một âm tiết lặp AA (thường thêm 儿: 好好儿); hai âm tiết lặp AABB (整整齐齐). Lặp lại để tăng mức độ, sinh động; không dùng thêm 很.',ex:[['东西摆得整整齐齐的。','Dōngxi bǎi de zhěngzhěngqíqí de.','Đồ đạc bày ngay ngắn gọn gàng.'],['你好好儿休息吧。','Nǐ hǎohāor xiūxi ba.','Bạn nghỉ ngơi cho tốt nhé.']]},
+{pt:'Trạng ngữ + 地 + động từ',vi:'Tính từ (hoặc cụm từ) làm trạng ngữ đứng trước động từ, giữa có 地 (de).',ex:[['他们正在紧张地看比赛。','Tāmen zhèngzài jǐnzhāng de kàn bǐsài.','Họ đang hồi hộp xem trận đấu.'],['她认真地写作业。','Tā rènzhēn de xiě zuòyè.','Cô ấy chăm chỉ làm bài tập.']]}],
+chars:[{c:'着',p:'zhe',n:11,r:'目 (mục – mắt)',s:'Trên – dưới: 𦍌 + 目',t:'Nét phẩy dài của phần trên kéo xuống ôm lấy 目.',w:'开着、坐着'},{c:'放',p:'fàng',n:8,r:'攵 (phộc)',s:'Trái – phải: 方 + 攵',t:'方 bên trái nét ngang gập móc thu nhỏ; 攵 nét mác kéo dài.',w:'放、放心'},{c:'挂',p:'guà',n:9,r:'扌 (thủ – tay)',s:'Trái – phải: 扌 + 圭',t:'圭 là hai chữ 土 chồng lên nhau, chữ dưới rộng hơn.',w:'挂着'},{c:'站',p:'zhàn',n:10,r:'立 (lập – đứng)',s:'Trái – phải: 立 + 占',t:'立 bên trái nét ngang cuối thành nét hất.',w:'站着、车站'}],
+talk:[['Tả phòng của bạn: trên tường treo gì, trên giá để gì, trên bàn bày gì.','我的房间里，墙上挂着一张地图，书架上放着很多书。'],['Tả một người bạn: đang mặc gì, đội/đeo gì, cầm gì.','她穿着一条裙子，戴着帽子，手里拿着一本书。'],['Hỏi cửa sổ có đang mở không và trả lời.','窗户开着没有？——没开着。'],['Khuyên bạn đang ốm nghỉ ngơi cho tốt.','你好好儿休息吧。']],
+qs:[{t:'mc',q:'墙上___一张地图。',o:['挂着','挂了着','着挂','在挂着呢了'],k:0,e:'Nơi chốn + V着 + số lượng + danh từ.'},
+{t:'mc',q:'Phủ định của 门开着 là:',o:['门没开着。','门不开着。','门开着没。','门没开了。'],k:0,e:'Phủ định: 没(有) + V着.'},
+{t:'mc',q:'Câu hỏi đúng là:',o:['窗户开着没有？','窗户开没开着了？','窗户没开着吗了？','窗户着开没有？'],k:0,e:'……着没有？'},
+{t:'mc',q:'他___帽子。（đội mũ）',o:['戴着','穿着','拿着','背着'],k:0,e:'Mũ, kính, đồng hồ dùng 戴; quần áo dùng 穿.'},
+{t:'mc',q:'她___一条红裙子。',o:['穿着','戴着','抱着','挂着'],k:0,e:'Quần áo, váy dùng 穿.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['书架上','放着','很多','书'],e:'书架上放着很多书。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['小猫','在窗台上','趴着','睡觉'],e:'小猫在窗台上趴着睡觉。V1着 + V2.'},
+{t:'mc',q:'他___地看书。',o:['认真','认认真真很','很认真得','认真的得'],k:0,e:'Trạng ngữ + 地 + động từ: 认真地看书.'},
+{t:'mc',q:'Dạng lặp đúng của 整齐 là:',o:['整整齐齐','整齐整齐','整齐齐','很整整齐齐'],k:0,e:'Tính từ hai âm tiết lặp AABB, không thêm 很.'},
+{t:'mc',q:'“请勿吸烟” có nghĩa là:',o:['Xin đừng hút thuốc','Mời hút thuốc','Có thể hút thuốc','Phòng hút thuốc'],k:0,e:'勿: đừng, không được (văn viết, biển báo).'},
+{t:'mc',a:'墙上挂着一张越南地图。',q:'Nghe rồi chọn ý đúng.',o:['Trên tường treo bản đồ Việt Nam','Trên bàn để bản đồ','Trên giá có sách Việt Nam','Trên tường treo ảnh'],k:0,e:'墙上挂着一张越南地图.'},
+{t:'tf',q:'Trong câu “妈妈喝着咖啡聊天儿”, 喝着咖啡 chỉ cách thức của hành động 聊天儿.',k:true,e:'Đúng: V1着 + V2.'}]},
+
+{no:23,zh:'你打错了',vi:'Bạn gọi nhầm rồi',
+vocab:[['喂','wèi','thán','a lô','喂，你好！'],['错','cuò','tính','sai, nhầm','你打错了。'],['对','duì','tính','đúng, chính xác','你说得对。'],['一直','yìzhí','phó','luôn luôn, suốt','我一直在家。'],['呆','dāi','động','ở lại, ở yên','他在图书馆呆了一下午。'],['回来','huílai','động','trở về, trở lại, quay lại','他还没回来。'],['取','qǔ','động','lấy','我去取票。'],['一……就……','yī… jiù…','','hễ… là… / vừa… đã…','他一回来，我就告诉他。'],['完','wán','động','xong, hết, hoàn thành','我做完作业了。'],['麻烦','máfan','động, tính','làm phiền; phiền phức','麻烦您转告他。'],['转告','zhuǎngào','động','nhắn lại, chuyển lời','请你转告他。'],['票','piào','danh','vé','我买到票了。'],['清楚','qīngchu','tính','rõ ràng','我没听清楚。'],['看见','kànjiàn','động','nhìn thấy','你看见他了吗？'],['急','jí','tính','gấp, cấp bách','我有急事。'],['听见','tīngjiàn','động','nghe thấy','我没听见。'],['叫','jiào','động','gọi, kêu','我叫他，他没听见。'],['手机','shǒujī','danh','điện thoại di động','我给他打手机。'],['记','jì','động','nhớ, ghi nhớ','我记住了。'],['发','fā','động','gửi, phát','给他发短信吧。'],['短信','duǎnxìn','danh','tin nhắn','我收到你的短信了。'],['作业','zuòyè','danh','bài tập về nhà','我做完作业了。'],['修','xiū','động','sửa chữa, tu sửa','手表修好了。'],['手表','shǒubiǎo','danh','đồng hồ đeo tay','我的手表坏了。'],['接','jiē','động','đón, tiếp; nhận (điện thoại)','他没接电话。'],['停','tíng','động','dừng, ngừng','雨停了。'],['开始','kāishǐ','động, danh','bắt đầu','电影开始了。'],['讲','jiǎng','động','nói, giải thích, giảng','老师讲得很清楚。'],['懂','dǒng','động','hiểu, biết','我听懂了。']],
+names:[],
+lines:[['小王','喂，是玛丽吗？','Wèi, shì Mǎlì ma?','A lô, Mary phải không?'],
+['对方','不是，你打错了。','Bú shì, nǐ dǎ cuò le.','Không phải, bạn gọi nhầm rồi.'],
+['小王','对不起！','Duìbuqǐ!','Xin lỗi!'],
+['小王','喂，玛丽，大卫在吗？','Wèi, Mǎlì, Dàwèi zài ma?','A lô, Mary, David có đó không?'],
+['玛丽','他不在。他一直在图书馆呆着，还没回来。','Tā bú zài. Tā yìzhí zài túshūguǎn dāizhe, hái méi huílai.','Cậu ấy không có ở đây. Cậu ấy ở suốt trong thư viện, vẫn chưa về.'],
+['小王','麻烦你转告他，我买到火车票了，请他明天来取。','Máfan nǐ zhuǎngào tā, wǒ mǎidào huǒchēpiào le, qǐng tā míngtiān lái qǔ.','Phiền bạn nhắn lại với cậu ấy, mình mua được vé tàu rồi, mai cậu ấy đến lấy nhé.'],
+['玛丽','对不起，我没听清楚，请你再说一遍。','Duìbuqǐ, wǒ méi tīng qīngchu, qǐng nǐ zài shuō yí biàn.','Xin lỗi, mình nghe không rõ, bạn nói lại lần nữa nhé.'],
+['小王','我买到火车票了，请他明天来取。','Wǒ mǎidào huǒchēpiào le, qǐng tā míngtiān lái qǔ.','Mình mua được vé tàu rồi, mai cậu ấy đến lấy nhé.'],
+['玛丽','好，我记住了。他一回来，我就告诉他。','Hǎo, wǒ jìzhù le. Tā yì huílai, wǒ jiù gàosu tā.','Được, mình nhớ rồi. Cậu ấy vừa về là mình nói ngay.'],
+['小王','太好了！你给他打手机了吗？','Tài hǎo le! Nǐ gěi tā dǎ shǒujī le ma?','Tốt quá! Bạn đã gọi di động cho cậu ấy chưa?'],
+['玛丽','打了，他没接。','Dǎ le, tā méi jiē.','Gọi rồi, cậu ấy không nghe máy.'],
+['小王','那我给他发短信吧，他看见了一定会给我回电话。','Nà wǒ gěi tā fā duǎnxìn ba, tā kànjiàn le yídìng huì gěi wǒ huí diànhuà.','Vậy mình nhắn tin cho cậu ấy, cậu ấy thấy chắc chắn sẽ gọi lại.'],
+['玛丽','没问题。','Méi wèntí.','Không vấn đề gì.']],
+gram:[{pt:'Bổ ngữ kết quả',vi:'Động từ/tính từ đứng ngay sau động từ để nói kết quả của hành động: 买到, 记住, 做完, 听清楚, 打错, 看见, 听懂, 修好. Giữa động từ và bổ ngữ kết quả không chen gì vào.',ex:[['你要的书我给你准备好了。','Nǐ yào de shū wǒ gěi nǐ zhǔnbèi hǎo le.','Sách bạn cần tôi đã chuẩn bị xong cho bạn.'],['我已经做完饭了。','Wǒ yǐjing zuòwán fàn le.','Tôi đã nấu xong cơm.']]},
+{pt:'Phủ định và câu hỏi',vi:'Kết quả thường là việc đã hoàn thành nên phủ định dùng 没(有): 没听清楚. Câu hỏi: ……了没有？',ex:[['——你看见保罗了没有？——没看见。','Nǐ kànjiàn Bǎoluó le méiyǒu? — Méi kànjiàn.','Bạn có thấy Paul không? — Không thấy.'],['对不起，我没听清楚，请再说一遍。','Duìbuqǐ, wǒ méi tīng qīngchu, qǐng zài shuō yí biàn.','Xin lỗi, tôi nghe không rõ, xin nói lại.']]},
+{pt:'一……就……',vi:'“Vừa… là…, hễ… là…”: hai việc nối tiếp ngay.',ex:[['他一回来，我就告诉他。','Tā yì huílai, wǒ jiù gàosu tā.','Anh ấy vừa về là tôi nói ngay.'],['我一下课就给他打电话。','Wǒ yí xià kè jiù gěi tā dǎ diànhuà.','Tôi vừa tan học là gọi cho anh ấy.']]},
+{pt:'Câu thường dùng khi gọi điện',vi:'喂: a lô. 你打错了: bạn gọi nhầm rồi. 麻烦您……: phiền ông/bà… (nhờ giúp). 太……了: rất…. 没问题: không vấn đề gì (đồng ý giúp).',ex:[['麻烦您转告他一件事儿。','Máfan nín zhuǎngào tā yí jiàn shìr.','Phiền ông nhắn lại anh ấy một việc.'],['——请你帮我一下儿。——没问题！','Qǐng nǐ bāng wǒ yíxiàr. — Méi wèntí!','Bạn giúp tôi một chút nhé. — Không vấn đề gì!']]}],
+chars:[{c:'错',p:'cuò',n:13,r:'钅 (kim – kim loại)',s:'Trái – phải: 钅 + 昔',t:'钅 có 5 nét, nét cuối là nét hất.',w:'错、打错了'},{c:'完',p:'wán',n:7,r:'宀 (miên – mái nhà)',s:'Trên – dưới: 宀 + 元',t:'Nét cuối của 元 là nét cong móc kéo sang phải.',w:'做完、完了'},{c:'短',p:'duǎn',n:12,r:'矢 (thỉ – mũi tên)',s:'Trái – phải: 矢 + 豆',t:'矢 bên trái nét mác thành nét chấm.',w:'短信'},{c:'懂',p:'dǒng',n:15,r:'忄 (tâm đứng)',s:'Trái – phải: 忄 + 董',t:'董 = 艹 + 重; 重 có nét sổ xuyên giữa.',w:'听懂、看懂'}],
+talk:[['Gọi điện nhầm số: người nghe máy nói gì, bạn đáp gì.','喂，是小王吗？——不是，你打错了。——对不起！'],['Nhờ người nghe máy nhắn lại cho bạn mình một việc.','麻烦您转告他，明天下午我去找他。'],['Bạn nghe không rõ, đề nghị nói lại.','对不起，我没听清楚，请您再说一遍。'],['Kể những việc bạn đã làm xong hôm nay (dùng bổ ngữ kết quả).','我做完作业了，也洗完衣服了。']],
+qs:[{t:'mc',q:'Câu nào đúng?',o:['我做完作业了。','我做作业完了。','我完做作业了。','我做了完作业。'],k:0,e:'Động từ + bổ ngữ kết quả đi liền: 做完 + tân ngữ.'},
+{t:'mc',q:'Phủ định của 我听懂了 là:',o:['我没听懂。','我不听懂。','我没听懂了。','我听不懂了了。'],k:0,e:'Phủ định bổ ngữ kết quả: 没 + V + bổ ngữ, bỏ 了.'},
+{t:'mc',q:'A：喂，是小王吗？　B：不是，你打___了。',o:['错','完','懂','见'],k:0,e:'打错: gọi nhầm.'},
+{t:'mc',q:'我的手表修___了，可以用了。',o:['好','见','懂','错'],k:0,e:'修好: sửa xong, sửa được.'},
+{t:'mc',q:'他的手机号你记___了吗？',o:['住','见','完','错'],k:0,e:'记住: nhớ được, nhớ kỹ.'},
+{t:'mc',q:'刚才我___他往南门那边走了。',o:['看见','看懂','看完','看错'],k:0,e:'看见: nhìn thấy.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','一','回来','我','就','告诉他'],e:'他一回来，我就告诉他。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','没','听','清楚'],e:'我没听清楚。'},
+{t:'mc',q:'Muốn nhờ người khác nhắn lại, câu lịch sự nhất là:',o:['麻烦您转告他一下儿。','你告诉他！','转告他了。','他转告您吧。'],k:0,e:'麻烦您……: mẫu câu nhờ giúp lịch sự.'},
+{t:'mc',a:'对不起，我没听清楚，请你再说一遍。',q:'Nghe rồi chọn ý đúng.',o:['Nghe không rõ, đề nghị nói lại','Gọi nhầm số','Đã nghe hiểu hết','Không nghe máy'],k:0,e:'没听清楚: nghe không rõ; 再说一遍: nói lại một lượt.'},
+{t:'mc',a:'打了，他没接。',q:'Nghe rồi chọn ý đúng.',o:['Đã gọi nhưng anh ấy không nghe máy','Chưa gọi','Anh ấy đã nghe máy','Anh ấy gọi lại rồi'],k:0,e:'没接: không nghe máy.'},
+{t:'tf',q:'Trong câu “他看见了一定会给我回电话”, 看见 là động từ + bổ ngữ kết quả.',k:true,e:'Đúng: 看 + 见 (kết quả: thấy được).'}]},
+
+{no:24,zh:'她出去了',vi:'Cô ấy ra ngoài rồi',
+vocab:[['出','chū','động','ra','他出去了。'],['妨碍','fáng’ài','động','gây trở ngại, ảnh hưởng','不妨碍你吗？'],['屋','wū','danh','phòng, gian nhà','快进屋来吧。'],['那么','nàme','liên','thế thì, vậy thì','那么，我明天再来吧。'],['打扰','dǎrǎo','động','quấy rầy, làm phiền','对不起，打扰你了。'],['抱歉','bàoqiàn','tính','xin lỗi, có lỗi, áy náy','真抱歉，我来晚了。'],['让','ràng','động','để, khiến, bảo','让你久等了。'],['久','jiǔ','tính','lâu, lâu dài','好久不见！'],['叫','jiào','động','kêu, dặn, bảo','妈妈叫我早点儿回家。'],['帮','bāng','động','giúp','你帮我一下儿。'],['送','sòng','động','đưa, chuyển giao, tặng','我给你送照相机来了。'],['不好意思','bù hǎo yìsi','','ngại, ngượng ngùng, xấu hổ','真不好意思。'],['又','yòu','phó','lại','他又来了。'],['帮忙','bāng máng','','giúp đỡ, giúp','谢谢你帮忙。'],['别','bié','phó','đừng, không nên','别客气。'],['上','shàng','động','lên','你上来吧。'],['要是','yàoshi','liên','nếu, nếu như','要是你有空儿，就来吧。'],['马上','mǎshàng','phó','ngay, ngay lập tức','我马上就来。'],['下','xià','động','xuống','他下楼去了。'],['照相机','zhàoxiàngjī','danh','máy ảnh','我的照相机呢？'],['照相','zhào xiàng','','chụp ảnh','我们在这儿照相吧。'],['盒','hé','lượng, danh','hộp','一盒巧克力。'],['借','jiè','động','mượn, vay; cho mượn','我借了一本小说。'],['小说','xiǎoshuō','danh','tiểu thuyết','这本小说很有意思。'],['杂志','zázhì','danh','tạp chí','我买了两本杂志。'],['起来','qǐlai','động','lên, dậy','快起来！'],['跑','pǎo','động','chạy','他跑过来了。']],
+names:[],
+lines:[['小王','安娜，玛丽呢？','Ānnà, Mǎlì ne?','Anna, Mary đâu?'],
+['安娜','她出去了，可能马上就回来。你进来等她吧。','Tā chūqu le, kěnéng mǎshàng jiù huílai. Nǐ jìnlai děng tā ba.','Cô ấy ra ngoài rồi, có lẽ sắp về. Bạn vào trong đợi cô ấy nhé.'],
+['小王','不打扰你吧？','Bù dǎrǎo nǐ ba?','Không làm phiền bạn chứ?'],
+['安娜','不打扰，请进来坐吧。','Bù dǎrǎo, qǐng jìnlai zuò ba.','Không phiền đâu, mời vào ngồi.'],
+['玛丽','真抱歉，让你久等了。','Zhēn bàoqiàn, ràng nǐ jiǔ děng le.','Thật xin lỗi, để bạn đợi lâu.'],
+['小王','没什么。我给你送照相机来了。','Méi shénme. Wǒ gěi nǐ sòng zhàoxiàngjī lái le.','Không sao. Mình mang máy ảnh đến cho bạn đây.'],
+['玛丽','真不好意思，又麻烦你了。','Zhēn bù hǎo yìsi, yòu máfan nǐ le.','Ngại quá, lại làm phiền bạn rồi.'],
+['小王','别客气。你要借的小说我也拿来了。','Bié kèqi. Nǐ yào jiè de xiǎoshuō wǒ yě ná lái le.','Đừng khách sáo. Cuốn tiểu thuyết bạn muốn mượn mình cũng mang đến rồi.'],
+['玛丽','太好了！要是你有时间，我们就上楼去照相吧，楼上的风景很美。','Tài hǎo le! Yàoshi nǐ yǒu shíjiān, wǒmen jiù shàng lóu qù zhào xiàng ba, lóu shàng de fēngjǐng hěn měi.','Tốt quá! Nếu bạn có thời gian thì mình lên lầu chụp ảnh nhé, phong cảnh trên đó đẹp lắm.'],
+['小王','好啊。你先上去，我马上就上去。','Hǎo a. Nǐ xiān shàngqu, wǒ mǎshàng jiù shàngqu.','Được. Bạn lên trước, mình lên ngay.']],
+gram:[{pt:'Bổ ngữ xu hướng đơn: V + 来 / 去',vi:'Hành động hướng về phía người nói (hoặc vật được nói đến) dùng 来; hướng ra xa dùng 去.',ex:[['莉莉出去了，可能一会儿就回来。','Lìli chūqu le, kěnéng yíhuìr jiù huílai.','Lily ra ngoài rồi, có lẽ lát nữa về. (người nói ở trong ký túc xá)'],['我现在得上楼去。','Wǒ xiànzài děi shàng lóu qu.','Bây giờ tôi phải lên lầu. (người nói ở dưới)']]},
+{pt:'Bổ ngữ xu hướng kép: V + 上/下/进/出/回/过/起 + 来/去',vi:'上来, 下去, 进来, 出去, 回来, 过去, 起来…: vừa chỉ hướng di chuyển, vừa chỉ gần/xa so với người nói.',ex:[['我看见西蒙从外边走进来了。','Wǒ kànjiàn Xīméng cóng wàibian zǒu jìnlai le.','Tôi thấy Simon từ ngoài đi vào.'],['他跑过来了。','Tā pǎo guòlai le.','Anh ấy chạy lại đây rồi.']]},
+{pt:'Vị trí của tân ngữ',vi:'Tân ngữ chỉ nơi chốn bắt buộc đứng trước 来/去: 进屋来, 回国去. Tân ngữ chỉ sự vật có thể đứng trước hoặc sau 来/去.',ex:[['外边冷，快进屋来吧。','Wàibian lěng, kuài jìn wū lái ba.','Ngoài trời lạnh, mau vào nhà đi.'],['我买回来一些书。/ 我买回一些书来。','Wǒ mǎi huílai yìxiē shū. / Wǒ mǎi huí yìxiē shū lái.','Tôi mua về một ít sách.']]},
+{pt:'要是……就……',vi:'“Nếu… thì…” (khẩu ngữ).',ex:[['要是你有时间，我们就去照相吧。','Yàoshi nǐ yǒu shíjiān, wǒmen jiù qù zhào xiàng ba.','Nếu bạn có thời gian thì mình đi chụp ảnh nhé.']]},
+{pt:'Câu kiêm ngữ với 请 / 叫 / 让',vi:'Chủ ngữ + 请/叫/让 + người + động từ: mời/bảo/để ai làm gì. Người ở giữa vừa là tân ngữ của 请/叫/让, vừa là chủ ngữ của động từ sau.',ex:[['妈妈叫我早点儿回家。','Māma jiào wǒ zǎo diǎnr huí jiā.','Mẹ bảo tôi về nhà sớm.'],['真抱歉，让你久等了。','Zhēn bàoqiàn, ràng nǐ jiǔ děng le.','Thật xin lỗi, để bạn đợi lâu.']]},
+{pt:'Câu giao tiếp',vi:'……呢？(không có ngữ cảnh): hỏi ở đâu. 让你久等了: xin lỗi vì để chờ. 没什么: không có gì. 真不好意思: ngại quá. ……，是吗/是不是？: hỏi xác nhận. 多谢了: cảm ơn nhiều.',ex:[['——莉莉呢？——她出去了。','Lìli ne? — Tā chūqu le.','Lily đâu? — Cô ấy ra ngoài rồi.']]}],
+chars:[{c:'出',p:'chū',n:5,r:'凵 (khảm)',s:'Chữ độc thể',t:'Viết nét sổ giữa trước, rồi hai lớp 凵 từ trên xuống.',w:'出去、出来'},{c:'借',p:'jiè',n:10,r:'亻 (nhân đứng)',s:'Trái – phải: 亻 + 昔',t:'昔: hai nét sổ ngắn trên, ngang dài, rồi 日 bên dưới.',w:'借书'},{c:'跑',p:'pǎo',n:12,r:'⻊ (túc – chân)',s:'Trái – phải: ⻊ + 包',t:'⻊ nét cuối là nét hất; 包 nét cuối cong móc.',w:'跑、跑过来'},{c:'起',p:'qǐ',n:10,r:'走 (tẩu – chạy)',s:'Nửa bao dưới – trái: 走 + 己',t:'Viết 走 trước nhưng chừa nét mác; viết 己 rồi kéo nét mác của 走 đỡ bên dưới.',w:'起来、起床'}],
+talk:[['Có người đến tìm bạn cùng phòng nhưng bạn ấy đi ra ngoài. Bạn trả lời và mời người đó vào.','她出去了，马上就回来。你进来等她吧。'],['Bạn đến muộn, xin lỗi người đợi; người kia đáp lại.','真抱歉，让你久等了。——没什么。'],['Đứng ở dưới lầu gọi bạn xuống (dùng 下来).','你快下来吧！'],['Nhờ bạn giúp một việc, rồi cảm ơn.','你帮我一下儿，好吗？——好。——多谢了！']],
+qs:[{t:'mc',q:'Bạn đang ở trong phòng. Bạn cùng phòng vừa đi ra ngoài. Nói:',o:['她出去了。','她出来了。','她进去了。','她进来了。'],k:0,e:'Rời xa người nói: 出去.'},
+{t:'mc',q:'Bạn đang ở trên lầu, gọi bạn ở dưới:',o:['你上来吧！','你上去吧！','你下来吧！','你下去吧！'],k:0,e:'Đi lên về phía người nói (ở trên): 上来.'},
+{t:'mc',q:'外边冷，快___吧！',o:['进屋来','进来屋','来进屋','屋进来'],k:0,e:'Tân ngữ chỉ nơi chốn đứng trước 来/去: 进屋来.'},
+{t:'mc',q:'这些东西我打算明天就寄___。',o:['回国去','回去国','去回国','国回去'],k:0,e:'Nơi chốn 国 đứng trước 去.'},
+{t:'mc',q:'Câu nào đúng?',o:['我买回来一些书。','我买来回一些书。','我回来买一些书了来。','我一些书买回来来。'],k:0,e:'Tân ngữ là sự vật có thể đứng sau bổ ngữ xu hướng kép.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['妈妈','叫','我','早点儿','回家'],e:'妈妈叫我早点儿回家。Câu kiêm ngữ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['要是','你','有时间','我们','就','去照相吧'],e:'要是你有时间，我们就去照相吧。'},
+{t:'mc',q:'Bạn đến muộn, người kia đã đợi lâu. Nói gì?',o:['真抱歉，让你久等了。','没什么。','多谢了。','别客气。'],k:0,e:'让你久等了: xin lỗi vì để đợi lâu.'},
+{t:'mc',q:'“莉莉呢？” khi không có ngữ cảnh có nghĩa là:',o:['Lily ở đâu?','Lily thì sao?','Lily có khỏe không?','Lily là ai?'],k:0,e:'Danh từ + 呢 (không có ngữ cảnh) = hỏi ở đâu.'},
+{t:'mc',a:'她出去了，可能马上就回来。',q:'Nghe rồi chọn ý đúng.',o:['Cô ấy ra ngoài, có lẽ sắp về','Cô ấy về nước rồi','Cô ấy đang ở trong phòng','Cô ấy sẽ không về'],k:0,e:'出去了: ra ngoài rồi; 马上就回来: sắp về.'},
+{t:'mc',q:'A：谢谢你帮忙！　B：______',o:['别客气。','真抱歉。','让你久等了。','不好意思。'],k:0,e:'Đáp lời cảm ơn: 别客气 / 不客气.'},
+{t:'tf',q:'Trong câu “你进来等她吧”, người nói đang ở bên trong phòng.',k:true,e:'Đúng: 进来 – đi vào về phía người nói.'}]},
+
+{no:25,zh:'他恐怕去不了',vi:'E là anh ấy không đi được',
+vocab:[['空儿','kòngr','danh','thời gian rảnh rỗi','你今天有空儿吗？'],['……的话','…dehuà','trợ','(biểu thị giả thiết) nếu…','有空儿的话，你来吧。'],['对话','duìhuà','danh','đối thoại','电影里的对话太快了。'],['中文','Zhōngwén','danh','tiếng Trung Quốc','这本书是中文的。'],['字幕','zìmù','danh','phụ đề','有中文字幕。'],['大概','dàgài','tính','chung chung, đại khái','大概的意思我懂。'],['意思','yìsi','danh','ý nghĩa, ý kiến','这个词是什么意思？'],['肯定','kěndìng','tính','nhất định, chắc chắn','你肯定看得懂。'],['恐怕','kǒngpà','phó','e rằng, e là','他恐怕去不了。'],['为什么','wèi shénme','','tại sao','你为什么不去？'],['受伤','shòu shāng','','bị thương','他踢球时受伤了。'],['俩','liǎ','số','hai (người)','我们俩一起去。'],['座位','zuòwèi','danh','chỗ ngồi','我们换一下儿座位吧。'],['邀请','yāoqǐng','động','mời','她邀请我们去郊游。'],['郊游','jiāoyóu','động','đi chơi ngoại ô, picnic','明天我们去郊游。'],['约','yuē','động','hẹn','我们约好六点出发。'],['长途','chángtú','danh','đường dài','我们坐长途汽车去。'],['赶','gǎn','động','vội, gấp, tranh thủ (kịp)','去晚了就赶不上车了。'],['约会','yuēhuì','danh','cuộc hẹn','晚上我有个约会。'],['放心','fàng xīn','','yên tâm','你放心吧。'],['耽误','dānwu','động','làm lỡ, làm chậm trễ','耽误不了你的约会。'],['脏','zāng','tính','dơ, bẩn','这件衣服太脏了。'],['烫','tàng','tính','nóng bỏng, bỏng','汤太烫了，喝不了。'],['忘','wàng','động','quên','我忘了他的名字。'],['上(闹钟)','shàng (nàozhōng)','động','vặn/lên (đồng hồ báo thức)','我上好闹钟了。']],
+names:[],
+lines:[['小王','今天晚上有空儿的话，我们去看电影吧。','Jīntiān wǎnshang yǒu kòngr dehuà, wǒmen qù kàn diànyǐng ba.','Tối nay nếu rảnh thì mình đi xem phim nhé.'],
+['玛丽','电影里的对话太快了，我恐怕听不懂。','Diànyǐng li de duìhuà tài kuài le, wǒ kǒngpà tīng bu dǒng.','Lời thoại trong phim nhanh quá, e là mình nghe không hiểu.'],
+['小王','放心吧，有中文字幕，你看得懂。','Fàng xīn ba, yǒu Zhōngwén zìmù, nǐ kàn de dǒng.','Yên tâm, có phụ đề tiếng Trung, bạn đọc hiểu được.'],
+['玛丽','大卫去得了去不了？','Dàwèi qù de liǎo qù bu liǎo?','David có đi được không?'],
+['小王','他恐怕去不了，他的作业太多了，今天晚上做不完。','Tā kǒngpà qù bu liǎo, tā de zuòyè tài duō le, jīntiān wǎnshang zuò bu wán.','E là cậu ấy không đi được, bài tập của cậu ấy nhiều quá, tối nay làm không xong.'],
+['玛丽','那就我们俩去吧。','Nà jiù wǒmen liǎ qù ba.','Vậy hai đứa mình đi thôi.'],
+['小王','我们的座位在后边，你看得见吗？','Wǒmen de zuòwèi zài hòubian, nǐ kàn de jiàn ma?','Chỗ ngồi của mình ở phía sau, bạn có nhìn thấy không?'],
+['玛丽','太远了，我看不清楚字幕。','Tài yuǎn le, wǒ kàn bu qīngchu zìmù.','Xa quá, mình nhìn không rõ phụ đề.'],
+['小王','那我们换一下儿座位吧。','Nà wǒmen huàn yíxiàr zuòwèi ba.','Vậy mình đổi chỗ ngồi nhé.'],
+['玛丽','对了，明天安娜邀请我们去郊游，你去吗？','Duì le, míngtiān Ānnà yāoqǐng wǒmen qù jiāoyóu, nǐ qù ma?','À này, mai Anna mời bọn mình đi chơi ngoại ô, bạn đi không?'],
+['小王','去！我们约好几点出发？','Qù! Wǒmen yuē hǎo jǐ diǎn chūfā?','Đi chứ! Bọn mình hẹn mấy giờ xuất phát?'],
+['玛丽','早上六点。这么早，你起得来吗？','Zǎoshang liù diǎn. Zhème zǎo, nǐ qǐ de lái ma?','Sáu giờ sáng. Sớm thế, bạn dậy nổi không?'],
+['小王','放心吧，我上好闹钟了，肯定起得来。','Fàng xīn ba, wǒ shànghǎo nàozhōng le, kěndìng qǐ de lái.','Yên tâm, mình đặt đồng hồ báo thức rồi, chắc chắn dậy được.']],
+gram:[{pt:'Bổ ngữ khả năng: V + 得/不 + bổ ngữ',vi:'Chen 得 vào giữa động từ và bổ ngữ kết quả/xu hướng để nói “có thể”; phủ định thay 得 bằng 不: 看得清楚 / 看不清楚, 起得来 / 起不来.',ex:[['坐这儿不错，看得清楚，也听得清楚。','Zuò zhèr búcuò, kàn de qīngchu, yě tīng de qīngchu.','Ngồi đây tốt, nhìn rõ, nghe cũng rõ.'],['六点钟太早了，我起不来。','Liù diǎn zhōng tài zǎo le, wǒ qǐ bu lái.','Sáu giờ sớm quá, tôi không dậy nổi.']]},
+{pt:'Câu hỏi và tân ngữ',vi:'Câu hỏi: ghép dạng khẳng định và phủ định (回得来回不来？). Tân ngữ đặt sau bổ ngữ khả năng; tân ngữ dài có thể đưa lên đầu câu.',ex:[['四点以前你回得来回不来？','Sì diǎn yǐqián nǐ huí de lái huí bu lái?','Trước bốn giờ bạn có về kịp không?'],['我看不懂这本书。','Wǒ kàn bu dǒng zhè běn shū.','Tôi đọc không hiểu cuốn sách này.'],['你要的那本书现在买不到。','Nǐ yào de nà běn shū xiànzài mǎi bu dào.','Cuốn sách bạn cần giờ không mua được.']]},
+{pt:'了 (liǎo) làm bổ ngữ khả năng',vi:'V得了 / V不了: có thể / không thể thực hiện được (do điều kiện, sức lực, số lượng…).',ex:[['他受伤了，恐怕去不了。','Tā shòu shāng le, kǒngpà qù bu liǎo.','Anh ấy bị thương, e là không đi được.'],['菜太多了，我们俩吃不了。','Cài tài duō le, wǒmen liǎ chī bu liǎo.','Đồ ăn nhiều quá, hai chúng tôi ăn không hết.']]},
+{pt:'怎么……呢？',vi:'Hỏi nguyên nhân với ý ngạc nhiên, khó hiểu.',ex:[['这么早，怎么起得来呢？','Zhème zǎo, zěnme qǐ de lái ne?','Sớm thế này, làm sao mà dậy nổi?']]},
+{pt:'对了 · ……的话',vi:'对了: chợt nhớ ra chuyện khác hoặc bổ sung (“À này”). ……的话: “nếu…” (giả thiết), có thể dùng cùng 要是.',ex:[['有空儿的话，我们去看电影吧。','Yǒu kòngr dehuà, wǒmen qù kàn diànyǐng ba.','Nếu rảnh thì mình đi xem phim nhé.']]}],
+chars:[{c:'怕',p:'pà',n:8,r:'忄 (tâm đứng)',s:'Trái – phải: 忄 + 白',t:'忄: chấm trái, chấm phải, rồi sổ dài; 白 có nét phẩy ngắn trên đầu.',w:'恐怕、怕'},{c:'忘',p:'wàng',n:7,r:'心 (tâm – lòng)',s:'Trên – dưới: 亡 + 心',t:'心 nằm dưới, viết rộng để đỡ phần trên.',w:'忘了'},{c:'约',p:'yuē',n:6,r:'纟 (mịch – sợi)',s:'Trái – phải: 纟 + 勺',t:'纟 3 nét, nét cuối là nét hất.',w:'约会、约好'},{c:'座',p:'zuò',n:10,r:'广 (nghiễm)',s:'Nửa bao trên – trái: 广 + 坐',t:'Viết 广 trước, 坐 bên trong: hai chữ 人 rồi 土.',w:'座位'}],
+talk:[['Rủ bạn đi xem phim nếu bạn rảnh; bạn từ chối vì sợ nghe không hiểu.','有空儿的话，我们去看电影吧。——对话太快，我恐怕听不懂。'],['Ngồi xa quá, phàn nàn và đề nghị đổi chỗ.','太远了，我看不清楚。我们换一下儿座位吧。'],['Từ chối vì đồ ăn quá nhiều/quá nóng (dùng 不了).','太多了，我吃不了。'],['Hỏi bạn có dậy được lúc 6 giờ không và trả lời.','六点你起得来吗？——放心吧，我起得来。']],
+qs:[{t:'mc',q:'Phủ định của 看得清楚 là:',o:['看不清楚','不看得清楚','看得不清楚','没看得清楚'],k:0,e:'Bổ ngữ khả năng: thay 得 bằng 不.'},
+{t:'mc',q:'Câu hỏi đúng là:',o:['你回得来回不来？','你回得来不回来？','你回来得不得？','你得回来不回来？'],k:0,e:'Ghép khẳng định + phủ định của bổ ngữ khả năng.'},
+{t:'mc',q:'Câu nào đúng?',o:['我看不懂这本书。','我看这本书不懂得。','我不看懂这本书。','我看懂不这本书。'],k:0,e:'Tân ngữ đặt sau bổ ngữ khả năng.'},
+{t:'mc',q:'他受伤了，恐怕去___。',o:['不了 (liǎo)','了不','不得','得不'],k:0,e:'V不了: không thể thực hiện được.'},
+{t:'mc',q:'菜太多了，我们俩吃___。',o:['不了','不完了','完不','没了'],k:0,e:'吃不了: ăn không hết, không ăn nổi.'},
+{t:'mc',q:'Phân biệt: “他说得不清楚” và “他说不清楚”.',o:['Câu 1: nói không rõ (mức độ); câu 2: không thể nói rõ (khả năng)','Hai câu hoàn toàn giống nhau','Câu 1 là khả năng, câu 2 là mức độ','Cả hai đều sai'],k:0,e:'V得 + 不 + A: bổ ngữ trình độ; V + 不 + A: bổ ngữ khả năng.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['太远了','我','看不','清楚','字幕'],e:'太远了，我看不清楚字幕。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['我们有空儿的话去看电影吧'],w:['有空儿','的话','我们','去看电影吧'],e:'有空儿的话，我们去看电影吧。'},
+{t:'mc',q:'这件衣服太脏了，___。',o:['洗不干净','洗得不干净了','不洗得干净','洗没干净得'],k:0,e:'洗不干净: giặt không sạch được.'},
+{t:'mc',a:'他恐怕去不了，他的作业太多了，今天晚上做不完。',q:'Nghe rồi trả lời: 他为什么去不了？',o:['Bài tập quá nhiều, làm không xong','Bị thương','Phải đi hẹn hò','Không thích xem phim'],k:0,e:'作业太多了，做不完.'},
+{t:'mc',q:'“对了” trong “对了，明天安娜邀请我们去郊游” có nghĩa là:',o:['À này (chợt nhớ ra)','Đúng rồi (đồng ý)','Sai rồi','Xong rồi'],k:0,e:'对了 làm thành phần chen vào khi chợt nhớ ra chuyện khác.'},
+{t:'tf',q:'“我们俩” nghĩa là “hai chúng tôi”, sau 俩 không thêm lượng từ 个.',k:true,e:'Đúng: 俩 = 两个.'}]}
+);
+
+MWINFO.push(['盘','pán','băng cát-xét, đĩa'],['封','fēng','thư từ'],['盒','hé','hộp: bánh kẹo, sô-cô-la'],['排','pái','hàng, dãy: ghế, giá hàng'],['次','cì','(động lượng) số lần nói chung'],['遍','biàn','(động lượng) một lượt trọn vẹn'],['下儿','xiàr','(động lượng) một chút, thử']);
+MW.push('盘','封','盒');
+MWN.push(['磁带','盘',['盘'],'băng cát-xét'],['信','封',['封'],'thư'],['巧克力','盒',['盒'],'sô-cô-la (hộp)'],['小说','本',['本'],'tiểu thuyết'],['杂志','本',['本'],'tạp chí'],['地图','张',['张'],'bản đồ'],['照相机','个',['个'],'máy ảnh']);
+TOPICS[0].qs.push(
+{t:'mc',q:'请再说一___。（nói lại trọn một lượt）',o:['遍','封','盘','盒'],k:0,e:'遍: động lượng từ, một lượt trọn vẹn.'},
+{t:'mc',q:'我去过三___上海。',o:['次','遍','封','排'],k:0,e:'次: số lần nói chung.'},
+{t:'mc',q:'你帮我看一___，好吗？',o:['下儿','遍','封','盘'],k:0,e:'V + 一下儿: làm thử, làm nhanh một chút.'},
+{t:'mc',q:'Câu nào đúng?',o:['我找过他两次。','我找过两次他。','我两次找过他。','我找他过两次。'],k:0,e:'Tân ngữ là đại từ nhân xưng: V + 过 + O + động lượng.'});
+TOPICS[0].d='Danh lượng từ (一顶帽子) và động lượng từ (去过两次).';
+
+TOPICS.push(
+{id:'guo',t:'过 và 是……的',d:'Trải nghiệm đã từng; nhấn mạnh thời gian, nơi chốn, cách thức – bài 21.',rule:'V + 过: đã từng (phủ định 没 + V + 过, giữ 过). 是……的: việc đã xảy ra, nhấn mạnh khi nào, ở đâu, với ai, bằng cách nào; 是 có thể lược trong khẳng định, phủ định là 不是……的.',qs:[
+{t:'mc',q:'Câu nào đúng?',o:['我没去过上海。','我没去上海过。','我不去过上海。','我去过没上海。'],k:0,e:'没 + V + 过 + O.'},
+{t:'mc',q:'A：你是坐飞机来的吗？　B：不，______',o:['我是坐火车来的。','我坐火车来了。','我是坐火车来。','我坐过火车来。'],k:0,e:'Trả lời cũng dùng 是……的.'},
+{t:'mc',q:'Câu nào dùng 是……的 SAI?',o:['我是明天去的。','我是昨天到的。','我是跟朋友一起来的。','我是在北京学的汉语。'],k:0,e:'是……的 chỉ dùng cho việc ĐÃ xảy ra; 明天 là tương lai.'},
+{t:'mc',q:'Chọn câu phân biệt đúng: 我吃过烤鸭 / 我吃了烤鸭',o:['过: đã từng có trải nghiệm; 了: đã hoàn thành (lần cụ thể)','Hai câu nghĩa giống hệt nhau','过: sắp ăn; 了: đang ăn','过 dùng cho tương lai'],k:0,e:'过 nhấn mạnh trải nghiệm; 了 nhấn mạnh hoàn thành.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['你','是','什么时候','来','的'],e:'你是什么时候来的？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','从来','没','吃过','烤鸭'],e:'我从来没吃过烤鸭。'}]},
+{id:'zhe',t:'Trợ từ 着',d:'Trạng thái kéo dài, câu tồn hiện, V1着V2 – bài 22.',rule:'V + 着: trạng thái/hành động kéo dài (门开着). Nơi chốn + V着 + số lượng + danh từ: miêu tả ở đâu có gì (墙上挂着地图). V1着 + V2: cách thức (躺着看书). Phủ định: 没……着. Phân biệt: 正在 nhấn mạnh hành động đang tiến hành; 着 nhấn mạnh trạng thái duy trì.',qs:[
+{t:'mc',q:'桌子上___一些花。',o:['摆着','摆了着','着摆','正在摆着了'],k:0,e:'Câu tồn hiện: nơi chốn + V着 + danh từ.'},
+{t:'mc',q:'他喜欢躺___看书。',o:['着','了','过','得'],k:0,e:'V1着 + V2: tư thế khi làm việc khác.'},
+{t:'mc',q:'Phủ định của 窗户开着 là:',o:['窗户没开着。','窗户不开着。','窗户开着没。','窗户没开了着。'],k:0,e:'没……着.'},
+{t:'mc',q:'Chọn động từ đúng: 他___眼镜，___一件白衬衣。',o:['戴着……穿着','穿着……戴着','拿着……戴着','背着……挂着'],k:0,e:'Kính dùng 戴; áo dùng 穿.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['门口','立着','一个','牌子'],e:'门口立着一个牌子。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['妈妈','抱着','孩子','看电视'],e:'妈妈抱着孩子看电视。'}]},
+{id:'res',t:'Bổ ngữ kết quả',d:'V + 完/好/到/住/见/懂/错/清楚 – bài 23.',rule:'Bổ ngữ kết quả đứng ngay sau động từ, nói kết quả của hành động. Thường gặp: 完 (xong), 好 (xong, tốt), 到 (đạt được), 住 (giữ chắc), 见 (thấy, nghe được), 懂 (hiểu), 错 (sai), 清楚 (rõ), 干净 (sạch). Phủ định: 没 + V + bổ ngữ. Hỏi: ……了没有？',qs:[
+{t:'mc',q:'我买___票了。（mua được）',o:['到','完','懂','见'],k:0,e:'买到: mua được (đạt mục đích).'},
+{t:'mc',q:'衣服洗___了。（giặt sạch）',o:['干净','清楚','错','见'],k:0,e:'洗干净: giặt sạch.'},
+{t:'mc',q:'老师讲的语法你听___了吗？',o:['懂','到','住','完'],k:0,e:'听懂: nghe hiểu.'},
+{t:'mc',q:'对不起，我写___了一个字。',o:['错','好','见','住'],k:0,e:'写错: viết sai.'},
+{t:'mc',q:'Câu hỏi đúng là:',o:['你看见他了没有？','你看见没他了？','你没看见他了吗？','你看他见了没有？'],k:0,e:'V + bổ ngữ + O + 了没有？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','已经','做完','作业','了'],e:'我已经做完作业了。'}]},
+{id:'dir',t:'Bổ ngữ xu hướng',d:'V + 来/去; 上来, 下去, 进来, 出去, 回来, 过去, 起来 – bài 24.',rule:'Về phía người nói dùng 来, ra xa dùng 去. Bổ ngữ kép: 上/下/进/出/回/过/起 + 来/去. Tân ngữ chỉ nơi chốn đứng trước 来/去 (进屋来, 回国去); tân ngữ chỉ sự vật đứng trước hoặc sau 来/去.',qs:[
+{t:'mc',q:'Bạn ở trong nhà, gọi bạn đang đứng ngoài cửa:',o:['快进来吧！','快进去吧！','快出来吧！','快出去吧！'],k:0,e:'Đi vào về phía người nói: 进来.'},
+{t:'mc',q:'Bạn ở dưới lầu, bảo người ở trên:',o:['你下来吧！','你下去吧！','你上来吧！','你进去吧！'],k:0,e:'Đi xuống về phía người nói: 下来.'},
+{t:'mc',q:'他明天回___。',o:['国去','去国','国来去','来国'],k:0,e:'Tân ngữ nơi chốn đứng trước 去: 回国去.'},
+{t:'mc',q:'Bạn đang ngồi, có người vào phòng. Bạn ___ chào.',o:['站起来','站上去','站下来','站出去'],k:0,e:'起来: hướng từ thấp lên cao (đứng dậy).'},
+{t:'mc',q:'小雨从书包里拿___一盒磁带。',o:['出','进','上','回'],k:0,e:'Lấy từ trong túi ra: 拿出 (来).'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['外边','冷','快','进屋来吧'],e:'外边冷，快进屋来吧。'}]},
+{id:'pot',t:'Bổ ngữ khả năng',d:'V得/不 + kết quả/xu hướng; V得了/V不了 – bài 25.',rule:'Chen 得 giữa động từ và bổ ngữ kết quả/xu hướng: 看得懂, 起得来; phủ định: 看不懂, 起不来. V得了/V不了 (liǎo): có thể/không thể thực hiện. Hỏi: 看得懂看不懂？ Lưu ý: 说得不清楚 (trình độ) ≠ 说不清楚 (khả năng).',qs:[
+{t:'mc',q:'作业太多了，今天晚上我做___。',o:['不完','完不','没完了','得不完'],k:0,e:'做不完: làm không xong.'},
+{t:'mc',q:'他的电话号码太长了，我记___。',o:['不住','住不','没住','得不住'],k:0,e:'记不住: không nhớ nổi.'},
+{t:'mc',q:'门太小了，汽车开___。',o:['不进去','进不去开','不开进去','进去不了开'],k:0,e:'开不进去: không lái vào được.'},
+{t:'mc',q:'汤太烫了，我喝___。',o:['不了','了不','不得','得不'],k:0,e:'喝不了: không uống được.'},
+{t:'mc',q:'Câu hỏi đúng là:',o:['你听得懂听不懂？','你听懂得听不懂？','你得听懂不听懂？','你听不得懂？'],k:0,e:'Ghép khẳng định + phủ định.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['现在那本书买不到'],w:['那本书','现在','买','不到'],e:'那本书现在买不到。'}]}
+);
+
+L.push(
+{no:26,zh:'西安比北京还热',vi:'Tây An còn nóng hơn Bắc Kinh',
+vocab:[['结束','jiéshù','động','kết thúc','学习结束以后，我去旅行。'],['名胜','míngshèng','danh','danh lam thắng cảnh','西安有很多名胜古迹。'],['古迹','gǔjì','danh','di tích cổ, di tích lịch sử','我对古迹很感兴趣。'],['比','bǐ','giới','(so sánh) …hơn','西安比北京热。'],['建议','jiànyì','động, danh','kiến nghị, đề nghị','我建议你九月去。'],['还','hái','phó','còn, càng','西安比北京还热。'],['凉快','liángkuai','tính','mát, mát mẻ','九月比七月凉快。'],['预报','yùbào','động','dự báo','天气预报说明天下雨。'],['方便','fāngbiàn','tính','tiện lợi, tiện','坐地铁很方便。'],['最好','zuìhǎo','phó','tốt nhất (là)','你最好找个伴儿。'],['伴儿','bànr','danh','bạn (đồng hành)','一个人去旅行，最好找个伴儿。'],['互相','hùxiāng','phó','lẫn nhau, nhau','我们互相帮助。'],['帮助','bāngzhù','động, danh','giúp, giúp đỡ; sự giúp đỡ','谢谢你的帮助。'],['壮','zhuàng','tính','khỏe, mạnh, rắn rỏi','他比我壮多了。'],['一样','yíyàng','tính','giống nhau, như nhau','他跟我一样高。'],['希望','xīwàng','động, danh','hy vọng; niềm hy vọng','我希望在中国工作。'],['同意','tóngyì','động','đồng ý','爸爸不同意。'],['办','bàn','động','làm','我不知道怎么办。'],['国外','guówài','danh','nước ngoài','他在国外生活。'],['生活','shēnghuó','động, danh','sống, sinh hoạt; cuộc sống','在国外生活方便吗？'],['国内','guónèi','danh','trong nước','国内的朋友常给我写信。'],['方面','fāngmiàn','danh','phương diện, phía','有些方面不太方便。'],['确实','quèshí','phó','quả thật, thật sự','这儿确实很美。'],['对','duì','giới','đối với, về','我对历史感兴趣。'],['感兴趣','gǎn xìngqù','','thích, cảm thấy hứng thú với…','你对什么感兴趣？'],['依我看','yī wǒ kàn','','theo tôi thấy, theo ý kiến của tôi','依我看，你们先商量商量。'],['商量','shāngliang','động','thương lượng, bàn bạc','我们商量一下儿吧。'],['河','hé','danh','sông','那条河很深。'],['深','shēn','tính','sâu','这条河比那条河深。'],['容易','róngyì','tính','dễ, dễ dàng','汉语没有英语容易。'],['千','qiān','số','nghìn, ngàn','这件衣服一千块。'],['饭店','fàndiàn','danh','khách sạn, nhà hàng','这家饭店很有名。'],['船','chuán','danh','tàu, thuyền','我们坐船去吧。']],
+names:[['西安','Xī’ān','Tây An (thành phố ở Trung Quốc)']],
+lines:[['玛丽','学习结束以后，我打算去旅行。你说去哪儿好？','Xuéxí jiéshù yǐhòu, wǒ dǎsuan qù lǚxíng. Nǐ shuō qù nǎr hǎo?','Học xong mình định đi du lịch. Bạn nói xem đi đâu thì hay?'],
+['小王','你对名胜古迹感兴趣吗？','Nǐ duì míngshèng gǔjì gǎn xìngqù ma?','Bạn có thích danh lam thắng cảnh, di tích cổ không?'],
+['玛丽','很感兴趣。我想去西安，可是听说西安比北京还热。','Hěn gǎn xìngqù. Wǒ xiǎng qù Xī’ān, kěshì tīngshuō Xī’ān bǐ Běijīng hái rè.','Rất thích. Mình muốn đi Tây An, nhưng nghe nói Tây An còn nóng hơn Bắc Kinh.'],
+['小王','对，七月的西安比北京热多了。我建议你九月去，那时候凉快一点儿。','Duì, qī yuè de Xī’ān bǐ Běijīng rè duō le. Wǒ jiànyì nǐ jiǔ yuè qù, nà shíhou liángkuai yìdiǎnr.','Đúng, tháng bảy Tây An nóng hơn Bắc Kinh nhiều. Mình khuyên bạn tháng chín đi, lúc đó mát hơn một chút.'],
+['玛丽','坐火车方便还是坐飞机方便？','Zuò huǒchē fāngbiàn háishi zuò fēijī fāngbiàn?','Đi tàu hỏa tiện hay đi máy bay tiện?'],
+['小王','坐飞机比坐火车快，可是火车票没有机票贵。','Zuò fēijī bǐ zuò huǒchē kuài, kěshì huǒchēpiào méiyǒu jīpiào guì.','Đi máy bay nhanh hơn tàu hỏa, nhưng vé tàu không đắt bằng vé máy bay.'],
+['玛丽','我一个人去不太方便，最好找个伴儿。','Wǒ yí ge rén qù bú tài fāngbiàn, zuìhǎo zhǎo ge bànr.','Mình đi một mình không tiện lắm, tốt nhất là tìm một người đi cùng.'],
+['小王','安娜也想去，你们俩可以互相帮助。','Ānnà yě xiǎng qù, nǐmen liǎ kěyǐ hùxiāng bāngzhù.','Anna cũng muốn đi, hai bạn có thể giúp đỡ nhau.'],
+['玛丽','太好了！安娜跟我一样大，我们是好朋友。','Tài hǎo le! Ānnà gēn wǒ yíyàng dà, wǒmen shì hǎo péngyou.','Tốt quá! Anna bằng tuổi mình, bọn mình là bạn thân.'],
+['小王','依我看，你们先商量商量吧。','Yī wǒ kàn, nǐmen xiān shāngliang shāngliang ba.','Theo mình, hai bạn bàn bạc trước đã.'],
+['玛丽','好，就听你的。','Hǎo, jiù tīng nǐ de.','Được, nghe theo bạn.']],
+gram:[{pt:'A 比 B + tính từ',vi:'So sánh hơn: A 比 B + tính từ. Không dùng 很, 太, 非常 trước tính từ; muốn nhấn mạnh dùng 更 hoặc 还. Mức chênh lệch đặt sau tính từ: 一点儿, 多了, 得多, hoặc số lượng cụ thể.',ex:[['苹果比橘子贵。','Píngguǒ bǐ júzi guì.','Táo đắt hơn quýt.'],['西安比北京还热。','Xī’ān bǐ Běijīng hái rè.','Tây An còn nóng hơn Bắc Kinh.'],['他比我大一岁。','Tā bǐ wǒ dà yí suì.','Anh ấy hơn tôi một tuổi.']]},
+{pt:'比 với bổ ngữ trình độ',vi:'Khi động từ có bổ ngữ trình độ: A + V得 + 比 B + tính từ, hoặc A + 比 B + V得 + tính từ.',ex:[['他汉语说得比我流利。','Tā Hànyǔ shuō de bǐ wǒ liúlì.','Anh ấy nói tiếng Trung lưu loát hơn tôi.']]},
+{pt:'Phủ định: 不比 / 没有',vi:'A 没有 B + tính từ: A không bằng B. A 不比 B + tính từ: A không hơn B (có thể ngang bằng).',ex:[['汉语没有英语容易。','Hànyǔ méiyǒu Yīngyǔ róngyì.','Tiếng Trung không dễ bằng tiếng Anh.'],['这个房间不比那个房间大。','Zhège fángjiān bù bǐ nàge fángjiān dà.','Phòng này không lớn hơn phòng kia.']]},
+{pt:'A 跟 B 一样 (+ tính từ)',vi:'So sánh ngang bằng. Phủ định: A 跟 B 不一样.',ex:[['他跟我一样高。','Tā gēn wǒ yíyàng gāo.','Anh ấy cao bằng tôi.'],['我的看法跟你不一样。','Wǒ de kànfǎ gēn nǐ bù yíyàng.','Ý kiến của tôi khác bạn.']]},
+{pt:'就听你的 · 我看 / 依我看',vi:'就听你的: đồng ý làm theo ý người khác. 我看, 依我看: theo tôi thấy.',ex:[['——我们坐火车去吧。——好，就听你的。','Wǒmen zuò huǒchē qù ba. — Hǎo, jiù tīng nǐ de.','Mình đi tàu hỏa nhé. — Được, nghe theo bạn.']]}],
+chars:[{c:'比',p:'bǐ',n:4,r:'比 (tỷ)',s:'Trái – phải: 匕 + 匕',t:'Chữ 匕 bên trái nét cuối là nét hất; bên phải là nét cong móc.',w:'比、比赛'},{c:'凉',p:'liáng',n:10,r:'冫 (băng)',s:'Trái – phải: 冫 + 京',t:'冫 2 nét; 京 viết chấm, ngang, 口, rồi 小.',w:'凉快'},{c:'样',p:'yàng',n:10,r:'木 (mộc – cây)',s:'Trái – phải: 木 + 羊',t:'木 bên trái nét mác thành nét chấm; nét sổ của 羊 viết sau cùng.',w:'一样、怎么样'},{c:'望',p:'wàng',n:11,r:'月 (nguyệt)',s:'Trên – dưới: 亡 月 + 王',t:'Phần trên trái 亡, phải 月; 王 ở dưới viết rộng.',w:'希望'}],
+talk:[['So sánh hai thành phố bạn biết (thời tiết, giá cả, giao thông).','河内比胡志明市冷，可是没有北京冷。'],['So sánh bạn với một người bạn (tuổi, chiều cao, khả năng).','我跟他一样高，可是他比我大两岁。'],['Bạn khuyên người khác đi du lịch vào lúc nào (dùng 建议, 最好).','我建议你九月去，最好找个伴儿。'],['Đồng ý với đề nghị của người khác.','好，就听你的。']],
+qs:[{t:'mc',q:'Câu nào đúng?',o:['西安比北京还热。','西安比北京很热。','西安比北京非常热。','西安比北京太热了。'],k:0,e:'Câu so sánh với 比 không dùng 很/太/非常; nhấn mạnh dùng 更/还.'},
+{t:'mc',q:'Câu nào đúng?',o:['他比我大一岁。','他比我一岁大。','他一岁比我大。','他大比我一岁。'],k:0,e:'Mức chênh đặt sau tính từ: 大一岁.'},
+{t:'mc',q:'“Tiếng Trung không dễ bằng tiếng Anh” là:',o:['汉语没有英语容易。','汉语不有英语容易。','汉语比英语没容易。','英语没有汉语容易。'],k:0,e:'A 没有 B + tính từ: A không bằng B.'},
+{t:'mc',q:'他___我一样高。',o:['跟','比','没有','对'],k:0,e:'A 跟 B 一样 + tính từ.'},
+{t:'mc',q:'Câu nào đúng?',o:['他汉语说得比我流利。','他汉语比我说流利。','他比我说汉语得流利。','他说汉语流利比我。'],k:0,e:'A + V得 + 比 B + tính từ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['坐飞机','比','坐火车','快','多了'],e:'坐飞机比坐火车快多了。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['你','对','名胜古迹','感兴趣','吗'],e:'你对名胜古迹感兴趣吗？'},
+{t:'mc',q:'Người kia đề nghị đi tàu hỏa, bạn đồng ý. Nói:',o:['好，就听你的。','哪里哪里。','你说到哪儿去了。','别提了。'],k:0,e:'就听你的: nghe theo bạn.'},
+{t:'mc',a:'坐飞机比坐火车快，可是火车票没有机票贵。',q:'Nghe rồi chọn ý đúng.',o:['Máy bay nhanh hơn; vé tàu rẻ hơn vé máy bay','Tàu hỏa nhanh hơn máy bay','Vé tàu đắt hơn vé máy bay','Máy bay và tàu hỏa nhanh như nhau'],k:0,e:'火车票没有机票贵: vé tàu không đắt bằng vé máy bay.'},
+{t:'mc',q:'“依我看” có nghĩa là:',o:['theo tôi thấy','nhìn theo tôi','tôi đã xem','dựa vào tôi'],k:0,e:'依我看 = 我看: theo ý kiến của tôi.'},
+{t:'mc',q:'这条河___那条河深。（sông này sâu hơn）',o:['比','跟','没有','一样'],k:0,e:'A 比 B + tính từ.'},
+{t:'tf',q:'“这个房间不比那个房间大” nghĩa là phòng này nhỏ hơn hẳn phòng kia.',k:false,e:'Sai: 不比 nghĩa là không hơn, có thể ngang bằng.'}]},
+
+{no:27,zh:'你把自行车放在哪儿了',vi:'Bạn để xe đạp ở đâu',
+vocab:[['把','bǎ','giới','(đưa tân ngữ lên trước, nhấn mạnh tác động/xử lý)','你把自行车放在哪儿了？'],['钥匙','yàoshi','danh','chìa khóa','我把钥匙给你。'],['车棚','chēpéng','danh','nhà để xe đạp','自行车在车棚里。'],['还','huán','động','trả, trở về, trở lại','请把钥匙还给我。'],['着急','zháojí','tính','lo lắng, sốt ruột, nôn nóng','别着急。'],['表','biǎo','danh','biểu, bảng','请把这张表交给老师。'],['交','jiāo','động','giao, trao, nộp','我把作业交了。'],['篇','piān','lượng','(lượng từ cho bài báo, bài văn) bài','这篇文章很有意思。'],['文章','wénzhāng','danh','bài văn, văn chương, tác phẩm','请把这篇文章翻译成英文。'],['翻译','fānyì','động','phiên dịch, dịch','他把小说翻译成中文了。'],['水平','shuǐpíng','danh','trình độ','我的英语水平不高。'],['法语','Fǎyǔ','danh','tiếng Pháp','她是学法语的。'],['当','dàng','động','coi như, coi là, tưởng rằng','我把你当成学英语的了。'],['成','chéng','động','thành','请把美元换成人民币。'],['推','tuī','động','đẩy','他把自行车推进去了。'],['搬','bān','động','khuân, chuyển, dời, dọn đi','把椅子搬到外边去。'],['开','kāi','động','mở, tổ chức (cuộc họp)','我们要开晚会。'],['晚会','wǎnhuì','danh','dạ hội','晚会几点开始？'],['熊猫','xióngmāo','danh','gấu trúc','动物园里有熊猫。'],['动物园','dòngwùyuán','danh','sở thú','我们去动物园看熊猫吧。'],['贴','tiē','động','dán','把邮票贴在信封上。'],['信封','xìnfēng','danh','phong thư, bì thư','信封上贴着邮票。'],['坏','huài','tính','hỏng','我的手表坏了。'],['递','dì','động','đưa, chuyển','请把那本书递给我。'],['它','tā','đại','nó (chỉ sự vật)','钥匙呢？——我把它放在桌子上了。'],['人民币','rénmínbì','danh','(đơn vị tiền tệ của Trung Quốc) nhân dân tệ','我想把美元换成人民币。']],
+names:[],
+lines:[['小王','玛丽，你的自行车能借我用一下儿吗？','Mǎlì, nǐ de zìxíngchē néng jiè wǒ yòng yíxiàr ma?','Mary, xe đạp của bạn cho mình mượn một lát được không?'],
+['玛丽','没问题，我把钥匙给你。','Méi wèntí, wǒ bǎ yàoshi gěi nǐ.','Không vấn đề gì, mình đưa chìa khóa cho bạn.'],
+['小王','你把自行车放在哪儿了？','Nǐ bǎ zìxíngchē fàng zài nǎr le?','Bạn để xe đạp ở đâu?'],
+['玛丽','放在楼下的车棚里了。用完以后，请把钥匙还给我。','Fàng zài lóu xià de chēpéng li le. Yòngwán yǐhòu, qǐng bǎ yàoshi huán gěi wǒ.','Để trong nhà xe dưới lầu. Dùng xong nhớ trả chìa khóa cho mình nhé.'],
+['小王','好。我得先去办公室，把这张表交给老师。','Hǎo. Wǒ děi xiān qù bàngōngshì, bǎ zhè zhāng biǎo jiāo gěi lǎoshī.','Được. Mình phải đến văn phòng trước, nộp tờ khai này cho thầy.'],
+['玛丽','你不是已经交了吗？','Nǐ bú shì yǐjing jiāo le ma?','Chẳng phải bạn nộp rồi sao?'],
+['小王','还没交呢，老师说今天下午以前要交。','Hái méi jiāo ne, lǎoshī shuō jīntiān xiàwǔ yǐqián yào jiāo.','Vẫn chưa nộp, thầy bảo trước chiều nay phải nộp.'],
+['玛丽','对了，你越南语说得那么好，能帮我把这篇文章翻译成越南语吗？','Duì le, nǐ Yuènányǔ shuō de nàme hǎo, néng bāng wǒ bǎ zhè piān wénzhāng fānyì chéng Yuènányǔ ma?','À này, bạn nói tiếng Việt giỏi thế, có thể giúp mình dịch bài văn này sang tiếng Việt không?'],
+['小王','哪儿啊，我的越南语水平不高。','Nǎr a, wǒ de Yuènányǔ shuǐpíng bù gāo.','Đâu có, trình độ tiếng Việt của mình không cao.'],
+['玛丽','别客气，你就试试吧，我不着急。','Bié kèqi, nǐ jiù shìshi ba, wǒ bù zháojí.','Đừng khách sáo, bạn cứ thử đi, mình không vội.'],
+['小王','那好吧，我把它带回去慢慢儿翻译。','Nà hǎo ba, wǒ bǎ tā dài huíqu mànmānr fānyì.','Vậy được, mình mang về dịch từ từ.']],
+gram:[{pt:'Câu chữ 把: S + 把 + O + V + thành phần khác',vi:'Nhấn mạnh hành động tác động, xử lý một sự vật xác định và kết quả của việc xử lý đó.',ex:[['我把钥匙给你。','Wǒ bǎ yàoshi gěi nǐ.','Tôi đưa chìa khóa cho bạn.'],['我把那杯咖啡喝了。','Wǒ bǎ nà bēi kāfēi hē le.','Tôi uống cốc cà phê đó rồi.']]},
+{pt:'Ba điều kiện của câu chữ 把',vi:'(1) Tân ngữ của 把 phải xác định (không nói 把一杯咖啡). (2) Động từ phải có tác động, xử lý (不 dùng 有, 是, 在, 喜欢, 觉得, 知道…). (3) Sau động từ phải có thành phần khác: 了, 着, tân ngữ, bổ ngữ (trừ bổ ngữ khả năng), hoặc lặp động từ.',ex:[['我把那杯咖啡喝完了。','Wǒ bǎ nà bēi kāfēi hēwán le.','Tôi uống hết cốc cà phê đó rồi.']]},
+{pt:'把 + O + V + 到 / 在 / 给 / 成',vi:'Khi sau động từ có bổ ngữ 到 (đưa đến đâu), 在 (ở đâu), 给 (trao cho ai), 成 (thành cái gì) thì bắt buộc dùng câu chữ 把.',ex:[['请帮我把这张表送到办公室。','Qǐng bāng wǒ bǎ zhè zhāng biǎo sòngdào bàngōngshì.','Nhờ bạn mang tờ khai này đến văn phòng giúp tôi.'],['我把自行车放在车棚里了。','Wǒ bǎ zìxíngchē fàng zài chēpéng li le.','Tôi để xe đạp trong nhà xe rồi.'],['请把钥匙还给我。','Qǐng bǎ yàoshi huán gěi wǒ.','Xin trả chìa khóa cho tôi.'],['请把这篇文章翻译成越南语。','Qǐng bǎ zhè piān wénzhāng fānyì chéng Yuènányǔ.','Xin dịch bài văn này sang tiếng Việt.']]},
+{pt:'Phó từ phủ định, động từ năng nguyện đặt trước 把',vi:'没, 不, 能, 要, 明天… đều đứng trước 把.',ex:[['我还没把这张表送到办公室。','Wǒ hái méi bǎ zhè zhāng biǎo sòngdào bàngōngshì.','Tôi chưa mang tờ khai đến văn phòng.'],['你能把这篇文章翻译成英文吗？','Nǐ néng bǎ zhè piān wénzhāng fānyì chéng Yīngwén ma?','Bạn có thể dịch bài này sang tiếng Anh không?']]},
+{pt:'不是……吗？ · 哪儿啊 · ……时',vi:'不是……吗？: câu hỏi phản vấn, khẳng định (“chẳng phải… sao?”). 哪儿啊: phủ định khi trả lời (“đâu có”). ……时 = ……的时候.',ex:[['你不是已经交了吗？','Nǐ bú shì yǐjing jiāo le ma?','Chẳng phải bạn nộp rồi sao?']]}],
+chars:[{c:'把',p:'bǎ',n:7,r:'扌 (thủ – tay)',s:'Trái – phải: 扌 + 巴',t:'巴 nét cuối là nét sổ cong móc.',w:'把'},{c:'钥',p:'yào',n:9,r:'钅 (kim)',s:'Trái – phải: 钅 + 月',t:'钅 nét cuối là nét hất; 月 nét phẩy đầu viết thẳng.',w:'钥匙'},{c:'译',p:'yì',n:7,r:'讠 (ngôn)',s:'Trái – phải: 讠 + 㚇',t:'Phần phải: 又 trên, hai nét ngang và nét sổ dưới.',w:'翻译'},{c:'成',p:'chéng',n:6,r:'戈 (qua)',s:'Chữ độc thể',t:'Thứ tự: ngang, phẩy, ngang gập móc, xiên móc, phẩy, chấm.',w:'成、完成'}],
+talk:[['Hỏi bạn để chìa khóa/xe đạp ở đâu và trả lời (dùng 把……放在).','你把钥匙放在哪儿了？——我把它放在桌子上了。'],['Nhờ bạn đưa giúp một vật cho thầy giáo.','请你帮我把这本书交给老师。'],['Nhờ dịch một bài văn sang tiếng Việt.','你能帮我把这篇文章翻译成越南语吗？'],['Nhắc bạn trả đồ sau khi dùng xong.','用完以后，请把它还给我。']],
+qs:[{t:'mc',q:'Câu nào đúng?',o:['我把自行车放在车棚里了。','我把自行车放车棚。','我把一辆自行车放在车棚里了。','我放把自行车在车棚里了。'],k:0,e:'把 + tân ngữ xác định + V + 在 + nơi chốn.'},
+{t:'mc',q:'Câu nào SAI?',o:['我把那杯咖啡喝。','我把那杯咖啡喝了。','我把那杯咖啡喝完了。','我把那杯咖啡喝了一半。'],k:0,e:'Sau động từ trong câu 把 phải có thành phần khác.'},
+{t:'mc',q:'Câu nào SAI?',o:['我把一本书看完了。','我把这本书看完了。','我把那本书还给他了。','我把书放在桌子上了。'],k:0,e:'Tân ngữ của 把 phải xác định, không dùng 一本书.'},
+{t:'mc',q:'Câu nào SAI?',o:['我把这个电影喜欢。','我把门关上了。','我把作业交了。','我把钥匙给你。'],k:0,e:'喜欢 không có ý xử lý, không dùng trong câu 把.'},
+{t:'mc',q:'请把美元换___人民币。',o:['成','到','在','给'],k:0,e:'V + 成: biến thành cái gì.'},
+{t:'mc',q:'请把这本书递___我。',o:['给','成','在','到'],k:0,e:'V + 给 + người nhận.'},
+{t:'mc',q:'Vị trí đúng của 没:',o:['我还没把作业交给老师。','我还把作业没交给老师。','我还把没作业交给老师。','我还把作业交没给老师。'],k:0,e:'Phó từ phủ định đặt trước 把.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['请','把','钥匙','还给','我'],e:'请把钥匙还给我。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','把','椅子','搬到','外边去了'],e:'他把椅子搬到外边去了。'},
+{t:'mc',a:'用完以后，请把钥匙还给我。',q:'Nghe rồi chọn ý đúng.',o:['Dùng xong thì trả chìa khóa','Đưa chìa khóa cho thầy','Chìa khóa bị mất rồi','Không cho mượn chìa khóa'],k:0,e:'把钥匙还给我: trả chìa khóa cho tôi.'},
+{t:'mc',q:'A：你的越南语很好吧？　B：______，我的水平不高。',o:['哪儿啊','就听你的','没问题','又来了'],k:0,e:'哪儿啊: phủ định khiêm tốn khi trả lời.'},
+{t:'mc',q:'“你不是已经交了吗？” có nghĩa là:',o:['Chẳng phải bạn đã nộp rồi sao?','Bạn chưa nộp à?','Bạn không nộp nữa à?','Bạn nộp khi nào?'],k:0,e:'不是……吗？: câu hỏi phản vấn mang ý khẳng định.'}]},
+
+{no:28,zh:'快把空调关上',vi:'Mau tắt điều hòa đi',
+vocab:[['关','guān','động','tắt, đóng','把空调关上吧。'],['感冒','gǎnmào','động, danh','bị cảm cúm; bệnh cúm','你感冒了吗？'],['发烧','fā shāo','','sốt, lên cơn sốt','我有点儿发烧。'],['哟','yō','thán','ô, ôi (ngạc nhiên)','哟，三十八度！'],['赶快','gǎnkuài','phó','gấp, nhanh, mau, khẩn trương','赶快去医院吧。'],['愿意','yuànyì','trợ động, động','có ý muốn, mong muốn; bằng lòng','我不愿意去医院。'],['怕','pà','động','sợ','我怕打针。'],['打针','dǎ zhēn','','tiêm thuốc, chích thuốc','大夫给他打针了。'],['大夫','dàifu','danh','bác sĩ','大夫，我头疼。'],['开始','kāishǐ','động','bắt đầu','你什么时候开始发烧的？'],['头疼','tóu téng','','đau đầu, nhức đầu','我头疼。'],['嗓子','sǎngzi','danh','cổ họng','我嗓子疼。'],['咳嗽','késou','động','ho','他咳嗽得很厉害。'],['量','liáng','động','đo (nhiệt độ)','我给你量一下儿体温。'],['体温','tǐwēn','danh','nhiệt độ cơ thể','你的体温是多少？'],['体温表','tǐwēnbiǎo','danh','nhiệt kế','把体温表给我。'],['度','dù','lượng','độ','三十八度五。'],['嘴','zuǐ','danh','miệng','请把嘴张开。'],['张','zhāng','động','mở, há (miệng)','请张开嘴。'],['开(药)','kāi (yào)','động','kê (đơn thuốc)','大夫给我开了药。'],['按时','ànshí','phó','đúng giờ','你要按时吃药。'],['平时','píngshí','danh','bình thường','平时要多喝水。'],['劝','quàn','động','khuyên','我劝你少抽烟。'],['烟','yān','danh','thuốc lá, khói','他不抽烟。'],['好处','hǎochu','danh','lợi ích, điều lợi','抽烟对身体没有好处。'],['戒','jiè','động','ngưng, cai','你把烟戒了吧。'],['打开','dǎkāi','động','mở','把窗户打开吧。'],['空气','kōngqì','danh','không khí','屋里空气不好。'],['手','shǒu','danh','tay','吃饭以前要把手洗干净。'],['旧','jiù','tính','cũ','她把旧报纸卖了。'],['拆','chāi','động','tháo, dỡ, gỡ','孩子把玩具拆了。']],
+names:[],
+lines:[['小王','玛丽，你怎么了？','Mǎlì, nǐ zěnme le?','Mary, bạn sao thế?'],
+['玛丽','我头疼，嗓子也疼，还有点儿咳嗽。','Wǒ tóu téng, sǎngzi yě téng, hái yǒudiǎnr késou.','Mình đau đầu, đau họng, lại còn hơi ho.'],
+['小王','你可能感冒了。我把窗户关上吧。你发烧吗？','Nǐ kěnéng gǎnmào le. Wǒ bǎ chuānghu guān shang ba. Nǐ fā shāo ma?','Có lẽ bạn bị cảm rồi. Mình đóng cửa sổ lại nhé. Bạn có sốt không?'],
+['玛丽','不知道，我没量体温。','Bù zhīdào, wǒ méi liáng tǐwēn.','Không biết, mình chưa đo nhiệt độ.'],
+['小王','给你体温表……哟，三十八度五，你发烧了！赶快去医院吧。','Gěi nǐ tǐwēnbiǎo… Yō, sānshíbā dù wǔ, nǐ fā shāo le! Gǎnkuài qù yīyuàn ba.','Đây nhiệt kế… Ôi, 38 độ 5, bạn sốt rồi! Mau đi bệnh viện đi.'],
+['玛丽','我不愿意去医院，我怕打针。','Wǒ bú yuànyì qù yīyuàn, wǒ pà dǎ zhēn.','Mình không muốn đi bệnh viện, mình sợ tiêm.'],
+['小王','别怕，大夫不一定给你打针，可能只开点儿药。','Bié pà, dàifu bù yídìng gěi nǐ dǎ zhēn, kěnéng zhǐ kāi diǎnr yào.','Đừng sợ, bác sĩ chưa chắc tiêm cho bạn, có thể chỉ kê ít thuốc thôi.'],
+['大夫','请把嘴张开……嗓子有点儿红。我给你开点儿药，你要按时吃。','Qǐng bǎ zuǐ zhāngkāi… Sǎngzi yǒudiǎnr hóng. Wǒ gěi nǐ kāi diǎnr yào, nǐ yào ànshí chī.','Mời há miệng ra… Họng hơi đỏ. Tôi kê cho cô ít thuốc, nhớ uống đúng giờ.'],
+['玛丽','谢谢大夫。','Xièxie dàifu.','Cảm ơn bác sĩ.'],
+['大夫','平时要多喝点儿水，晚上早点儿睡觉。','Píngshí yào duō hē diǎnr shuǐ, wǎnshang zǎo diǎnr shuì jiào.','Bình thường nên uống nhiều nước, buổi tối ngủ sớm một chút.']],
+gram:[{pt:'Câu chữ 把 và câu không dùng 把',vi:'Có những câu dùng hoặc không dùng 把 đều được, nhưng ý khác nhau: câu không có 把 chỉ trần thuật bình thường; câu có 把 nhấn mạnh việc xử lý tân ngữ, giọng điệu mạnh hơn (thường dùng khi yêu cầu, ra lệnh).',ex:[['快关上空调。/ 快把空调关上。','Kuài guān shang kōngtiáo. / Kuài bǎ kōngtiáo guān shang.','Mau tắt điều hòa đi.'],['请张开嘴。/ 请把嘴张开。','Qǐng zhāngkāi zuǐ. / Qǐng bǎ zuǐ zhāngkāi.','Mời há miệng ra.']]},
+{pt:'把 + O + V + bổ ngữ kết quả / xu hướng',vi:'Câu chữ 把 thường đi với bổ ngữ kết quả (关上, 洗干净, 修好) hoặc bổ ngữ xu hướng (拿进去, 带来).',ex:[['吃饭以前，要把手洗干净。','Chī fàn yǐqián, yào bǎ shǒu xǐ gānjìng.','Trước khi ăn phải rửa tay sạch.'],['麻烦你把这些东西拿进去。','Máfan nǐ bǎ zhèxiē dōngxi ná jìnqu.','Phiền bạn mang những đồ này vào.']]},
+{pt:'把 + O + V + 了',vi:'Động từ có kết quả “mất đi, hết đi”: 卖了, 吃了, 戒了, 拆了.',ex:[['她把旧报纸卖了。','Tā bǎ jiù bàozhǐ mài le.','Cô ấy bán báo cũ đi rồi.'],['你把烟戒了吧。','Nǐ bǎ yān jiè le ba.','Bạn cai thuốc đi.']]},
+{pt:'又来了',vi:'Mong người kia đừng nhắc lại lời nói hoặc hành động nữa (hơi không thích): “Lại thế nữa rồi”.',ex:[['——我劝你少抽点儿烟。——哎呀，又来了！','Wǒ quàn nǐ shǎo chōu diǎnr yān. — Āiya, yòu lái le!','Mình khuyên bạn hút ít thuốc thôi. — Ôi, lại nữa rồi!']]}],
+chars:[{c:'冒',p:'mào',n:9,r:'曰 (viết)',s:'Trên – dưới: 曰 + 目',t:'Phần trên 曰 hẹp, hai nét ngang bên trong không chạm khung phải.',w:'感冒'},{c:'烧',p:'shāo',n:10,r:'火 (hỏa – lửa)',s:'Trái – phải: 火 + 尧',t:'火 bên trái nét mác thành nét chấm.',w:'发烧'},{c:'疼',p:'téng',n:10,r:'疒 (nạch – bệnh)',s:'Nửa bao trên – trái: 疒 + 冬',t:'Chữ có bộ 疒 thường liên quan đến bệnh tật.',w:'头疼'},{c:'嗓',p:'sǎng',n:13,r:'口 (khẩu)',s:'Trái – phải: 口 + 桑',t:'桑 gồm ba chữ 又 trên chữ 木.',w:'嗓子'}],
+talk:[['Kể triệu chứng khi bị cảm: đau đầu, đau họng, ho, sốt.','我头疼，嗓子疼，还有点儿发烧。'],['Đóng vai bác sĩ: yêu cầu bệnh nhân há miệng, dặn uống thuốc đúng giờ.','请把嘴张开。你要按时吃药，平时多喝水。'],['Trong phòng lạnh quá/ngột ngạt quá. Nhờ người khác tắt điều hòa/mở cửa sổ (dùng 把).','太冷了，快把空调关上吧。屋里空气不好，把窗户打开吧。'],['Khuyên một người bạn cai thuốc lá.','抽烟对身体没有好处，你把烟戒了吧。']],
+qs:[{t:'mc',q:'太冷了，快把空调___吧。',o:['关上','关开','关成','关给'],k:0,e:'关上: tắt, đóng lại (bổ ngữ kết quả 上).'},
+{t:'mc',q:'屋里空气不好，把窗户___吧。',o:['打开','关上','拆了','卖了'],k:0,e:'Không khí không tốt → mở cửa sổ.'},
+{t:'mc',q:'吃饭以前，要把手___。',o:['洗干净','洗得干净','洗干净得','干净洗'],k:0,e:'把 + O + V + bổ ngữ kết quả.'},
+{t:'mc',q:'Câu nào có ý nhấn mạnh việc xử lý, giọng ra lệnh mạnh hơn?',o:['快把空调关上！','快关上空调。','空调关上了。','空调没关。'],k:0,e:'Câu chữ 把 nhấn mạnh việc xử lý tân ngữ.'},
+{t:'mc',q:'Bác sĩ nói “请把嘴张开” nghĩa là:',o:['Mời há miệng ra','Mời ngậm miệng lại','Mời uống thuốc','Mời đo nhiệt độ'],k:0,e:'张开: mở, há ra.'},
+{t:'mc',q:'他头疼、咳嗽、发烧，他可能___了。',o:['感冒','打针','受伤','戒烟'],k:0,e:'Triệu chứng của cảm cúm.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['你','把','烟','戒了','吧'],e:'你把烟戒了吧。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['麻烦你','把','这些东西','拿进去'],e:'麻烦你把这些东西拿进去。'},
+{t:'mc',a:'哟，三十八度五，你发烧了！',q:'Nghe rồi chọn ý đúng.',o:['Sốt 38,5 độ','Nhiệt độ bình thường','Sốt 35 độ','Đau họng nhưng không sốt'],k:0,e:'三十八度五: 38,5 độ.'},
+{t:'mc',a:'我不愿意去医院，我怕打针。',q:'Nghe rồi trả lời: 她为什么不愿意去医院？',o:['Sợ tiêm','Không có thời gian','Không bị ốm','Bệnh viện xa'],k:0,e:'怕打针: sợ tiêm.'},
+{t:'mc',q:'A：我劝你少抽点儿烟。　B：哎呀，______！（không muốn nghe nhắc lại）',o:['又来了','没问题','就听你的','一路顺风'],k:0,e:'又来了: lại thế nữa rồi.'},
+{t:'tf',q:'“按时吃药” nghĩa là uống thuốc đúng giờ.',k:true,e:'Đúng: 按时 – đúng giờ, đúng hạn.'}]},
+
+{no:29,zh:'钱包被小偷偷走了',vi:'Ví bị kẻ trộm lấy mất',
+vocab:[['提','tí','động','nhắc đến, nói đến','别提了！'],['被','bèi','giới','bị (dẫn ra tác nhân trong câu bị động)','我被自行车撞倒了。'],['三轮车','sānlúnchē','danh','xe ba bánh','她被一辆三轮车撞了。'],['撞','zhuàng','động','đâm, va, đụng','他被车撞了。'],['倒','dǎo','động','ngã, đổ','我被撞倒了。'],['胳膊','gēbo','danh','cánh tay','我的胳膊青了。'],['腿','tuǐ','danh','chân','他的腿受伤了。'],['青','qīng','tính','(màu) xanh, bầm','胳膊都青了。'],['倒霉','dǎoméi','tính','không may, xui xẻo, vận đen','今天真倒霉！'],['小心','xiǎoxīn','tính','cẩn thận, chú ý, coi chừng','过马路要小心。'],['像话','xiànghuà','tính','hợp lý, thích đáng','真不像话！'],['透','tòu','tính','thấu đáo, hết sức','倒霉透了。'],['叫','jiào','giới','bị (trong câu bị động, khẩu ngữ)','钱包叫小偷偷走了。'],['小偷','xiǎotōu','danh','kẻ cắp, kẻ trộm','小偷被警察抓住了。'],['偷','tōu','động','ăn trộm, ăn cắp','我的钱包被偷了。'],['丢','diū','động','mất','我丢了三百块钱。'],['气','qì','động','nổi giận, tức giận','真气人！'],['考','kǎo','động','thi','后天考听力。'],['听力','tīnglì','danh','khả năng nghe','你听力复习得怎么样？'],['复习','fùxí','động','ôn tập','我正在复习。'],['咳','hāi','thán','ôi (tiếng thở dài, buồn rầu)','咳，别提了！'],['连……也……','lián… yě…','','ngay cả… cũng…','他连饭也没吃。'],['让','ràng','giới','bị (trong câu bị động, khẩu ngữ)','录音机让弟弟摔坏了。'],['摔','shuāi','động','ngã, đánh rơi (vỡ)','杯子被摔坏了。'],['录音','lùyīn','danh, động','băng ghi âm; ghi âm','我听不了录音了。'],['主意','zhǔyi','danh','ý tưởng, ý kiến','好主意！'],['淋','lín','động','xối, giội, dầm, làm ướt','我被雨淋湿了。'],['湿','shī','tính','ướt','衣服湿了。'],['批评','pīpíng','động','phê bình','他被老师批评了一顿。'],['顿','dùn','lượng','(lượng từ) bữa, trận','老师批评了他一顿。'],['警察','jǐngchá','danh','cảnh sát','小偷被警察抓住了。'],['抓','zhuā','động','bắt, tóm','警察抓住了小偷。'],['师傅','shīfu','danh','sư phụ, thầy dạy nghề; bác (gọi người làm nghề)','自行车被师傅修好了。'],['玩具','wánjù','danh','đồ chơi','玩具被孩子拆了。']],
+names:[],
+lines:[['安娜','玛丽，你的胳膊怎么青了？','Mǎlì, nǐ de gēbo zěnme qīng le?','Mary, sao tay bạn bầm thế?'],
+['玛丽','别提了！刚才我被一辆自行车撞倒了。','Bié tí le! Gāngcái wǒ bèi yí liàng zìxíngchē zhuàngdǎo le.','Đừng nhắc nữa! Lúc nãy mình bị một chiếc xe đạp đâm ngã.'],
+['安娜','真倒霉！骑车的人呢？','Zhēn dǎoméi! Qí chē de rén ne?','Xui thật! Thế người đi xe đâu?'],
+['玛丽','他连“对不起”也没说就走了。','Tā lián “duìbuqǐ” yě méi shuō jiù zǒu le.','Anh ta ngay cả câu “xin lỗi” cũng không nói đã đi mất.'],
+['安娜','真不像话！以后过马路要小心。','Zhēn bú xiànghuà! Yǐhòu guò mǎlù yào xiǎoxīn.','Thật quá đáng! Sau này qua đường phải cẩn thận.'],
+['玛丽','今天真是倒霉透了，下午我的钱包也叫小偷偷走了。','Jīntiān zhēn shì dǎoméi tòu le, xiàwǔ wǒ de qiánbāo yě jiào xiǎotōu tōuzǒu le.','Hôm nay đúng là xui tận mạng, chiều nay ví của mình cũng bị kẻ trộm lấy mất.'],
+['安娜','丢了多少钱？','Diūle duōshao qián?','Mất bao nhiêu tiền?'],
+['玛丽','三百多块。真气人！','Sānbǎi duō kuài. Zhēn qì rén!','Hơn ba trăm đồng. Tức thật!'],
+['安娜','对了，后天考听力，你复习得怎么样了？','Duì le, hòutiān kǎo tīnglì, nǐ fùxí de zěnmeyàng le?','À này, ngày kia thi nghe, bạn ôn đến đâu rồi?'],
+['玛丽','咳，我的录音机也让弟弟摔坏了，现在听不了录音了。','Hāi, wǒ de lùyīnjī yě ràng dìdi shuāihuài le, xiànzài tīng bu liǎo lùyīn le.','Ôi, máy ghi âm của mình cũng bị em trai làm rơi hỏng rồi, giờ không nghe băng được nữa.'],
+['安娜','你用我的吧。','Nǐ yòng wǒ de ba.','Bạn dùng của mình đi.'],
+['玛丽','好主意！谢谢你。','Hǎo zhǔyi! Xièxie nǐ.','Ý hay! Cảm ơn bạn.']],
+gram:[{pt:'Câu bị động với 被 / 叫 / 让',vi:'Chủ ngữ là người/vật chịu tác động: Chủ ngữ + 被/叫/让 + tác nhân + (给) + động từ + thành phần khác. Câu chữ 被 thường mang ý không như mong muốn. 叫, 让 dùng nhiều trong khẩu ngữ; 被 dùng cả trong văn viết.',ex:[['刚才我被一辆三轮车撞倒了。','Gāngcái wǒ bèi yí liàng sānlúnchē zhuàngdǎo le.','Lúc nãy tôi bị một chiếc xe ba bánh đâm ngã.'],['钱包叫小偷偷走了。','Qiánbāo jiào xiǎotōu tōuzǒu le.','Ví bị kẻ trộm lấy mất.'],['录音机是让小雨给修好的。','Lùyīnjī shì ràng Xiǎoyǔ gěi xiūhǎo de.','Máy ghi âm là do Tiểu Vũ sửa giúp.']]},
+{pt:'被 + V (không nêu tác nhân)',vi:'Khi không cần nói ai làm, 被 có thể đứng ngay trước động từ; 叫 và 让 thì không dùng như vậy. Tác nhân chung chung có thể dùng 人.',ex:[['啤酒都被喝完了。','Píjiǔ dōu bèi hēwán le.','Bia bị uống hết rồi.'],['那本书可能被人借走了。','Nà běn shū kěnéng bèi rén jièzǒu le.','Cuốn sách đó có lẽ bị ai mượn mất rồi.']]},
+{pt:'Vị trí của phủ định và động từ năng nguyện',vi:'没, 不, 能… đặt trước 被/叫/让.',ex:[['我的自行车没让人借走。','Wǒ de zìxíngchē méi ràng rén jièzǒu.','Xe đạp của tôi không bị ai mượn đi.']]},
+{pt:'连……也/都……',vi:'Nhấn mạnh thành phần sau 连, ý “ngay cả… cũng…”.',ex:[['他连“对不起”也没说。','Tā lián “duìbuqǐ” yě méi shuō.','Anh ta ngay cả “xin lỗi” cũng không nói.'],['他起晚了，连早饭也没吃就去上课了。','Tā qǐ wǎn le, lián zǎofàn yě méi chī jiù qù shàng kè le.','Anh ấy dậy muộn, ngay cả bữa sáng cũng không ăn đã đi học.']]},
+{pt:'别提了 · 真不像话 · 真气人 / 真急人',vi:'别提了: không muốn nhắc đến chuyện không vui. 真不像话: phê phán lời nói, hành động không hợp lý. 真气人 / 真急人: rất tức giận / rất sốt ruột.',ex:[['——考试考得怎么样？——别提了！','Kǎoshì kǎo de zěnmeyàng? — Bié tí le!','Thi thế nào? — Đừng nhắc nữa!']]}],
+chars:[{c:'被',p:'bèi',n:10,r:'衤 (y – áo)',s:'Trái – phải: 衤 + 皮',t:'衤 có 5 nét (2 chấm), khác 礻 có 4 nét (1 chấm).',w:'被'},{c:'偷',p:'tōu',n:11,r:'亻 (nhân đứng)',s:'Trái – phải: 亻 + 俞',t:'俞: 人 một trên, dưới là 月 và 刂 nhỏ.',w:'小偷、偷'},{c:'丢',p:'diū',n:6,r:'丿 / 一',s:'Trên – dưới: 丿 + 去',t:'Nét phẩy ngắn trên đầu, rồi viết như chữ 去.',w:'丢了'},{c:'摔',p:'shuāi',n:14,r:'扌 (thủ – tay)',s:'Trái – phải: 扌 + 率',t:'率 viết từ trên xuống: 亠, phần giữa, rồi nét ngang và sổ dài.',w:'摔坏'}],
+talk:[['Kể một ngày xui xẻo của bạn (dùng câu 被/叫/让).','今天真倒霉，我的手机被小偷偷走了。'],['Bạn của bạn bị xe đâm. Hỏi thăm và khuyên cẩn thận.','你怎么了？——我被自行车撞了。——以后过马路要小心。'],['Có người hỏi về kỳ thi bạn làm không tốt. Đáp: đừng nhắc nữa.','考得怎么样？——别提了！'],['Kể một việc ai đó làm rất quá đáng (dùng 连……也).','他连“谢谢”也没说就走了，真不像话！']],
+qs:[{t:'mc',q:'Câu nào đúng?',o:['我的钱包被小偷偷走了。','我的钱包被小偷偷。','小偷被我的钱包偷走了。','我的钱包小偷被偷走了。'],k:0,e:'Chủ ngữ chịu tác động + 被 + tác nhân + V + thành phần khác.'},
+{t:'mc',q:'Câu nào SAI?',o:['我的自行车叫借走了。','我的自行车被借走了。','我的自行车叫人借走了。','我的自行车让人借走了。'],k:0,e:'叫/让 phải có tác nhân phía sau; chỉ 被 mới đứng ngay trước động từ.'},
+{t:'mc',q:'Vị trí đúng của 没:',o:['我的自行车没让人借走。','我的自行车让人没借走。','我的自行车让人借没走。','没我的自行车让人借走。'],k:0,e:'Phó từ phủ định đặt trước 被/叫/让.'},
+{t:'mc',q:'小偷___警察抓住了。',o:['被','把','比','给'],k:0,e:'Kẻ trộm bị cảnh sát bắt: bị động với 被.'},
+{t:'mc',q:'Chuyển sang câu bị động: 风刮走了他的帽子。',o:['他的帽子被风刮走了。','风被他的帽子刮走了。','他的帽子把风刮走了。','他被帽子刮走了风。'],k:0,e:'Tân ngữ (帽子) thành chủ ngữ, tác nhân (风) sau 被.'},
+{t:'mc',q:'他太忙了，___饭___没时间吃。',o:['连……也……','因为……所以……','一边……一边……','虽然……但是……'],k:0,e:'连……也……: ngay cả… cũng…'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','被','雨','淋湿了'],e:'我被雨淋湿了。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','连','对不起','也','没说'],e:'他连对不起也没说。'},
+{t:'mc',q:'Bạn bè hỏi “考得怎么样？”, bạn thi không tốt và không muốn nhắc. Đáp:',o:['别提了！','好主意！','没问题！','就听你的！'],k:0,e:'别提了: không muốn nhắc đến chuyện không vui.'},
+{t:'mc',a:'下午我的钱包也叫小偷偷走了。',q:'Nghe rồi chọn ý đúng.',o:['Ví bị kẻ trộm lấy mất','Bắt được kẻ trộm','Nhặt được ví','Ví bị rơi xuống nước'],k:0,e:'叫小偷偷走了: bị kẻ trộm lấy mất.'},
+{t:'mc',q:'他又没做作业，老师批评了他一___。',o:['顿','次','遍','场'],k:0,e:'批评/骂/打 + 一顿: một trận.'},
+{t:'tf',q:'“真不像话” dùng để khen ngợi một việc làm.',k:false,e:'Sai: dùng để phê phán lời nói/hành động không hợp lý.'}]},
+
+{no:30,zh:'祝你一路平安',vi:'Chúc bạn thượng lộ bình an',
+vocab:[['向','xiàng','giới','hướng về','我来向您告别。'],['告别','gào bié','','từ biệt, chào từ biệt','明天我去向老师告别。'],['行李','xíngli','danh','hành lý','行李收拾好了吗？'],['收拾','shōushi','động','thu dọn','我在收拾行李。'],['上班','shàng bān','','đi làm','明天我得上班。'],['保重','bǎozhòng','động','bảo trọng, giữ gìn sức khỏe','您多保重！'],['饯行','jiànxíng','động','mở tiệc tiễn đưa','今天我们给你饯行。'],['祝','zhù','động','chúc','祝你一路平安！'],['平安','píng’ān','tính','bình an, bình yên','祝你一路平安。'],['幸福','xìngfú','tính','hạnh phúc','祝你们生活幸福！'],['顺利','shùnlì','tính','thuận lợi','祝你工作顺利！'],['刚','gāng','phó','vừa mới','我刚来。'],['句','jù','lượng','(lượng từ) câu','我说几句话。'],['感谢','gǎnxiè','động','cảm ơn','真不知道怎么感谢你们。'],['舍不得','shěbude','động','không muốn rời, không nỡ','我真舍不得你们。'],['举','jǔ','động','nâng lên, giơ lên, giương lên','大家举杯！'],['为','wèi','giới','vì','为我们的友谊干杯！'],['友谊','yǒuyì','danh','tình hữu nghị, tình bạn','我们的友谊很深。'],['干杯','gān bēi','','cạn ly','干杯！'],['洗(照片)','xǐ (zhàopiàn)','động','tráng/rửa (ảnh)','照片洗好了。'],['该','gāi','trợ động','nên, cần phải','该登机了。'],['登','dēng','động','lên (máy bay)','我们该登机了。'],['手续','shǒuxù','danh','thủ tục','办登机手续。'],['护照','hùzhào','danh','hộ chiếu','别忘了护照。'],['机票','jīpiào','danh','vé máy bay','机票拿好了吗？'],['代','dài','động','thay, thay thế, hộ','请代我向他问好。'],['问好','wèn hǎo','','hỏi thăm sức khỏe, gửi lời hỏi thăm','请代我向你父母问好。'],['顺风','shùnfēng','động','xuôi gió, đi đường thuận lợi bình an','一路顺风！']],
+names:[],
+lines:[['玛丽','王老师，我是来向您告别的，明天我就要回国了。','Wáng lǎoshī, wǒ shì lái xiàng nín gào bié de, míngtiān wǒ jiù yào huí guó le.','Thưa thầy Vương, em đến để chào thầy, mai em về nước rồi.'],
+['老师','时间过得真快！行李收拾好了吗？','Shíjiān guò de zhēn kuài! Xíngli shōushi hǎo le ma?','Thời gian trôi nhanh thật! Hành lý thu dọn xong chưa?'],
+['玛丽','差不多收拾好了。','Chàbuduō shōushi hǎo le.','Gần xong rồi ạ.'],
+['老师','明天我得上班，恐怕不能去机场送你了。','Míngtiān wǒ děi shàng bān, kǒngpà bù néng qù jīchǎng sòng nǐ le.','Mai thầy phải đi làm, e là không ra sân bay tiễn em được.'],
+['玛丽','不用送了，您多保重。这一年您给了我很多帮助，真不知道怎么感谢您。','Bú yòng sòng le, nín duō bǎozhòng. Zhè yì nián nín gěile wǒ hěn duō bāngzhù, zhēn bù zhīdào zěnme gǎnxiè nín.','Thầy không cần tiễn đâu, thầy giữ gìn sức khỏe ạ. Năm qua thầy đã giúp em rất nhiều, em thật không biết cảm ơn thầy thế nào.'],
+['老师','你说到哪儿去了。祝你一路平安！','Nǐ shuō dào nǎr qù le. Zhù nǐ yí lù píng’ān!','Em khách sáo quá. Chúc em thượng lộ bình an!'],
+['小王','来，为玛丽一路顺风，干杯！','Lái, wèi Mǎlì yí lù shùnfēng, gān bēi!','Nào, vì chuyến đi suôn sẻ của Mary, cạn ly!'],
+['大家','干杯！','Gān bēi!','Cạn ly!'],
+['玛丽','谢谢大家！我真舍不得你们。祝你们工作顺利，生活幸福！','Xièxie dàjiā! Wǒ zhēn shěbude nǐmen. Zhù nǐmen gōngzuò shùnlì, shēnghuó xìngfú!','Cảm ơn mọi người! Mình thật không nỡ xa các bạn. Chúc các bạn công việc thuận lợi, cuộc sống hạnh phúc!'],
+['小王','该办登机手续了，护照和机票都拿好了吧？','Gāi bàn dēngjī shǒuxù le, hùzhào hé jīpiào dōu ná hǎo le ba?','Đến lúc làm thủ tục lên máy bay rồi, hộ chiếu và vé máy bay cầm cả rồi chứ?'],
+['玛丽','都拿好了。照片洗好以后，请给我寄几张。','Dōu ná hǎo le. Zhàopiàn xǐhǎo yǐhòu, qǐng gěi wǒ jì jǐ zhāng.','Cầm cả rồi. Ảnh rửa xong thì gửi cho mình mấy tấm nhé.'],
+['小王','没问题。请代我向你爸爸妈妈问好。','Méi wèntí. Qǐng dài wǒ xiàng nǐ bàba māma wèn hǎo.','Không vấn đề gì. Cho mình gửi lời hỏi thăm bố mẹ bạn nhé.'],
+['玛丽','我一定转告。再见！','Wǒ yídìng zhuǎngào. Zàijiàn!','Mình nhất định chuyển lời. Tạm biệt!'],
+['小王','一路顺风！','Yí lù shùnfēng!','Thượng lộ bình an!']],
+gram:[{pt:'Câu bị động về mặt ý nghĩa',vi:'Ngoài câu chữ 被, tiếng Trung có loại câu chủ ngữ là đối tượng chịu tác động nhưng hình thức giống câu chủ động, không có 被. Dùng khi không cần nhấn mạnh quan hệ bị động hoặc không cần nói ai làm.',ex:[['行李都收拾好了吗？','Xíngli dōu shōushi hǎo le ma?','Hành lý thu dọn xong cả chưa?'],['照片洗好以后，请给我寄一张。','Zhàopiàn xǐhǎo yǐhòu, qǐng gěi wǒ jì yì zhāng.','Ảnh rửa xong thì gửi cho tôi một tấm.'],['作业写完了。','Zuòyè xiěwán le.','Bài tập viết xong rồi.']]},
+{pt:'Lời chúc: 祝 + người + ……',vi:'祝你一路平安 / 一路顺风 (chúc thượng lộ bình an), 祝你工作顺利, 祝你生活幸福, 祝你身体健康.',ex:[['祝你们工作顺利，生活幸福！','Zhù nǐmen gōngzuò shùnlì, shēnghuó xìngfú!','Chúc các bạn công việc thuận lợi, cuộc sống hạnh phúc!']]},
+{pt:'为……干杯 · 向……告别 · 请代……向……问好',vi:'为 + lý do + 干杯: nâng ly vì… 向 + người + 告别: chào từ biệt ai. 请代 + tôi + 向 + người + 问好: nhờ gửi lời hỏi thăm.',ex:[['为我们的友谊干杯！','Wèi wǒmen de yǒuyì gān bēi!','Vì tình bạn của chúng ta, cạn ly!'],['请代我向你父母问好。','Qǐng dài wǒ xiàng nǐ fùmǔ wèn hǎo.','Cho tôi gửi lời hỏi thăm bố mẹ bạn.']]},
+{pt:'你说到哪儿去了',vi:'Trách nhẹ người kia nói chuyện quá khách sáo (đáp lời cảm ơn, xin lỗi).',ex:[['——真不知道怎么感谢你。——你说到哪儿去了。','Zhēn bù zhīdào zěnme gǎnxiè nǐ. — Nǐ shuō dào nǎr qù le.','Thật không biết cảm ơn bạn thế nào. — Bạn khách sáo quá.']]}],
+chars:[{c:'祝',p:'zhù',n:9,r:'礻 (thị – thần)',s:'Trái – phải: 礻 + 兄',t:'礻 4 nét (1 chấm), khác 衤 5 nét. Chữ có 礻 thường liên quan đến cầu chúc, lễ.',w:'祝你'},{c:'平',p:'píng',n:5,r:'干 / 一',s:'Chữ độc thể',t:'Hai nét ngang song song, hai chấm ở giữa, nét sổ dài viết sau cùng.',w:'平安'},{c:'安',p:'ān',n:6,r:'宀 (miên – mái nhà)',s:'Trên – dưới: 宀 + 女',t:'“Người con gái dưới mái nhà” – an toàn, bình yên.',w:'平安、安静'},{c:'杯',p:'bēi',n:8,r:'木 (mộc – cây)',s:'Trái – phải: 木 + 不',t:'木 bên trái nét mác thành nét chấm.',w:'干杯、一杯'}],
+talk:[['Bạn sắp về nước, đến chào thầy giáo. Thầy hỏi về hành lý và chúc bạn.','老师，我来向您告别。——行李收拾好了吗？祝你一路平安！'],['Phát biểu nâng ly trong buổi tiệc chia tay.','来，大家举杯，为我们的友谊干杯！'],['Gửi lời chúc cho bạn bè ở lại.','祝你们工作顺利，生活幸福！'],['Nhờ bạn gửi lời hỏi thăm một người.','请代我向你爸爸妈妈问好。']],
+qs:[{t:'mc',q:'Người bạn sắp đi xa bằng máy bay. Chúc:',o:['祝你一路平安！','祝你生日快乐！','祝你工作顺利！','祝你考试顺利！'],k:0,e:'Chúc người đi xa: 一路平安 / 一路顺风.'},
+{t:'mc',q:'来，大家举杯，___我们的友谊干杯！',o:['为','向','对','给'],k:0,e:'为……干杯: nâng ly vì…'},
+{t:'mc',q:'明天我就要回国了，今天来___您告别。',o:['向','为','对','比'],k:0,e:'向 + người + 告别.'},
+{t:'mc',q:'请___我向你爸爸妈妈问好。',o:['代','向','为','让'],k:0,e:'请代我向……问好: nhờ gửi lời hỏi thăm.'},
+{t:'mc',q:'A：真不知道怎么感谢你。　B：______',o:['你说到哪儿去了。','又来了。','别提了。','真不像话。'],k:0,e:'你说到哪儿去了: bạn khách sáo quá.'},
+{t:'mc',q:'Câu nào là câu bị động về ý nghĩa?',o:['行李都收拾好了。','我收拾好行李了。','我把行李收拾好了。','他在收拾行李。'],k:0,e:'Chủ ngữ 行李 là đối tượng chịu tác động, không có 被.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['祝','你们','工作','顺利'],e:'祝你们工作顺利。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['照片','洗好','以后','请给我','寄一张'],e:'照片洗好以后，请给我寄一张。'},
+{t:'mc',q:'该办登机手续了，___和机票都拿好了吧？',o:['护照','行李','友谊','手续'],k:0,e:'Lên máy bay cần hộ chiếu (护照) và vé (机票).'},
+{t:'mc',a:'明天我得上班，恐怕不能去机场送你了。',q:'Nghe rồi chọn ý đúng.',o:['Mai phải đi làm, e là không tiễn được','Mai sẽ ra sân bay tiễn','Mai được nghỉ','Mai cùng đi máy bay'],k:0,e:'得上班: phải đi làm; 不能去机场送你: không ra sân bay tiễn được.'},
+{t:'mc',q:'“舍不得” có nghĩa là:',o:['không nỡ rời xa','không mua được','không thích','không đủ'],k:0,e:'舍不得: không nỡ, không muốn rời.'},
+{t:'tf',q:'“您多保重” là lời dặn giữ gìn sức khỏe khi chia tay.',k:true,e:'Đúng: 保重 – bảo trọng.'}]}
+);
+
+MWINFO.push(['篇','piān','bài văn, bài báo'],['句','jù','câu (lời nói)'],['顿','dùn','bữa (cơm); trận (mắng, phê bình)']);
+MW.push('篇','句','顿');
+MWN.push(['文章','篇',['篇'],'bài văn'],['话','句',['句'],'câu nói'],['饭','顿',['顿'],'bữa cơm'],['表','张',['张'],'tờ khai, bảng biểu'],['信封','个',['个'],'phong bì']);
+
+TOPICS.push(
+{id:'cmp',t:'Câu so sánh',d:'比, 没有, 跟……一样, 不比 – bài 26.',rule:'A 比 B + tính từ (+ mức chênh: 一点儿, 多了, 得多, số lượng). Không dùng 很/太/非常; nhấn mạnh dùng 更/还. A 没有 B + tính từ: không bằng. A 跟 B 一样 (+ tính từ): bằng nhau. A 不比 B + tính từ: không hơn.',qs:[
+{t:'mc',q:'Câu nào đúng?',o:['苹果比橘子贵一点儿。','苹果比橘子很贵。','苹果比橘子一点儿贵。','苹果比橘子非常贵。'],k:0,e:'Mức chênh đặt sau tính từ.'},
+{t:'mc',q:'Câu nào đúng?',o:['他比我更忙。','他比我很忙。','他比我太忙了。','他更比我很忙。'],k:0,e:'Có thể dùng 更/还 trước tính từ.'},
+{t:'mc',q:'“Hôm nay không lạnh bằng hôm qua” là:',o:['今天没有昨天冷。','今天比昨天不冷。','今天不有昨天冷。','昨天没有今天冷。'],k:0,e:'A 没有 B + tính từ.'},
+{t:'mc',q:'我的看法___你一样。',o:['跟','比','没有','对'],k:0,e:'A 跟 B 一样.'},
+{t:'mc',q:'他二十岁，我十九岁。→',o:['他比我大一岁。','他比我一岁大。','我比他大一岁。','他跟我一样大。'],k:0,e:'他比我大一岁.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['那条河','比','这条河','深'],e:'那条河比这条河深。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',alt:['我跟他一样高'],w:['他','跟','我','一样','高'],e:'他跟我一样高。'}]},
+{id:'ba',t:'Câu chữ 把',d:'S + 把 + O + V + thành phần khác – bài 27, 28.',rule:'(1) Tân ngữ sau 把 phải xác định. (2) Động từ phải có ý xử lý (không dùng 是, 有, 在, 喜欢, 知道, 觉得…). (3) Sau động từ phải có thành phần khác: 了, 着, bổ ngữ (trừ bổ ngữ khả năng), tân ngữ, hoặc lặp động từ. (4) 没, 不, 能, 要, trạng ngữ thời gian đặt trước 把. Bắt buộc dùng 把 khi sau động từ có 到/在/给/成.',qs:[
+{t:'mc',q:'Câu nào đúng?',o:['我把作业做完了。','我把作业做。','我把作业做得完。','我把一个作业做完了。'],k:0,e:'Sau động từ có bổ ngữ kết quả; không dùng bổ ngữ khả năng; tân ngữ xác định.'},
+{t:'mc',q:'Câu nào SAI?',o:['我把这件事知道了。','我把这件事告诉他了。','我把这件事忘了。','我把这件事办好了。'],k:0,e:'知道 không mang ý xử lý.'},
+{t:'mc',q:'请把这张表交___王老师。',o:['给','成','在','到'],k:0,e:'V + 给 + người nhận.'},
+{t:'mc',q:'妈妈把孩子送___幼儿园。',o:['到','成','给','了'],k:0,e:'V + 到 + nơi đến.'},
+{t:'mc',q:'他把“八”看___了“人”。',o:['成','到','在','给'],k:0,e:'V + 成: nhầm thành.'},
+{t:'mc',q:'Vị trí đúng của 能:',o:['你能把这篇文章翻译成英文吗？','你把能这篇文章翻译成英文吗？','你把这篇文章能翻译成英文吗？','你把这篇文章翻译能成英文吗？'],k:0,e:'Động từ năng nguyện đặt trước 把.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','把','钥匙','放在','桌子上了'],e:'我把钥匙放在桌子上了。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['快','把','空调','关上','吧'],e:'快把空调关上吧。'}]},
+{id:'bei',t:'Câu bị động',d:'被/叫/让, bị động ý nghĩa, 连……也 – bài 29, 30.',rule:'Chủ ngữ (chịu tác động) + 被/叫/让 + tác nhân + V + thành phần khác. Chỉ 被 có thể đứng ngay trước động từ khi không nêu tác nhân. Phủ định, năng nguyện đặt trước 被/叫/让. Khi không cần nhấn mạnh có thể dùng câu bị động ý nghĩa: 行李收拾好了.',qs:[
+{t:'mc',q:'Chuyển sang câu bị động: 孩子摔坏了妈妈的眼镜。',o:['妈妈的眼镜被孩子摔坏了。','孩子被妈妈的眼镜摔坏了。','妈妈的眼镜把孩子摔坏了。','妈妈被孩子的眼镜摔坏了。'],k:0,e:'Đối tượng (眼镜) làm chủ ngữ, tác nhân (孩子) sau 被.'},
+{t:'mc',q:'Câu nào đúng?',o:['啤酒都被喝完了。','啤酒都叫喝完了。','啤酒都让喝完了。','啤酒都被喝。'],k:0,e:'Không nêu tác nhân chỉ dùng 被; sau V có thành phần khác.'},
+{t:'mc',q:'Câu nào đúng?',o:['我的自行车没被人借走。','我的自行车被人没借走。','我的自行车被没人借走。','我的自行车被人借没走。'],k:0,e:'没 đặt trước 被.'},
+{t:'mc',q:'Phân biệt: 我把他的书借走了 / 他的书被我借走了',o:['Hai câu cùng nội dung; câu 把 nhấn người xử lý, câu 被 nhấn vật bị tác động','Nghĩa ngược nhau','Câu 被 sai ngữ pháp','Câu 把 sai ngữ pháp'],k:0,e:'Cùng sự việc, khác góc nhìn.'},
+{t:'mc',q:'Câu nào là bị động về ý nghĩa?',o:['信已经寄走了。','我把信寄走了。','信被我寄走了。','我寄走了信。'],k:0,e:'Không có 被 nhưng chủ ngữ 信 chịu tác động.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['小偷','被','警察','抓住了'],e:'小偷被警察抓住了。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','忙得','连','饭','也','没吃'],e:'他忙得连饭也没吃。'}]},
+{id:'talk',t:'Câu giao tiếp thường dùng',d:'Khen – đáp, cảm ơn – đáp, xin lỗi, từ chối, an ủi, chúc… cả cuốn.',rule:'Một số câu khẩu ngữ trong sách: 那还用说 (dĩ nhiên rồi), 哪里哪里 / 还差得远呢 (đáp lời khen), 麻烦您…… (nhờ giúp), 没问题 (đồng ý), 让你久等了 (xin lỗi vì để chờ), 没什么 (không sao), 对了 (à này), 就听你的 (nghe theo bạn), 哪儿啊 (đâu có), 又来了 (lại nữa rồi), 别提了 (đừng nhắc nữa), 真不像话 (thật quá đáng), 你说到哪儿去了 (khách sáo quá), 一路顺风 (thượng lộ bình an).',qs:[
+{t:'mc',q:'A：你汉语说得真好！　B：______',o:['哪里哪里，还差得远呢。','那还用说！','又来了！','别提了！'],k:0,e:'Đáp lời khen một cách khiêm tốn.'},
+{t:'mc',q:'A：明天你去不去长城？（chắc chắn đi）　B：______',o:['那还用说！','哪儿啊。','别提了。','你说到哪儿去了。'],k:0,e:'那还用说 = 当然了.'},
+{t:'mc',q:'Bạn đến muộn 30 phút. Nói với người đang đợi:',o:['真抱歉，让你久等了。','没什么。','就听你的。','一路顺风。'],k:0,e:'让你久等了: xin lỗi vì để đợi lâu.'},
+{t:'mc',q:'A：请你帮我翻译一下儿。　B：______（đồng ý ngay）',o:['没问题！','别提了！','又来了！','哪儿啊！'],k:0,e:'没问题: không vấn đề gì.'},
+{t:'mc',q:'A：昨天的考试怎么样？（thi rất tệ）　B：______',o:['别提了！','那还用说！','好主意！','没问题！'],k:0,e:'别提了: không muốn nhắc đến.'},
+{t:'mc',q:'Bạn đang nói chuyện thì chợt nhớ ra việc khác. Mở đầu bằng:',o:['对了，……','哪儿啊，……','又来了，……','别提了，……'],k:0,e:'对了: à này (chợt nhớ ra).'},
+{t:'mc',q:'A：太感谢你了！　B：______（trách nhẹ là khách sáo）',o:['你说到哪儿去了。','真不像话。','让你久等了。','别提了。'],k:0,e:'你说到哪儿去了: bạn khách sáo quá.'},
+{t:'mc',q:'Ai đó vượt đèn đỏ còn mắng người khác. Bạn bình luận:',o:['真不像话！','好主意！','那还用说！','一路顺风！'],k:0,e:'真不像话: phê phán hành vi không hợp lý.'}]}
+);
+
+/* ===== Nâng cấp: lặp lại ngắt quãng (Leitner), câu hay sai, gõ phiên âm ===== */
+L.forEach(l=>l.qs.forEach((q,i)=>q.id='L'+l.no+'-'+i));
+TOPICS.forEach(t=>t.qs.forEach((q,i)=>q.id='T'+t.id+'-'+i));
+const QBYID={};L.forEach(l=>l.qs.forEach(q=>QBYID[q.id]=q));TOPICS.forEach(t=>t.qs.forEach(q=>QBYID[q.id]=q));
+const VBYKEY={};L.forEach(l=>l.vocab.forEach(v=>VBYKEY[l.no+'|'+v[0]]={v,no:l.no}));
+const INTV=[0,0,1,3,7,16];             /* số ngày chờ theo hộp 1–5 */
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+let SRS=null,WRONG=null;
+const srs=()=>SRS||(SRS=store.get('srs'+BOOK.k,{}));
+const wrong=()=>WRONG||(WRONG=store.get('wrong'+BOOK.k,[]));
+const saveSrs=()=>store.set('srs'+BOOK.k,SRS);
+const saveWrong=()=>store.set('wrong'+BOOK.k,WRONG);
+function grade(key,r){/* r: 0 chưa nhớ, 1 hơi nhớ, 2 nhớ rồi */
+  if(!VBYKEY[key])return;const s=srs(),c=s[key]||{b:1,d:today()};
+  if(r===0)c.b=1;else if(r===2)c.b=Math.min(5,c.b+1);
+  c.d=today()+(r===0?0:r===1?Math.max(1,INTV[c.b]):INTV[c.b]);s[key]=c;saveSrs();
+}
+function markQ(id,ok){if(!id||!QBYID[id])return;const w=wrong(),i=w.indexOf(id);if(ok&&i>=0)w.splice(i,1);if(!ok&&i<0)w.push(id);saveWrong()}
+const dueKeys=()=>{const s=srs(),t=today();return Object.keys(s).filter(k=>VBYKEY[k]&&s[k].d<=t).sort((a,b)=>s[a].b-s[b].b||s[a].d-s[b].d)};
+const boxCount=()=>{const s=srs(),c=[0,0,0,0,0,0];Object.keys(s).forEach(k=>{if(VBYKEY[k])c[s[k].b]++});return c};
+
+/* ---- so khớp phiên âm: chấp nhận dấu thanh hoặc số (hao3) ---- */
+const TM={'ā':'a1','á':'a2','ǎ':'a3','à':'a4','ē':'e1','é':'e2','ě':'e3','è':'e4','ī':'i1','í':'i2','ǐ':'i3','ì':'i4','ō':'o1','ó':'o2','ǒ':'o3','ò':'o4','ū':'u1','ú':'u2','ǔ':'u3','ù':'u4','ǖ':'u1','ǘ':'u2','ǚ':'u3','ǜ':'u4','ü':'u0'};
+function pyParse(s){s=(s||'').normalize('NFC').toLowerCase().replace(/u:/g,'u').replace(/v/g,'u');let le='',to='';
+  for(const ch of s){if(TM[ch]){le+=TM[ch][0];if(TM[ch][1]!=='0')to+=TM[ch][1]}else if(/[1-4]/.test(ch))to+=ch;else if(/[a-z]/.test(ch))le+=ch}
+  return{le,to}}
+function pyCheck(inp,ans){const a=pyParse(ans),b=pyParse(inp);return b.le!==a.le?0:b.to===a.to?2:1}/* 2 đúng, 1 đúng âm sai thanh, 0 sai */
+
+const typable=v=>!/[(（…]/.test(v[0]+v[1]);
+function pyQs(l,n,dict){
+  return shuffle(l.vocab.filter(typable)).slice(0,n).map((v,i)=>{const d=dict&&!noVoice()&&i%2===1;
+    return {t:'py',h:d?'':v[0],a:d?v[0]:undefined,k:v[1],q:d?'Nghe và gõ phiên âm của từ (có thanh điệu).':'Gõ phiên âm của từ sau (có thanh điệu).',e:`${v[0]} – ${v[1]}: ${v[3]}`,wk:l.no+'|'+v[0]}});
+}
+const quizTyping=()=>{const l=L[S.li];startQuiz(pyQs(l,10,true),'practice',null)};
+const quizWrong=()=>{const ids=shuffle(wrong()).slice(0,20);startQuiz(ids.map(id=>QBYID[id]),'practice',null)};
+
+/* ---- thẻ ghi nhớ ---- */
+let C=null;
+function startCards(keys,title){C={q:keys.slice(),title,done:0,flip:false,rev:store.get('rev',false),stat:[0,0,0]};drawCard()}
+function cardsView(){return `<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div><div class="mut">Thẻ ghi nhớ</div><div style="font-size:21px;font-weight:700" id="ctitle"></div></div></div><div id="cbox"></div>`}
+function drawCard(){
+  const b=$('#cbox');if(!b)return;$('#ctitle').textContent=C.title;
+  if(!C.q.length){b.innerHTML=`<div class="q"><div class="score" style="font-size:56px">${C.done}</div><div>thẻ đã ôn · Nhớ rồi ${C.stat[2]} · Hơi nhớ ${C.stat[1]} · Chưa nhớ ${C.stat[0]}</div>
+    <p class="mut">Thẻ “chưa nhớ” sẽ quay lại hôm nay; thẻ đã nhớ được dời dần sang 1, 3, 7, 16 ngày sau.</p><div class="row"><button class="btn pri" data-home>Về mục lục</button></div></div>`;return}
+  const {v,no}=VBYKEY[C.q[0]],front=C.rev?`<div style="font-size:22px;font-weight:600">${v[3]}</div><div class="mut">Nhớ chữ Hán và phiên âm</div>`:`<div class="zh" style="font-size:64px;line-height:1.1">${v[0]}</div>`;
+  b.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mut">Còn ${C.q.length} thẻ · Bài ${no}</span><button class="btn sm" id="crev">${C.rev?'Chiều Trung → Việt':'Chiều Việt → Trung'}</button></div>
+  <div class="q fcard" style="text-align:center;min-height:260px;display:grid;align-content:center;gap:10px">${front}
+  ${C.flip?`<div class="zh" style="font-size:${C.rev?44:20}px">${C.rev?v[0]:''}</div><div class="py" style="font-size:20px">${v[1]}</div>${C.rev?'':`<div style="font-size:18px">${v[3]}</div>`}<div class="row" style="justify-content:center"><span class="zh">${v[4]}</span>${play(v[4])}</div>`:''}
+  <div class="row" style="justify-content:center">${play(v[0].replace(/[()（）]/g,''))}</div></div>
+  <div class="row" style="margin-top:12px;justify-content:center">${C.flip?`<button class="btn" data-rate="0" style="border-color:var(--red);color:var(--red)">Chưa nhớ</button><button class="btn" data-rate="1">Hơi nhớ</button><button class="btn pri" data-rate="2">Nhớ rồi</button>`:`<button class="btn pri" id="cflip" style="min-width:160px">Lật thẻ</button>`}</div>`;
+}
+function rateCard(r){const k=C.q.shift();grade(k,r);C.stat[r]++;C.done++;if(r===0)C.q.splice(Math.min(3,C.q.length),0,k);C.flip=false;drawCard()}
+function lessonCardKeys(l){const s=srs();l.vocab.forEach(v=>{const k=l.no+'|'+v[0];if(!s[k])s[k]={b:1,d:today()}});saveSrs();return shuffle(l.vocab.map(v=>l.no+'|'+v[0]))}
+
+function dailyBox(){
+  const due=dueKeys().length,w=wrong().length,bc=boxCount(),tot=bc.reduce((a,b)=>a+b,0);
+  return `<section class="sec s-day" id="s-day"><div class="sh"><h2>Ôn tập hôm nay</h2><span>${tot?`đang theo dõi ${tot} từ`:'chưa có thẻ'}</span></div><div class="tiles">
+  <button class="tile" data-due ${due?'':'disabled'}><b>${due}</b><span>thẻ từ đến hạn</span></button>
+  <button class="tile" data-wrong ${w?'':'disabled'}><b>${w}</b><span>câu hay sai</span></button></div>
+  ${tot||w?'':'<p class="mut hint">Vào một bài → Từ mới → “Học thẻ cả bài” để bắt đầu; câu làm sai sẽ tự vào danh sách ôn.</p>'}</section>`;
+}
+
+/* ---- đọc to và chấm bằng nhận dạng giọng nói (dictation) ---- */
+const MIC='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+let REC=null,dictDenied=false;
+const onlyZh=s=>(s||'').replace(/[^一-鿿]/g,'');
+function dictSection(l){
+  if(!dictChecked)return `<p class="mut">Đang kiểm tra micro…</p>`;
+  if(!DICT||dictDenied)return `<p class="mut">${dictDenied?'Bạn chưa cho phép dùng micro cho trang này.':'Máy/trình duyệt này chưa dùng được tính năng nghe và chấm. Hãy mở trang bằng Chrome hoặc Edge trên máy tính.'} Bạn vẫn có thể nghe mẫu rồi tự đọc theo.</p>`;
+  return `<p class="mut">Bấm micro, đọc to câu (bằng tiếng Trung), rồi bấm lần nữa để dừng. Máy so chữ nó nghe được với câu mẫu; chữ tô đỏ là chỗ máy chưa nghe ra. Điểm chỉ để tham khảo: sai thanh điệu thường làm máy nghe ra chữ khác.</p>
+  ${l.lines.map((x,i)=>`<div class="card drow" id="dr${i}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><div class="zh" style="font-size:20px" id="dt${i}">${x[1]}</div><div class="py">${x[2]}</div></div>${play(x[1])}<button class="ic mic" data-mic="${i}" aria-label="Đọc to câu này">${MIC}</button></div><div class="dres" id="dres${i}"></div></div>`).join('')}`;
+}
+function refreshDict(){const s=$('#dictsec');if(s&&S.view==='lesson'&&S.tab==='speak')s.innerHTML=dictSection(L[S.li])}
+function initDict(){
+  try{
+    DICT.onPartial(({text})=>{if(REC)showRec(REC.txt+(text||''),true)});
+    DICT.onFinal(({text})=>{if(REC){REC.txt+=(text||'');showRec(REC.txt,true)}});
+    DICT.onState(({state})=>{const b=REC&&document.querySelector(`[data-mic="${REC.i}"]`);
+      if(state==='listening'){if(b)b.classList.add('on')}
+      else if(state==='idle'&&REC){if(b)b.classList.remove('on');scoreRec()}});
+  }catch(e){DICT=null}
+}
+function showRec(txt,live){const r=$('#dres'+(REC&&REC.i));if(r)r.innerHTML=`<div class="mut">${live?'Đang nghe…':''} <span class="zh">${esc(txt)}</span></div>`}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function micClick(i){
+  if(!DICT)return;
+  if(REC&&REC.i===i){const d=DICT;d.stop().catch(()=>{});return}
+  if(REC){stopDict()}
+  hush();
+  REC={i,target:L[S.li].lines[i][1],txt:'',done:false};
+  const r=$('#dres'+i);if(r)r.innerHTML='<div class="mut">Đang nghe… đọc to câu ở trên, đọc xong bấm micro lần nữa.</div>';
+  DICT.start().catch(e=>{const c=e&&e.code;if(c==='not_granted'){dictDenied=true;REC=null;refreshDict()}else{if(r)r.innerHTML='<div class="mut">Không bật được micro. Thử lại nhé.</div>';REC=null}});
+}
+function stopDict(){if(REC){const d=DICT;REC=null;try{d&&d.stop().catch(()=>{})}catch(e){}}}
+function lcs(a,b){const m=a.length,n=b.length,D=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)D[i][j]=a[i-1]===b[j-1]?D[i-1][j-1]+1:Math.max(D[i-1][j],D[i][j-1]);
+  const hit=new Array(m).fill(false);let i=m,j=n;while(i&&j){if(a[i-1]===b[j-1]){hit[i-1]=true;i--;j--}else if(D[i-1][j]>=D[i][j-1])i--;else j--}
+  return{len:D[m][n],hit}}
+function scoreRec(){
+  if(!REC||REC.done)return;REC.done=true;const {i,target,txt}=REC;REC=null;
+  const r=$('#dres'+i);if(!r)return;
+  const tg=[...onlyZh(target)],said=[...onlyZh(txt)];
+  if(!txt.trim()){r.innerHTML='<div class="mut">Máy chưa nghe thấy gì. Đọc to hơn và thử lại nhé.</div>';return}
+  if(!said.length){r.innerHTML=`<div class="fb bad">Máy chưa nhận ra tiếng Trung (nghe thành: “${esc(txt)}”). Có thể bộ nhận giọng đang nghe theo ngôn ngữ khác; hãy đọc chậm, rõ từng âm tiết rồi thử lại.</div>`;return}
+  const {len,hit}=lcs(tg,said),p=Math.round(len/Math.max(tg.length,said.length)*100);
+  const marked=tg.map((c,k)=>hit[k]?c:`<b style="color:var(--red);text-decoration:underline">${c}</b>`).join('');
+  const lv=p>=90?['ok','Rất tốt!']:p>=70?['ok','Khá. Luyện lại các chữ tô đỏ.']:['bad','Cần luyện thêm: nghe mẫu rồi đọc lại.'];
+  r.innerHTML=`<div class="fb ${lv[0]}"><b>${p}% · ${lv[1]}</b><div class="zh" style="font-size:19px;margin-top:4px">${marked}</div><div class="mut">Máy nghe được: <span class="zh">${esc(txt)}</span></div></div>`;
+  const pr=store.get('pron'+BOOK.k,{}),k=L[S.li].no+'-'+i;if(!(pr[k]>=p)){pr[k]=p;store.set('pron'+BOOK.k,pr)}
+}
+
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const GRID='<svg class="grid" viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="currentColor" stroke-width=".5" stroke-dasharray="2 2" opacity=".45"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const hasZh=s=>/[一-鿿]/.test(s);
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- giọng đọc ---------- */
+const HAS_TTS='speechSynthesis' in window;
+let voice=null,voiceChecked=false,rate=store.get('rate',0.8);
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/online|natural|xiaoxiao/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)||/^cmn/i.test(v.lang))||null}catch(e){}}
+if(HAS_TTS){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();refreshBanner()}}
+setTimeout(()=>{voiceChecked=true;pickVoice();refreshBanner()},1500);
+/* Giọng Claude (tts) nếu trang được cấp; nếu không thì giọng của máy */
+let TTS=null,ttsChecked=false,ttsLang='zh-CN',ttsFail=0,DICT=null,dictChecked=false;
+const CU=n=>{try{return window.claude&&typeof window.claude.use==='function'?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+CU('tts').then(t=>{TTS=t||null;ttsChecked=true;refreshBanner()});
+CU('dictation').then(d=>{DICT=d||null;dictChecked=true;if(DICT)initDict();refreshDict()});
+setTimeout(()=>{if(!ttsChecked){ttsChecked=true;refreshBanner()}if(!dictChecked){dictChecked=true;refreshDict()}},11000);
+const noVoice=()=>!TTS&&(!HAS_TTS||(voiceChecked&&!voice));
+const clean=t=>t.replace(/——/g,'，').replace(/___/g,'什么').replace(/[“”]/g,'');
+function deviceSpeak(t,done){
+  if(!HAS_TTS||(voiceChecked&&!voice)){showHelp();done&&done();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=rate;
+  u.onend=()=>done&&done();u.onerror=()=>done&&done();
+  speechSynthesis.speak(u);
+}
+function speak(t,done){
+  const x=clean(t);
+  if(!TTS){deviceSpeak(x,done);return}
+  const opt={rate:Math.min(1.5,Math.max(0.7,rate))};if(ttsLang)opt.language=ttsLang;
+  TTS.speak(x,opt).then(()=>{ttsFail=0;done&&done()}).catch(e=>{const c=e&&e.code;
+    if(c==='viewer_stopped'||c==='busy'){done&&done();return}
+    if(c==='rate_limited'){toast('Đọc nhiều quá, chờ vài giây rồi thử lại.');done&&done();return}
+    if(c==='not_granted'){TTS=null;refreshBanner();deviceSpeak(x,done);return}
+    if(ttsLang){ttsLang=null;speak(t,done);return}
+    if(++ttsFail>=2){TTS=null;refreshBanner()}
+    deviceSpeak(x,done)});
+}
+function hush(){try{TTS&&TTS.stop()}catch(e){}try{HAS_TTS&&speechSynthesis.cancel()}catch(e){}}
+const play=t=>`<button class="ic" data-say="${t}" aria-label="Nghe">${SPK}</button>`;
+const BANNER=()=>ttsChecked&&noVoice()&&!store.get('nobn',false)?`<div class="warn1"><span>🔇 Máy chưa có giọng đọc tiếng Trung.</span><button data-help>Cách cài</button><button data-nobn aria-label="Ẩn thông báo">✕</button></div>`:'';
+function refreshBanner(){const b=$('#banner');if(b)b.innerHTML=BANNER()}
+const HELP=`<h2 style="margin-top:0">Cài giọng đọc tiếng Trung</h2>
+<p class="mut" style="margin-top:0">Cách nhanh nhất: mở trang bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính. Nếu vẫn không nghe được, cài giọng <b>Tiếng Trung (Trung Quốc)</b> cho máy rồi mở lại trình duyệt:</p>
+<dl class="help">
+<dt>Android</dt><dd>Cài đặt → Chuyển văn bản thành giọng nói → Google → Cài đặt dữ liệu giọng nói.</dd>
+<dt>iPhone</dt><dd>Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói.</dd>
+<dt>Windows</dt><dd>Cài đặt → Thời gian và ngôn ngữ → Giọng nói → Thêm giọng nói.</dd>
+<dt>macOS</dt><dd>Cài đặt hệ thống → Trợ năng → Nội dung được đọc → Quản lý giọng nói.</dd>
+</dl>
+<button class="btn pri" data-close>Đã hiểu</button>`;
+function showHelp(){let d=$('#help');if(!d){d=document.createElement('div');d.id='help';d.className='modal';d.innerHTML=`<div class="box">${HELP}</div>`;document.body.appendChild(d)}d.hidden=false}
+
+/* ---------- trạng thái ---------- */
+let S={view:'home',li:0,tab:'vocab',ci:0,ti:0},Q=null,timer=null,pad=null,playing=false,lastRun=null;
+const prog=store.get('prog'+BOOK.k,{});
+function setProg(k,v){if(!(prog[k]>=v)){prog[k]=v;store.set('prog'+BOOK.k,prog)}}
+function stopAll(){if(timer){clearInterval(timer);timer=null}hush();stopDict();playing=false;Q=null}
+function go(v,o={}){stopAll();S.view=v;Object.assign(S,{ci:0},o);render();scrollTo(0,0)}
+const RANGE=()=>`${L[0].no}–${L[L.length-1].no}`;
+const bar=k=>`<div class="bar"><i style="width:${(prog[k]||0)*10}%"></i></div><div class="mut">Điểm cao nhất: ${prog[k]!=null?prog[k]+'/10':'chưa làm'}</div>`;
+
+function home(){
+  const done=L.length,row=(attrs,badge,cls,main,sub,k)=>`<button class="li go ${cls}" ${attrs}><span class="no">${badge}</span><span class="lt">${main}<span class="sub">${sub}</span></span>${k?`<span class="sc">${prog[k]!=null?prog[k]+'<small>/10</small>':'–'}</span><i class="pb" style="width:${(prog[k]||0)*10}%"></i>`:''}</button>`;
+  return `<div id="banner">${BANNER()}</div>
+  <header class="hero2"><div class="tzs">${GRID}<span class="zh">${BOOK.ch}</span></div><div><h1>${BOOK.title}</h1>
+  <p class="mut">Giáo trình ${BOOK.book} · ${L.length<15?"đã soạn bài "+RANGE()+" / 15":"đủ 15 bài "+RANGE()}</p></div>
+  <div class="row rate"><span class="mut">Tốc độ đọc</span><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="${rate}" aria-label="Tốc độ đọc"><span class="mut" id="rv">${rate.toFixed(2)}×</span><button class="btn sm" data-say="${BOOK.say}">Thử giọng</button></div></header>
+  <nav class="qnav" aria-label="Chuyển nhanh"><button data-jump="s-day">Ôn hôm nay</button><button data-jump="s-les">Bài học</button><button data-jump="s-top">Chủ đề</button><button data-jump="s-exam">Kiểm tra</button></nav>
+  ${dailyBox()}
+  <section class="sec s-les" id="s-les"><div class="sh"><h2>Bài học</h2><span>${done}/15 bài</span></div>
+  <div class="lgrid">${TOC.filter(([n])=>L.some(x=>x.no===n)).map(([n,z,v])=>row(`data-go="${L.findIndex(x=>x.no===n)}"`,n,'',`<span class="zh">${z}</span>`,v,'l'+n)).join('')}</div>
+  ${done<15?`<div class="soon"><span>Đang soạn</span>${TOC.filter(([n])=>!L.some(x=>x.no===n)).map(([n,z,v])=>`<span class="ch" title="${v}"><b>${n}</b> <span class="zh">${z}</span></span>`).join('')}</div>`:''}</section>
+  <section class="sec s-top" id="s-top"><div class="sh"><h2>Ôn tập theo chủ đề</h2><span>${TOPICS.length} chủ đề</span></div>
+  <div class="lgrid">${TOPICS.map((t,i)=>row(`data-topic="${i}"`,i+1,'',`<b>${t.t}</b>`,t.d,'t'+t.id)).join('')}</div></section>
+  <section class="sec s-exam" id="s-exam"><div class="sh"><h2>Kiểm tra</h2><span>đề mới mỗi lần, chấm thang 10</span></div>
+  <div class="lgrid">${ER.map((r,i)=>{const ok=L.some(l=>l.no>=r[0]&&l.no<=r[1]),f=erInfo(i),nm=i===3?'Tổng hợp '+(L.length<15?'bài '+RANGE():'cả cuốn'):'Bài '+r.join('–');
+    return ok?row(`data-exam="${i}"`,f.m+"'",'',`<b>${nm}</b>`,`${f.n} câu · ${f.m} phút`,'exam'+i):row('disabled',f.m+"'",'off',`<b>${nm}</b>`,'Đang soạn')}).join('')}</div></section>
+  <p class="mut foot">Từ mới, ngữ âm và điểm ngữ pháp theo đúng từng bài trong sách; hội thoại, ví dụ và bài tập được soạn mới, không chép nguyên văn sách.</p>`
+}
+
+const TABS=l=>[...(l.phon?[['phon','Ngữ âm']]:[]),['vocab','Từ mới'],['text','Bài học'],['gram',l.phon?'Chú thích':'Ngữ pháp'],['write','Luyện viết'],['speak','Luyện nói'],['quiz','Luyện tập']];
+function lesson(){
+  const l=L[S.li];
+  let h=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div><div class="mut">Bài ${l.no}</div><div style="font-size:21px;font-weight:700;line-height:1.3"><span class="zh">${l.zh}</span><br><span style="font-size:16px">${l.vi}</span></div></div></div>
+  <nav class="tabs">${TABS(l).map(([k,n])=>`<button data-tab="${k}" class="c-${k} ${S.tab===k?'on':''}">${n}</button>`).join('')}</nav><div class="tabc c-${S.tab}">`;
+  if(S.tab==='phon'&&l.phon){const p=l.phon;
+   h+=p.notes.map(n=>`<div class="gp"><div class="pt">${n[0]}</div><div>${n[1]}</div></div>`).join('')
+    +`<h2>Bốn thanh: chạm để nghe</h2><div class="drill">${p.tones.flatMap(t=>[...t[0]].map((c,j)=>`<button data-say="${c}"><span class="py">${t[1][j]}</span><span class="zh">${c}</span></button>`)).join('')}</div>`
+    +p.drills.map(d=>`<h2>${d.t}</h2><div class="drill">${d.it.map(x=>`<button data-say="${x[0]}"><span class="py">${x[1]}</span><span class="zh">${x[0]}</span></button>`).join('')}</div>`).join('')
+    +(p.pairs.length?`<h2>Cặp âm dễ nhầm</h2><p class="mut">Nghe lần lượt hai âm, chú ý chỗ khác nhau.</p><div class="drill">${p.pairs.map(q=>`<button data-say="${q[0][0]}，${q[1][0]}"><span class="py">${q[0][1]} – ${q[1][1]}</span><span class="zh">${q[0][0]} – ${q[1][0]}</span></button>`).join('')}</div>`:'')
+    +`<h2>Tự kiểm tra ngữ âm</h2><p class="mut">10 câu nghe: chọn thanh điệu${p.pairs.length?' và phân biệt âm':''}. Cần có giọng đọc tiếng Trung.</p><button class="btn pri" id="phq">Bắt đầu</button><div id="qz" style="margin-top:12px"></div>`}
+  if(S.tab==='vocab')h+=`<div class="row" style="margin:6px 0 8px"><button class="btn pri" id="lcards">Học thẻ cả bài</button><button class="btn" id="ltype">Gõ phiên âm (10 từ)</button><button class="btn sm" id="hideVi">Che nghĩa</button></div>
+   <div id="qz" style="margin-bottom:14px"></div>
+   <div class="vgrid" id="vg">${l.vocab.map((v,i)=>`<div class="card v">${play(v[0].replace(/[()（）]/g,''))}<div><div class="mut">${i+1}.</div><div class="h zh">${v[0]}</div><div><span class="py">${v[1]}</span> ${v[2]?`<span class="tag">${v[2]}</span>`:''}</div><div class="vi">${v[3]}</div><div class="row" style="margin-top:6px;gap:6px"><span class="zh" style="font-size:16px">${v[4]}</span><button class="btn sm" data-say="${v[4]}" aria-label="Nghe câu ví dụ">▶</button></div></div></div>`).join('')}</div>
+   ${l.names.length?'<h2>Tên riêng</h2>':''}<div class="row">${l.names.map(n=>`<div class="card v" style="padding:10px 14px">${play(n[0])}<div><span class="zh" style="font-size:20px">${n[0]}</span> <span class="py">${n[1]}</span><div class="mut">${n[2]}</div></div></div>`).join('')}</div>`;
+  if(S.tab==='text'){const roles=[...new Set(l.lines.map(x=>x[0]))];
+   h+=`<div class="row" style="margin:6px 0 8px"><button class="btn pri" id="playAll">Nghe cả bài</button><button class="btn sm" id="tPy">Phiên âm</button><button class="btn sm" id="tVi">Bản dịch</button></div>
+   <p class="mut">Luyện đọc câu: chạm loa để nghe từng câu, đọc theo 2–3 lần; sau đó ẩn phiên âm và đọc lại.</p>
+   <div id="tx">${l.lines.map((x,i)=>`<div class="line" id="ln${i}"><div class="sp zh">${x[0]}：</div><div><div class="zh">${x[1]}</div><div class="py">${x[2]}</div><div class="vi mut">${x[3]}</div></div>${play(x[1])}</div>`).join('')}</div>`}
+  if(S.tab==='gram')h+=l.gram.map(g=>`<div class="gp"><div class="pt ${/[a-zA-Zà-ỹÀ-Ỹđ]/.test(g.pt)?'':'zh'}">${g.pt}</div><div>${g.vi}</div>${g.ex.map(e=>`<div class="ex">${play(e[0])}<div><div class="zh">${e[0]}</div><div class="py">${e[1]}</div><div class="mut">${e[2]}</div></div></div>`).join('')}</div>`).join('');
+  if(S.tab==='write'){const c=l.chars[S.ci];
+   h+=`<div class="chips">${l.chars.map((x,i)=>`<button class="zh ${i===S.ci?'on':''}" data-ci="${i}">${x.c}</button>`).join('')}</div>
+   <div class="wgrid"><div><div class="pad" id="padw">${GRID}<div class="guide zh" id="guide">${c.c}</div><canvas id="pad"></canvas></div>
+   <div class="row" style="margin-top:10px"><button class="btn sm" id="clr">Xóa</button><button class="btn sm" id="gd">Ẩn/hiện chữ mẫu</button>${play(c.c)}</div></div>
+   <div><div class="zh" style="font-size:44px;line-height:1">${c.c}</div><div class="py" style="font-size:18px;margin-bottom:10px">${c.p}</div>
+   <dl><dt>Số nét</dt><dd>${c.n}</dd><dt>Bộ thủ</dt><dd class="zh">${c.r}</dd><dt>Cấu tạo</dt><dd class="zh">${c.s}</dd><dt>Từ có chữ</dt><dd class="zh">${c.w}</dd></dl>
+   <p><b>Mẹo viết:</b> ${c.t}</p><p class="mut">Tô theo chữ mẫu 3 lần, rồi ẩn chữ mẫu và tự viết. Quy tắc chung: ngang trước sổ sau, phẩy trước mác sau, trên trước dưới sau, trái trước phải sau, ngoài trước trong sau.</p></div></div>`}
+  if(S.tab==='speak'){const roles=[...new Set(l.lines.map(x=>x[0]))];
+   h+=`<h2>Đọc to – máy nghe và chấm</h2><div id="dictsec">${dictSection(l)}</div>
+   <h2>Đóng vai hội thoại</h2><p class="mut">Chọn vai. Ứng dụng đọc lời vai kia; đến lượt bạn thì nói to câu của mình theo gợi ý tiếng Việt, nghe mẫu nếu cần rồi bấm Tiếp.</p>
+   <div class="row">${roles.map(r=>`<button class="btn" data-role="${r}">Tôi đóng vai <span class="zh">${r}</span></button>`).join('')}</div>
+   <div id="rp" style="margin-top:14px"></div>
+   <h2>Nói theo tình huống</h2><p class="mut">Đọc tình huống, tự nói trước, sau đó mở câu mẫu để so sánh.</p>${l.talk.map(t=>`<div class="card" style="margin-bottom:10px"><div>${t[0]}</div><details><summary class="mut">Xem câu mẫu</summary><div class="row"><span class="zh" style="font-size:20px;flex:1">${t[1]}</span>${play(t[1])}</div></details></div>`).join('')}
+   <p class="mut">Tự luyện thêm: ghi âm phần nói của mình bằng ứng dụng ghi âm của điện thoại rồi nghe lại, so với câu mẫu.</p>`}
+  if(S.tab==='quiz')h+=`<div id="qz"></div>`;
+  return h+'</div>';
+}
+function topic(){
+  const t=TOPICS[S.ti];
+  let h=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div><div class="mut">Ôn tập theo chủ đề</div><div style="font-size:22px;font-weight:700">${t.t}</div></div></div>
+  <div class="gp"><div>${t.rule}</div></div>`;
+  if(t.id==='mw')h+=`<details open><summary><b>Bảng lượng từ thường gặp</b></summary><table class="mwt"><thead><tr><th>Lượng từ</th><th>Dùng cho</th></tr></thead><tbody>${MWINFO.map(m=>`<tr><td><span class="zh" style="font-size:20px">${m[0]}</span> <span class="py">${m[1]}</span></td><td>${m[2]}</td></tr>`).join('')}</tbody></table></details>`;
+  h+=`<h2>Luyện tập</h2><div id="qz"></div>`;
+  return h;
+}
+
+/* ---------- câu hỏi ---------- */
+function vocabQs(l,n){
+  const vv=l.vocab.filter(v=>!/……/.test(v[0]));
+  return shuffle(vv).slice(0,n).map((v,i)=>{
+    const others=shuffle(vv.filter(x=>x!==v&&x[0]!==v[0]&&x[3]!==v[3])).slice(0,3),w=v[0].replace(/\(.*\)/,'');
+    return Object.assign([{t:'mc',a:w,q:'Nghe và chọn từ đúng.',o:[v[0],...others.map(x=>x[0])],k:0,e:`${v[0]} (${v[1]}): ${v[3]}`},
+            {t:'mc',q:`Nghĩa của từ ${v[0]} là gì?`,o:[v[3],...others.map(x=>x[3])],k:0,e:`${v[0]} (${v[1]}): ${v[3]}`},
+            {t:'mc',q:`Phiên âm của ${v[0]} là:`,o:[v[1],...others.map(x=>x[1])],k:0,e:`${v[0]} đọc là ${v[1]}.`}][i%3],{wk:l.no+'|'+v[0]})});
+}
+function phonQs(l,n){
+  const out=[],P=l.phon.pairs,T=l.phon.tones;
+  for(let i=0;i<n;i++){
+    if(P.length&&i%2){const p=pick(P),w=Math.random()<.5?0:1;
+      out.push({t:'mc',a:p[w][0],q:'Nghe và chọn phiên âm đúng (phân biệt âm).',o:[p[w][1],p[1-w][1]],k:0,e:`Âm nghe được: ${p[w][1]} (${p[w][0]}). Âm dễ nhầm: ${p[1-w][1]} (${p[1-w][0]}).`})}
+    else{const s=pick(T),j=Math.floor(Math.random()*4);
+      out.push({t:'mc',a:[...s[0]][j],q:'Nghe và chọn thanh điệu đúng.',o:[s[1][j],...s[1].filter((_,x)=>x!==j)],k:0,e:`Âm nghe được: ${s[1][j]} (${[...s[0]][j]}).`})}
+  }
+  return out;
+}
+const phonAll=n=>{const ls=L.filter(l=>l.phon);return Array.from({length:n},()=>phonQs(pick(ls),1)[0])};
+function mwQs(n){
+  return shuffle(MWN).slice(0,n).map(([nn,a,ok,vi])=>{
+    const ds=shuffle(MW.filter(m=>!ok.includes(m)&&m!=='个')).slice(0,3),num=pick(MWNUM);
+    return {t:'mc',q:`${num}___${nn}（${vi}）`,o:[a,...ds],k:0,e:`${nn} dùng lượng từ ${a}: ${num}${a}${nn}.`}});
+}
+function prep(q){const p=Object.assign({},q);
+  if(q.t==='mc')p.opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.k})));
+  if(q.t==='tf')p.opts=[{t:'Đúng',ok:q.k===true},{t:'Sai',ok:q.k===false}];
+  if(q.t==='order'){let b;do{b=shuffle(q.w.map((t,i)=>({t,i})))}while(b.every((x,i)=>x.i===i));p.bank=b;p.pick=[]}
+  return p}
+function startQuiz(qs,mode,tag,secs){Q={qs:qs.map(prep),i:0,mode,tag,ans:[],left:secs||0};
+  if(mode==='exam'){timer=setInterval(()=>{if(!Q)return;Q.left--;const t=$('#tm');if(t)t.textContent=fmt(Q.left);if(Q.left<=0){clearInterval(timer);timer=null;finish()}},1000)}
+  drawQ()}
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const TYPE={mc:'Trắc nghiệm',tf:'Đúng / Sai',order:'Sắp xếp câu',py:'Gõ phiên âm'};
+const host=()=>$('#qz');
+function drawQ(){
+  const q=Q.qs[Q.i],n=Q.qs.length,ex=Q.mode==='exam';Q.half=false;
+  let h=`<div class="q"><div class="qh"><span>Câu ${Q.i+1}/${n} · ${q.a?'Nghe':TYPE[q.t]}</span>${ex?`<span class="timer" id="tm">${fmt(Q.left)}</span>`:''}</div>`;
+  if(q.a)h+=`<div class="row"><button class="btn pri" data-say="${q.a}">▶ Nghe</button>${noVoice()?`<button class="btn sm" id="reveal">Hiện nội dung</button>`:'<span class="mut">Có thể nghe nhiều lần.</span>'}</div><div id="rvl" class="zh" style="font-size:20px;margin-top:8px"></div>`;
+  h+=`<div class="qt ${hasZh(q.q)&&!/[a-zà-ỹđ]/i.test(q.q)?'zh':''}">${q.q}</div>`;
+  if(q.t==='py')h+=`${q.h?`<div class="zh" style="font-size:52px;line-height:1.1;margin-bottom:10px">${q.h}</div>`:''}<input id="pyin" class="pyin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ví dụ: hǎo hoặc hao3" aria-label="Gõ phiên âm">
+    <div class="row" style="margin-top:8px">${['1','2','3','4','ü'].map(x=>`<button class="btn sm tone" data-tone="${x}" aria-label="Thêm ${x}">${x==='ü'?'ü':'thanh '+x}</button>`).join('')}<button class="btn pri" id="pychk">Kiểm tra</button></div>
+    <p class="mut" style="margin:6px 0 0">Gõ dấu thanh (hǎo) hoặc số sau mỗi âm tiết (hao3); thanh nhẹ không cần số.</p>`;
+  else if(q.t!=='order')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${hasZh(o.t)?'zh':''}" data-opt="${i}">${o.t}</button>`).join('')}</div>`;
+  else h+=`<div class="zone zh" id="zone">${q.pick.map((b,i)=>`<button class="tok" data-un="${i}">${b.t}</button>`).join('')||'<span class="mut" style="font-family:inherit">Chạm các ô bên dưới theo thứ tự đúng</span>'}</div>
+    <div class="row zh">${q.bank.map((b,i)=>q.pick.includes(b)?'':`<button class="tok" data-tk="${i}">${b.t}</button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="chk" ${q.pick.length<q.w.length?'disabled':''}>Kiểm tra</button></div>`;
+  h+=`<div id="fb"></div></div>`;
+  host().innerHTML=h;
+  if(q.t==='py'&&Q.mode!=='exam'){const i=$('#pyin');try{i.focus({preventScroll:true})}catch(_){}}
+}
+function answer(ok,shown){
+  const q=Q.qs[Q.i];Q.ans[Q.i]={ok,shown};
+  if(q.wk)grade(q.wk,ok?2:0);
+  if(q.id)markQ(q.id,ok);
+  if(Q.mode==='exam'){next();return}
+  host().querySelectorAll('.opt,.tok,#chk,#pychk,.tone,#pyin').forEach(b=>b.disabled=true);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Chính xác!':Q.half?'Đúng âm, sai thanh điệu.':'Chưa đúng.'}</b> ${q.t==='py'&&!ok?`Bạn gõ: ${shown||'(trống)'} · Đáp án: <b>${q.k}</b>. `:''}${q.e}${q.a?`<div class="mut" style="margin-top:4px">Nội dung nghe: <span class="zh">${q.a}</span></div>`:''}</div>
+   <div class="row" style="margin-top:12px"><button class="btn pri" id="nx">${Q.i+1<Q.qs.length?'Câu tiếp':'Xem kết quả'}</button></div>`;
+}
+function next(){Q.i++;if(Q.i<Q.qs.length)drawQ();else finish()}
+function finish(){
+  if(timer){clearInterval(timer);timer=null}
+  const n=Q.qs.length,c=Q.ans.filter(a=>a&&a.ok).length,sc=Math.round(c/n*100)/10;
+  if(Q.tag)setProg(Q.tag,sc);
+  host().innerHTML=`<div class="q"><div class="mut">Kết quả</div><div class="score">${sc}<span style="font-size:.4em">/10</span></div><div>Đúng ${c}/${n} câu${Q.mode==='exam'&&Q.left<=0?' · Hết giờ, bài đã tự nộp':''}</div>
+   <div class="row" style="margin:14px 0"><button class="btn pri" id="again">Làm lại (đề mới)</button><button class="btn" data-home>Mục lục</button></div>
+   <h2>Xem lại</h2>${Q.qs.map((q,i)=>{const a=Q.ans[i];const right=q.t==='order'?q.w.join('')+(q.alt?' (hoặc: '+q.alt[0]+')':''):q.t==='py'?q.k:q.opts.find(o=>o.ok).t;
+   return `<div class="rv"><b style="color:var(--${a&&a.ok?'ok':'red'})">${a&&a.ok?'✓':'✗'} Câu ${i+1}.</b> ${q.q}${q.t==='py'&&q.h?` <span class="zh" style="font-size:20px">${q.h}</span>`:''}${q.a?` <span class="mut">(Nghe: <span class="zh">${q.a}</span>)</span> ${play(q.a)}`:''}<br>Bạn chọn: <span class="${a&&hasZh(a.shown)?'zh':''}">${a?a.shown:'(chưa làm)'}</span> · Đáp án: <span class="${hasZh(right)?'zh':''}">${right}</span><br><span class="mut">${q.e}</span></div>`}).join('')}</div>`;
+}
+function run(fn){lastRun=fn;fn()}
+const quizLesson=()=>{const l=L[S.li];startQuiz(shuffle([...l.qs,...vocabQs(l,5),...pyQs(l,2,true),...(l.phon&&!noVoice()?phonQs(l,3):[])]),'practice','l'+l.no)};
+const quizTopic=()=>{const t=TOPICS[S.ti];startQuiz(shuffle([...t.qs,...(t.gen==='mw'?mwQs(8):t.gen==='phon'&&!noVoice()?phonAll(6):[])]),'practice','t'+t.id)};
+const ER=BOOK.er;
+const erInfo=i=>i===3?{n:40,m:45}:{n:20,m:20};
+const quizExam=()=>{const [a,b]=ER[S.er],ls=L.filter(l=>l.no>=a&&l.no<=b),{n,m}=erInfo(S.er),ph=ls.filter(l=>l.phon);let qs;
+  if(S.er===3){qs=[...shuffle(ls.flatMap(l=>l.qs)).slice(0,20),...shuffle(TOPICS.flatMap(t=>t.qs)).slice(0,8),...mwQs(4),...shuffle(ls).slice(0,6).flatMap(l=>vocabQs(l,1)),...shuffle(ls).slice(0,2).flatMap(l=>pyQs(l,1,false)),...(ph.length&&!noVoice()?Array.from({length:4},()=>phonQs(pick(ph),1)[0]):[])]}
+  else{qs=[...shuffle(ls.flatMap(l=>l.qs)).slice(0,ph.length&&!noVoice()?12:14),...(ph.length&&!noVoice()?Array.from({length:2},()=>phonQs(pick(ph),1)[0]):[]),...ls.flatMap(l=>vocabQs(l,1)),...vocabQs(pick(ls),1)]}
+  startQuiz(shuffle(qs).slice(0,n),'exam','exam'+S.er,m*60)};
+
+/* ---------- vẽ ---------- */
+function render(){
+  if(S.view==='home')app.innerHTML=home();
+  else if(S.view==='exam'){app.innerHTML=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div style="font-size:22px;font-weight:700">Đề kiểm tra ${S.er===3?(L.length<15?'tổng hợp bài '+RANGE():'cả cuốn'):'bài '+ER[S.er].join('–')}</div></div><p class="mut">${erInfo(S.er).n} câu. Không hiện đáp án trong lúc làm. Hết ${erInfo(S.er).m} phút bài tự nộp.</p><div id="qz"></div>`;run(quizExam)}
+  else if(S.view==='topic'){app.innerHTML=topic();run(quizTopic)}
+  else if(S.view==='cards'){app.innerHTML=cardsView();if(C)drawCard()}
+  else if(S.view==='wrong'){app.innerHTML=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div style="font-size:22px;font-weight:700">Làm lại câu hay sai</div></div><p class="mut">Tối đa 20 câu mỗi lượt. Câu làm đúng sẽ được gỡ khỏi danh sách.</p><div id="qz"></div>`;run(quizWrong)}
+  else{app.innerHTML=lesson();
+    if(S.tab==='quiz')run(quizLesson);
+    if(S.tab==='write')initPad();}
+}
+function initPad(){
+  const cv=$('#pad'),w=$('#padw');if(!cv)return;
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;
+  const g=cv.getContext('2d');g.scale(d,d);g.lineCap='round';g.lineJoin='round';g.lineWidth=Math.max(6,r.width/26);g.strokeStyle=getComputedStyle(w).color;
+  let dn=false;const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{dn=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pt(e);g.beginPath();g.moveTo(x,y);g.lineTo(x+.1,y+.1);g.stroke()};
+  cv.onpointermove=e=>{if(!dn)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+  pad=()=>g.clearRect(0,0,r.width,r.height);
+}
+function rolePlay(role){
+  const l=L[S.li],box=$('#rp');let i=0;const silent=noVoice();
+  const step=()=>{if(!$('#rp'))return;if(i>=l.lines.length){box.innerHTML=`<div class="fb ok">Hoàn thành hội thoại! Đổi vai và luyện lại nhé.</div>`;return}
+    const x=l.lines[i];
+    if(x[0]!==role){box.innerHTML=`<div class="card"><div class="mut zh">${x[0]} nói:</div><div class="zh" style="font-size:22px">${x[1]}</div><div class="py">${x[2]}</div>${silent?'<div class="row" style="margin-top:8px"><button class="btn pri" id="rpn">Tiếp</button></div>':''}</div>`;
+      if(silent)$('#rpn').onclick=()=>{i++;step()};else speak(x[1],()=>{i++;setTimeout(step,450)});}
+    else{box.innerHTML=`<div class="card" style="border-color:var(--red)"><div style="color:var(--red);font-weight:700">Đến lượt bạn (<span class="zh">${role}</span>)</div><div>Hãy nói: <b>${x[3]}</b></div>
+      <details style="margin:8px 0"><summary class="mut">Xem gợi ý chữ Hán</summary><div class="zh" style="font-size:22px">${x[1]}</div><div class="py">${x[2]}</div></details>
+      <div class="row"><button class="btn" data-say="${x[1]}">Nghe mẫu</button><button class="btn pri" id="rpn">Tiếp</button></div></div>`;
+      $('#rpn').onclick=()=>{i++;step()}}};
+  step();
+}
+function playAll(){
+  const l=L[S.li],b=$('#playAll');
+  if(noVoice()){showHelp();return}
+  if(playing){playing=false;hush();b.textContent='Nghe cả bài';document.querySelectorAll('.line.now').forEach(e=>e.classList.remove('now'));return}
+  playing=true;b.textContent='Dừng';let k=0;
+  const step=()=>{document.querySelectorAll('.line.now').forEach(e=>e.classList.remove('now'));
+    if(!playing||k>=l.lines.length||!$('#tx')){playing=false;const bb=$('#playAll');if(bb)bb.textContent='Nghe cả bài';return}
+    const el=$('#ln'+k);el.classList.add('now');el.scrollIntoView({block:'nearest',behavior:'smooth'});speak(l.lines[k][1],()=>{k++;setTimeout(step,400)})};
+  step();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,.vi');if(!t)return;
+  if(t.classList.contains('vi')){if(t.closest('.hide'))t.style.filter=t.style.filter?'':'none';return}
+  if(t.dataset.say){speak(t.dataset.say);return}
+  if(t.hasAttribute('data-help')){showHelp();return}
+  if(t.hasAttribute('data-nobn')){store.set('nobn',true);refreshBanner();return}
+  if(t.hasAttribute('data-close')){$('#help').hidden=true;return}
+  if(t.id==='help'){t.hidden=true;return}
+  if(t.dataset.go!=null){const i=+t.dataset.go;go('lesson',{li:i,tab:L[i].phon?'phon':'vocab'});return}
+  if(t.dataset.topic!=null){go('topic',{ti:+t.dataset.topic});return}
+  if(t.hasAttribute('data-exam')){go('exam',{er:+t.dataset.exam||0});return}
+  if(t.hasAttribute('data-home')){go('home');return}
+  if(t.dataset.jump){const el=document.getElementById(t.dataset.jump);el&&el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='totop'){scrollTo({top:0,behavior:'smooth'});return}
+  if(t.dataset.tab){stopAll();S.tab=t.dataset.tab;render();return}
+  if(t.dataset.ci!=null){S.ci=+t.dataset.ci;render();return}
+  if(t.dataset.role){hush();rolePlay(t.dataset.role);return}
+  if(t.dataset.opt!=null&&Q){const q=Q.qs[Q.i],o=q.opts[+t.dataset.opt];
+    if(Q.mode!=='exam'){host().querySelectorAll('.opt').forEach((b,i)=>{if(q.opts[i].ok)b.classList.add('ok')});if(!o.ok)t.classList.add('bad')}
+    answer(o.ok,o.t);return}
+  if(t.dataset.tk!=null&&Q){const q=Q.qs[Q.i];q.pick.push(q.bank[+t.dataset.tk]);drawQ();return}
+  if(t.dataset.un!=null&&Q){const q=Q.qs[Q.i];q.pick.splice(+t.dataset.un,1);drawQ();return}
+  if(t.dataset.tone&&$('#pyin')){const i=$('#pyin');i.value+=t.dataset.tone;i.focus();return}
+  if(t.dataset.rate!=null&&C){rateCard(+t.dataset.rate);return}
+  if(t.hasAttribute('data-due')){C=null;go('cards');startCards(dueKeys().slice(0,30),'Thẻ đến hạn hôm nay');return}
+  if(t.hasAttribute('data-wrong')){go('wrong');return}
+  if(t.dataset.mic!=null){micClick(+t.dataset.mic);return}
+  switch(t.id){
+    case 'pychk':checkPy();break;
+    case 'phq':stopAll();run(()=>startQuiz(phonQs(L[S.li],10),'practice',null));break;
+    case 'cflip':C.flip=true;drawCard();break;
+    case 'crev':C.rev=!C.rev;store.set('rev',C.rev);C.flip=false;drawCard();break;
+    case 'lcards':{const l=L[S.li];go('cards');startCards(lessonCardKeys(l),'Bài '+l.no+' · '+l.vi);break}
+    case 'ltype':stopAll();run(quizTyping);$('#qz').scrollIntoView({block:'start',behavior:'smooth'});break;
+    case 'chk':{const q=Q.qs[Q.i],s=q.pick.map(b=>b.t).join(''),ok=s===q.w.join('')||(q.alt||[]).includes(s);
+      if(Q.mode!=='exam')$('#zone').style.borderColor=ok?'var(--ok)':'var(--red)';answer(ok,s);break}
+    case 'nx':next();break;
+    case 'reveal':{const q=Q.qs[Q.i];$('#rvl').textContent=q.a;break}
+    case 'again':stopAll();lastRun&&lastRun();break;
+    case 'hideVi':$('#vg').classList.toggle('hide');document.querySelectorAll('#vg .vi').forEach(x=>x.style.filter='');break;
+    case 'tPy':$('#tx').classList.toggle('nopy');break;
+    case 'tVi':$('#tx').classList.toggle('novi');break;
+    case 'playAll':playAll();break;
+    case 'clr':pad&&pad();break;
+    case 'gd':{const g=$('#guide');g.style.visibility=g.style.visibility==='hidden'?'':'hidden';break}
+  }
+});
+function checkPy(){if(!Q)return;const q=Q.qs[Q.i],v=($('#pyin').value||'').trim();if(!v&&Q.mode!=='exam'){toast('Hãy gõ phiên âm trước.');return}const r=pyCheck(v,q.k);Q.half=r===1;answer(r===2,v)}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pyin'){e.preventDefault();if(!$('#pychk').disabled)checkPy()}});
+document.addEventListener('input',e=>{if(e.target.id==='rate'){rate=+e.target.value;store.set('rate',rate);$('#rv').textContent=rate.toFixed(2)+'×'}});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.view==='lesson'&&S.tab==='write')initPad()},200)});
+render();
+const TT=document.createElement('button');TT.id='totop';TT.setAttribute('aria-label','Về đầu trang');TT.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>';document.body.appendChild(TT);
+addEventListener('scroll',()=>TT.classList.toggle('on',scrollY>500),{passive:true});
+
+}
+</script>
+</body>
+</html>
